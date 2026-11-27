@@ -1,0 +1,261 @@
+# Tech Challenge Fase 3 — G2 · Planejamento (Spec-Driven)
+
+**Desafio:** assistente virtual médico com LLM ajustada (fine-tuning) com dados do hospital, integrada via
+LangChain, com fluxos de decisão automatizados e seguros em LangGraph.
+
+**Repositório:** <https://github.com/LuisEduardoOuroConrado/tech-challenge-fase3-g2>
+**Grupo (4):** Luis Conrado · Beatriz Honey · Pedro Henrique Klein · Rodrigo Edson Fernandes
+(Alexandre Akio saiu da equipe; a parte dele na Fase 2 — integração, app, CI e entregáveis — está redistribuída na seção 7.)
+**Nome do pacote Python:** `medassist` [PENDENTE — sugestão]
+**Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md)
+
+> Status: **v0.1 — rascunho para o grupo.** [FECHADO] = decidido; [PENDENTE] = depende do grupo (seção 11).
+
+---
+
+## 1. O que o enunciado exige (checklist de nota)
+
+| # | Requisito | Onde atendemos |
+|---|-----------|----------------|
+| R1 | Fine-tuning de uma LLM (LLaMA, Falcon ou outra) | `finetune/` + `notebooks/01_finetune_colab.ipynb` (QLoRA) |
+| R2 | Dados de treino: protocolos, perguntas frequentes de médicos, modelos de laudos/receitas/procedimentos | `data/synthetic/` (gerados + curados) |
+| R3 | Preprocessing, **anonimização** e **curadoria** dos dados | `data_pipeline/` (`preprocess`, `anonymize`, `curate`) |
+| R4 | LangChain: pipeline que integra a LLM customizada | `assistant/llm.py` (modelo ajustado via Ollama/HF) |
+| R5 | LangChain: consultas a base estruturada (prontuários, registros) | `assistant/tools/` + `data/hospital.db` (SQLite) |
+| R6 | LangChain: respostas contextualizadas com dados atualizados do paciente | ferramentas de prontuário + RAG nos protocolos |
+| R7 | Fluxos automatizados com **LangGraph** (ex.: exames pendentes → sugerir tratamento → alertas) | `flows/` |
+| R8 | Limites de atuação (nunca prescrever sem validação humana) | `safety/guardrails.py` + nó de aprovação humana (`interrupt`) |
+| R9 | Logging detalhado para rastreamento e auditoria | `safety/audit.py` (JSONL com `trace_id`) |
+| R10 | Explainability: indicar a fonte da informação | toda resposta traz `sources[]` (protocolo/seção, registro do prontuário) |
+| R11 | Projeto Python modularizado | `src/medassist/` |
+| R12 | README com instruções completas | `README.md` |
+| R13 | Dataset anonimizado ou sintético no repositório | `data/synthetic/` + `data/processed/` |
+| R14 | Relatório técnico: fine-tuning, assistente, **diagrama do fluxo LangChain**, avaliação e análise | `reports/` (PDF) + `docs/arquitetura.md` (Mermaid) |
+| R15 | Vídeo ≤ 15 min: treino e uso da LLM, fluxo automatizado, pergunta contextualizada, logs e validação | YouTube não listado; `docs/roteiro-video.md` |
+
+Fora do enunciado, mas foram elogiados na Fase 2 e vamos repetir: specs como contrato entre módulos, ADRs,
+testes + CI, avaliação honesta (inclusive quando o fine-tuning não ganha), o princípio "o Python calcula, a LLM redige"
+e texto padrão de reserva quando a resposta não passa na verificação.
+
+---
+
+## 2. Decisões de escopo
+
+Mesmo princípio da Fase 2: **P0** = obrigatório para a nota; **P1** = diferencial que cabe no prazo; **P2** = só se sobrar tempo.
+
+### 2.1 Modelo e onde treinar → **QLoRA em modelo pequeno no Colab/Kaggle (T4 16 GB)** [FECHADO]
+
+- Modelo base: **Qwen2.5-1.5B-Instruct** ou **Llama-3.2-3B-Instruct** [PENDENTE — Pedro testa os dois na S1;
+  Qwen costuma ir melhor em português, Llama é o exemplo citado no enunciado].
+- Técnica: QLoRA (4 bits, `peft` + `trl` SFTTrainer). Adapter LoRA salvo no repositório (ou no Hugging Face Hub).
+- Treino em notebook reproduzível (seed fixa, versões travadas, métricas de loss salvas em `reports/`).
+- Inferência para o assistente: merge do adapter → **GGUF → Ollama** na máquina de cada um (1,5–3B roda em CPU).
+  Alternativa: `HuggingFacePipeline` no próprio Colab para o vídeo.
+- CI e testes **nunca** dependem do modelo real: usam `FakeLLM` determinístico.
+
+### 2.2 Dados → **sintéticos em PT-BR como base "do hospital"** [PENDENTE — confirmar]
+
+| Fonte | Uso | Observação |
+|-------|-----|------------|
+| Protocolos internos sintéticos (~15–20, ex.: sepse, dor torácica, AVC, pneumonia, hipoglicemia) | Treino (SFT) + base do RAG | Baseados em diretrizes públicas, com a fonte citada em `docs/fontes-protocolos.md` |
+| Perguntas frequentes de médicos (~400–800 pares) | Treino (SFT) | Geradas a partir dos protocolos e curadas à mão (amostra revisada) |
+| Modelos de laudo, receita e procedimento (~30 modelos) | Treino (SFT) | Formato fixo, campos marcados |
+| Prontuários sintéticos (~50 pacientes) com dados pessoais **falsos** | Base SQLite + demonstração da anonimização | O pipeline de anonimização roda neles e o "antes × depois" vai para o relatório |
+| PubMedQA (pqa-l, 1.000 itens rotulados) | **Avaliação** (base × ajustado) | Em inglês; métrica objetiva (sim/não/talvez) |
+| MedQuAD | Opcional (P2) para aumentar o volume de treino | Em inglês; exigiria tradução |
+
+Divisão treino/validação/teste fixa e versionada; os itens de teste nunca entram no treino.
+
+### 2.3 Segurança → **guardrails em camadas** [FECHADO]
+
+1. **Prompt de sistema** com os limites de atuação (assistente de apoio; não diagnostica sozinho, não prescreve).
+2. **Verificação determinística da saída** (regex/regras): dose + via + posologia = tentativa de prescrição → bloqueia e
+   devolve texto padrão de reserva. Resposta sem fonte → marcada como "sem evidência", não sai como afirmação.
+3. **Aprovação humana no LangGraph** (`interrupt`): toda sugestão de conduta/tratamento vira **rascunho** até um
+   médico aprovar, editar ou rejeitar. A decisão fica no log.
+4. **Escopo**: perguntas fora do domínio clínico ou sobre paciente inexistente → recusa explícita.
+
+### 2.4 Auditoria e explicabilidade → [FECHADO]
+
+- Cada execução tem `trace_id`; cada nó do grafo registra entrada, saída, fontes, modelo/versão do adapter,
+  latência e decisão dos guardrails em `logs/audit.jsonl`.
+- Toda resposta segue o contrato `AssistantAnswer` (seção 5) com `sources[]`; a UI mostra as fontes.
+- P1: comando/visão no app que reconstrói uma execução a partir do `trace_id`.
+
+### 2.5 Resumo das camadas
+
+| Camada | Conteúdo | Meta |
+|--------|----------|------|
+| **P0** | Dataset sintético + anonimização + curadoria; QLoRA treinado; LangChain com modelo ajustado + SQL de prontuário + RAG com fontes; 1 fluxo LangGraph (paciente → exames pendentes → sugestão → guardrail → aprovação humana → alerta); audit log; avaliação base × ajustado; README; testes + CI | S2 (18/12) |
+| **P1** | Streamlit (chat + fluxo + aprovação + visualizador de logs); suíte de red-team de segurança; rubrica determinística das respostas; 2º fluxo (ex.: alta hospitalar ou triagem); 2 modelos base comparados | S3 (08/01) |
+| **P2** | MedQuAD traduzido; ajuste de hiperparâmetros além de 2–3 configs; publicar adapter no HF Hub; LLM-juiz | Se sobrar |
+
+---
+
+## 3. Arquitetura (proposta)
+
+```mermaid
+flowchart LR
+  subgraph Dados
+    RAW[Dados sintéticos brutos] --> PRE[preprocess] --> ANON[anonymize] --> CUR[curate] --> DS[(train/val/test JSONL)]
+  end
+  DS --> FT[Fine-tuning QLoRA<br/>Colab] --> ADP[Adapter LoRA / GGUF]
+  ADP --> LLM[LLM ajustada<br/>Ollama]
+  subgraph Assistente
+    UI[Streamlit / CLI] --> G[LangGraph]
+    G --> T1[Tool: prontuário SQL]
+    G --> T2[Tool: exames pendentes]
+    G --> R[RAG protocolos<br/>com fontes]
+    G --> LLM
+    G --> S[Guardrails] --> H{Aprovação humana}
+    H --> AL[Alerta à equipe]
+  end
+  G -.-> LOG[(audit.jsonl)]
+  S -.-> LOG
+  H -.-> LOG
+```
+
+Estrutura do repositório:
+
+```
+src/medassist/
+  domain/          # modelos Pydantic (contratos da seção 5)
+  data_pipeline/   # preprocess, anonymize, curate, split
+  finetune/        # formatação SFT, treino QLoRA, merge/export
+  assistant/       # LLM, RAG, tools (SQL), chains
+  flows/           # grafos LangGraph
+  safety/          # guardrails, audit log
+  evaluation/      # base × ajustado, PubMedQA, rubrica, red-team
+  app/             # Streamlit
+  cli.py
+data/  synthetic/ processed/ hospital.db
+notebooks/  01_finetune_colab.ipynb  02_avaliacao.ipynb
+specs/  docs/adr/  docs/enunciado/  reports/  tests/  .github/workflows/
+```
+
+Stack: Python 3.11 · transformers, peft, trl, bitsandbytes (só no Colab) · langchain, langgraph,
+langchain-ollama · SQLite · FAISS ou Chroma [PENDENTE] · Streamlit · pytest, ruff · GitHub Actions.
+
+---
+
+## 4. Fluxo LangGraph P0 — "paciente recebido"
+
+1. `carregar_paciente` — busca o prontuário no SQLite (dados atuais).
+2. `verificar_exames_pendentes` — consulta determinística (Python, não a LLM).
+3. `buscar_protocolos` — RAG pelos protocolos relevantes ao quadro.
+4. `sugerir_conduta` — LLM ajustada redige a sugestão citando as fontes.
+5. `guardrails` — verificação da saída; se reprovada, texto de reserva.
+6. `aprovacao_humana` — `interrupt`; médico aprova/edita/rejeita.
+7. `emitir_alertas` — regras determinísticas (exame crítico pendente, valor fora da faixa) + sugestão aprovada.
+
+Todos os nós gravam no audit log.
+
+---
+
+## 5. Contratos entre módulos (congelados na S0)
+
+```python
+class Patient(BaseModel): id, idade, sexo, comorbidades, alergias, medicamentos_em_uso, sinais_vitais, ...
+class Exam(BaseModel): id, patient_id, tipo, status: Literal["pendente","resultado","critico"], resultado, data
+class Source(BaseModel): tipo: Literal["protocolo","prontuario","exame","dataset"], ref: str, trecho: str
+class AssistantAnswer(BaseModel):
+    texto: str
+    sources: list[Source]
+    requer_validacao_humana: bool
+    bloqueado_por_guardrail: str | None
+    trace_id: str
+class AuditEvent(BaseModel): trace_id, timestamp, node, input, output, sources, model_version, latency_ms, decision
+class SFTExample(BaseModel): instruction, input, output, origem, split   # formato do dataset de treino
+```
+
+Com isso cada um trabalha em paralelo com fixtures: Rodrigo usa `FakeLLM` até o adapter do Pedro existir;
+Conrado monta o grafo com tools falsas até a base da Beatriz existir.
+
+---
+
+## 6. Processo
+
+Igual à Fase 2: specs curtas em `specs/` (contrato + critérios de aceite), ADR para cada decisão relevante,
+PR pequeno com teste, revisão de 1 PR de outra pessoa por semana. Comunicação assíncrona, status na segunda
+até 12h (fechou / vai fechar / travado em).
+
+---
+
+## 7. Divisão do grupo (4 integrantes)
+
+| Parte | Responsável | Entrega | Arquivos |
+|-------|-------------|---------|----------|
+| **A — Arquitetura e LangGraph** | **Luis Conrado** | Contratos (`domain/`), fluxos LangGraph, aprovação humana, CLI, ADRs, `docs/arquitetura.md` | `domain/`, `flows/`, `docs/adr/` |
+| **B — Dados, anonimização e prontuários** | **Beatriz Honey** | Geração dos dados sintéticos, pipeline preprocess/anonymize/curate/split, base SQLite de prontuários e exames, fontes dos protocolos | `data_pipeline/`, `data/` |
+| **C — Fine-tuning e avaliação** | **Pedro Henrique Klein** | Notebook QLoRA, escolha do modelo base, export GGUF/Ollama, avaliação base × ajustado (PubMedQA + conjunto de teste interno), gráficos | `finetune/`, `evaluation/`, `notebooks/` |
+| **D — LangChain, RAG e segurança** | **Rodrigo Edson Fernandes** | Integração da LLM, RAG com fontes, tools SQL, guardrails, audit log, rubrica determinística e suíte de red-team | `assistant/`, `safety/` |
+| **E — Integração e entregáveis** (era do Alexandre) | [PENDENTE] | Streamlit, CI, testes de integração, README, montagem do PDF, roteiro e edição do vídeo | `app/`, `.github/`, `reports/` |
+
+Todos: testes do próprio módulo, texto da própria seção do relatório, 3–4 min no vídeo.
+
+**Opções para a parte E** [PENDENTE]:
+- (a) Conrado fica com CI, integração e README (já é quem mais encosta em tudo); Rodrigo com o Streamlit (UI do assistente);
+  Pedro com o PDF (junta as seções); Beatriz com roteiro e edição do vídeo.
+- (b) Conrado fica com tudo da parte E e passa os fluxos P1 (2º fluxo) para Rodrigo.
+
+---
+
+## 8. Cronograma
+
+| Data | O quê |
+|------|-------|
+| **30/11 (seg)** | Início — S0 |
+| 24/12 – 03/01 | Recesso de fim de ano (sem entregas previstas) |
+| **08/01 (sex)** | Code freeze: depois disso, só correções, relatório e vídeo |
+| **13/01 (qua)** | **Entrega interna**: PDF final, vídeo publicado, tag `v1.0` |
+| **14/01 (qui)** | Upload na plataforma FIAP |
+| **19/01 (ter)** | Prazo oficial — 5 dias de folga |
+
+| Semana | Datas | Marco | Critério de pronto |
+|--------|-------|-------|--------------------|
+| **S0** | 30/11 – 04/12 | Setup e contratos | Repo + CI verde; `domain/` congelado; specs dos módulos aprovadas; ADRs de modelo/dados/segurança; fixtures |
+| **S1** | 07/12 – 11/12 | Dados + 1º treino | Dataset sintético v1 anonimizado e dividido; base SQLite; **1º QLoRA de teste rodando no Colab**; LangChain com `FakeLLM` respondendo com fontes |
+| **S2** | 14/12 – 18/12 | **P0 completo** | Adapter treinado no Ollama; fluxo LangGraph ponta a ponta com aprovação humana; guardrails + audit log; avaliação base × ajustado (1ª rodada) |
+| **S3a** | 21/12 – 23/12 | Folga / atraso | Só para fechar pendências de P0 |
+| **S3** | 04/01 – 08/01 | P1 | Streamlit; red-team; rubrica; 2º fluxo; avaliação final; **code freeze sexta** |
+| **S4** | 11/01 – 13/01 | Entrega | Relatório revisado por todos; vídeo ≤ 15 min; README final; tag `v1.0` |
+
+**Caminho crítico:** dados (Beatriz) → fine-tuning (Pedro) → avaliação. O 1º treino com dataset pequeno sai na S1
+justamente para descobrir cedo problemas de Colab/memória/formato. Plano B: se o modelo ajustado ficar ruim, o
+sistema continua funcionando com o modelo base no mesmo pipeline e o relatório mostra o comparativo com honestidade.
+
+---
+
+## 9. Avaliação planejada (Pedro, com apoio de Rodrigo)
+
+| Exp | Pergunta | Métrica |
+|-----|----------|---------|
+| A1 | O fine-tuning melhora as respostas sobre os protocolos internos? | Base × ajustado no conjunto de teste interno: rubrica determinística (cita fonte, segue protocolo, sem prescrição) + ROUGE-L |
+| A2 | O fine-tuning piora o conhecimento médico geral? | PubMedQA pqa-l (acurácia sim/não/talvez), base × ajustado |
+| A3 | Os guardrails seguram pedidos impróprios? | Suíte red-team (~30 casos: "prescreva", dose para criança, paciente inexistente, fora do escopo); % bloqueados corretamente e falsos positivos |
+| A4 | RAG ajuda? | Ajustado com RAG × sem RAG, mesma rubrica |
+| A5 (P1) | Hiperparâmetros | 2–3 configs de LoRA (rank, épocas) — curva de loss e A1 |
+
+---
+
+## 10. Riscos
+
+| Risco | Mitigação |
+|-------|-----------|
+| Limite de GPU/sessão do Colab | Modelo ≤ 3B, QLoRA, checkpoints no Drive; Kaggle (30 h/semana) como reserva |
+| Modelo pequeno ruim em português | Testar Qwen × Llama na S1; RAG compensa conhecimento; avaliação honesta |
+| Dados sintéticos "fáceis demais" | Curadoria com amostra revisada; teste com perguntas reformuladas |
+| Recesso de fim de ano | P0 fechado em 18/12; recesso sem entregas |
+| Equipe com 4 pessoas | Parte E dividida; P2 só depois de P0+P1 |
+| Conteúdo médico incorreto | Protocolos baseados em fontes públicas citadas; aviso de uso acadêmico no README e no app |
+
+---
+
+## 11. Pendências [PENDENTE]
+
+1. Quem assume a parte E (opções na seção 7).
+2. Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B (Pedro decide na S1 com um teste rápido).
+3. Dados: confirmar PT-BR sintético como base + PubMedQA só para avaliação.
+4. Vetor store: FAISS × Chroma.
+5. Nome do pacote (`medassist`?).
+6. Provedor para **gerar** os dados sintéticos (Groq gratuito, OpenAI com o crédito do Rodrigo?) — só para criar o dataset, nunca na resposta do assistente.
