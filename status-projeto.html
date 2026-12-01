@@ -5,28 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>G2 · Status e evolução</title>
 <style>
+  /* Tema escuro fixo (independe da preferência do sistema) */
   :root {
-    --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f24; --muted: #5d6673; --line: #e2e6eb; --soft: #f0f2f5;
-    --ok: #1f7a4d; --ok-bg: #e3f4ea; --warn: #8a5a00; --warn-bg: #fdf1d8; --bad: #b42318; --bad-bg: #fde7e5;
-    --info: #2357b5; --info-bg: #e4ecfb; --accent: #2f6fdb;
-    --c-conrado: #2f6fdb; --c-beatriz: #c2410c; --c-pedro: #0f8a6c; --c-rodrigo: #8b3fd1; --c-grupo: #5d6673;
-    --recesso: rgba(93, 102, 115, .10);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1216; --card: #171b21; --ink: #e8ebef; --muted: #9aa4b2; --line: #2a3038; --soft: #1e232a;
-      --ok: #5fd39a; --ok-bg: #16301f; --warn: #f2c063; --warn-bg: #33270f; --bad: #ff8a80; --bad-bg: #3a1714;
-      --info: #8fb6e8; --info-bg: #1d2a3b; --accent: #6f9ef5;
-      --c-conrado: #6f9ef5; --c-beatriz: #f08a52; --c-pedro: #3cc9a3; --c-rodrigo: #b88af0; --c-grupo: #9aa4b2;
-      --recesso: rgba(154, 164, 178, .08);
-    }
-  }
-  :root[data-theme="dark"] {
     --bg: #0f1216; --card: #171b21; --ink: #e8ebef; --muted: #9aa4b2; --line: #2a3038; --soft: #1e232a;
     --ok: #5fd39a; --ok-bg: #16301f; --warn: #f2c063; --warn-bg: #33270f; --bad: #ff8a80; --bad-bg: #3a1714;
     --info: #8fb6e8; --info-bg: #1d2a3b; --accent: #6f9ef5;
     --c-conrado: #6f9ef5; --c-beatriz: #f08a52; --c-pedro: #3cc9a3; --c-rodrigo: #b88af0; --c-grupo: #9aa4b2;
     --recesso: rgba(154, 164, 178, .08);
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
