@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>G2 · Status e evolução</title>
+<script>
+  try { if (localStorage.getItem("g2-tema") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+</script>
 <style>
-  /* Tema escuro fixo (independe da preferência do sistema) */
+  /* Tema escuro por padrão; o botão no topo alterna para o claro (lembrado no navegador) */
   :root {
     --bg: #0f1216; --card: #171b21; --ink: #e8ebef; --muted: #9aa4b2; --line: #2a3038; --soft: #1e232a;
     --ok: #5fd39a; --ok-bg: #16301f; --warn: #f2c063; --warn-bg: #33270f; --bad: #ff8a80; --bad-bg: #3a1714;
@@ -14,6 +17,17 @@
     --recesso: rgba(154, 164, 178, .08);
     color-scheme: dark;
   }
+  :root[data-theme="light"] {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f24; --muted: #5d6673; --line: #e2e6eb; --soft: #f0f2f5;
+    --ok: #1f7a4d; --ok-bg: #e3f4ea; --warn: #8a5a00; --warn-bg: #fdf1d8; --bad: #b42318; --bad-bg: #fde7e5;
+    --info: #2357b5; --info-bg: #e4ecfb; --accent: #2f6fdb;
+    --c-conrado: #2f6fdb; --c-beatriz: #c2410c; --c-pedro: #0f8a6c; --c-rodrigo: #8b3fd1; --c-grupo: #5d6673;
+    --recesso: rgba(93, 102, 115, .10);
+    color-scheme: light;
+  }
+  .tema { font: inherit; font-size: 13px; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+          border-radius: 999px; padding: 4px 12px; cursor: pointer; margin-bottom: 8px; }
+  .tema:hover { border-color: var(--accent); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -153,6 +167,7 @@
       <p class="sub"><code>medassist</code>: assistente médico com LLM ajustada (QLoRA) + LangChain + LangGraph</p>
     </div>
     <div class="stamp">
+      <button type="button" class="tema" id="tema"></button><br>
       Status atualizado em <b id="atualizado">—</b><br>
       main em <code id="commit">—</code> · aberto em <span id="hoje">—</span>
     </div>
@@ -373,6 +388,21 @@
   HANDOFFS.forEach(function (h) { if (h[3] !== "ok" && d(h[0]) < today) h.atrasado = true; });
   function sit(h) { return h.atrasado ? "bad" : h[3]; }
   var SIT_TXT = { ok: "feito", warn: "em andamento", bad: "atrasado", todo: "pendente" };
+
+  /* Seletor de tema */
+  var btnTema = document.getElementById("tema"), html = document.documentElement;
+  function rotuloTema() {
+    var claro = html.getAttribute("data-theme") === "light";
+    btnTema.textContent = claro ? "☾ Tema escuro" : "☀ Tema claro";
+    btnTema.setAttribute("aria-label", claro ? "Mudar para o tema escuro" : "Mudar para o tema claro");
+  }
+  btnTema.onclick = function () {
+    var claro = html.getAttribute("data-theme") !== "light";
+    if (claro) html.setAttribute("data-theme", "light"); else html.removeAttribute("data-theme");
+    try { localStorage.setItem("g2-tema", claro ? "light" : "dark"); } catch (e) {}
+    rotuloTema();
+  };
+  rotuloTema();
 
   document.getElementById("atualizado").textContent = d(ATUALIZADO).toLocaleDateString("pt-BR");
   document.getElementById("commit").textContent = COMMIT;
