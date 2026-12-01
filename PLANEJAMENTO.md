@@ -5,7 +5,7 @@ LangChain, com fluxos de decisão automatizados e seguros em LangGraph.
 
 **Repositório:** <https://github.com/LuisEduardoOuroConrado/tech-challenge-fase3-g2>
 **Grupo (4):** Luis Conrado · Beatriz Honey · Pedro Henrique Klein · Rodrigo Edson Fernandes
-(Alexandre Akio saiu da equipe; a parte dele na Fase 2 — integração, app, CI e entregáveis — está redistribuída na seção 7.)
+(Alexandre Akio saiu da equipe; a parte dele na Fase 2 — integração, app, CI e entregáveis — foi absorvida pelas 4 partes da seção 7.)
 **Nome do pacote Python:** `medassist` [PENDENTE — sugestão]
 **Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md)
 
@@ -185,18 +185,17 @@ até 12h (fechou / vai fechar / travado em).
 
 | Parte | Responsável | Entrega | Arquivos |
 |-------|-------------|---------|----------|
-| **A — Arquitetura e LangGraph** | **Luis Conrado** | Contratos (`domain/`), fluxos LangGraph, aprovação humana, CLI, ADRs, `docs/arquitetura.md` | `domain/`, `flows/`, `docs/adr/` |
-| **B — Dados, anonimização e prontuários** | **Beatriz Honey** | Geração dos dados sintéticos, pipeline preprocess/anonymize/curate/split, base SQLite de prontuários e exames, fontes dos protocolos | `data_pipeline/`, `data/` |
-| **C — Fine-tuning e avaliação** | **Pedro Henrique Klein** | Notebook QLoRA, escolha do modelo base, export GGUF/Ollama, avaliação base × ajustado (PubMedQA + conjunto de teste interno), gráficos | `finetune/`, `evaluation/`, `notebooks/` |
+| **A — Arquitetura, LangGraph, integração e app** | **Luis Conrado** | Contratos (`domain/`), fluxos LangGraph, aprovação humana, CLI, ADRs, `docs/arquitetura.md`, **CI, testes de integração, README e app Streamlit** | `domain/`, `flows/`, `docs/adr/`, `.github/`, `tests/integration/`, `README.md`, `app/` |
+| **B — Dados, prontuários e vídeo** | **Beatriz Honey** | Geração dos dados sintéticos, pipeline preprocess/anonymize/curate/split, base SQLite de prontuários e exames, fontes dos protocolos, **roteiro e edição do vídeo** | `data_pipeline/`, `data/`, `docs/roteiro-video.md` |
+| **C — Fine-tuning, avaliação e relatório** | **Pedro Henrique Klein** | Notebook QLoRA, escolha do modelo base, export GGUF/Ollama, avaliação base × ajustado (PubMedQA + conjunto de teste interno), gráficos, **montagem do PDF final** | `finetune/`, `evaluation/`, `notebooks/`, `reports/` |
 | **D — LangChain, RAG e segurança** | **Rodrigo Edson Fernandes** | Integração da LLM, RAG com fontes, tools SQL, guardrails, audit log, rubrica determinística e suíte de red-team | `assistant/`, `safety/` |
-| **E — Integração e entregáveis** (era do Alexandre) | [PENDENTE] | Streamlit, CI, testes de integração, README, montagem do PDF, roteiro e edição do vídeo | `app/`, `.github/`, `reports/` |
 
 Todos: testes do próprio módulo, texto da própria seção do relatório, 3–4 min no vídeo.
 
-**Opções para a parte E** [PENDENTE]:
-- (a) Conrado fica com CI, integração e README (já é quem mais encosta em tudo); Rodrigo com o Streamlit (UI do assistente);
-  Pedro com o PDF (junta as seções); Beatriz com roteiro e edição do vídeo.
-- (b) Conrado fica com tudo da parte E e passa os fluxos P1 (2º fluxo) para Rodrigo.
+As tarefas de integração e entregáveis (na Fase 2 eram do Alexandre) foram distribuídas entre as quatro partes conforme
+a afinidade e equilibrando a carga: CI/README e Streamlit com quem integra os módulos e já cuida do fluxo e da
+aprovação humana que a tela mostra (A), vídeo com quem conhece os dados de demonstração (B) e PDF com quem produz
+os resultados (C). A parte D, que já concentra LangChain, RAG e toda a segurança, não recebe tarefa extra.
 
 ---
 
@@ -246,16 +245,15 @@ sistema continua funcionando com o modelo base no mesmo pipeline e o relatório 
 | Modelo pequeno ruim em português | Testar Qwen × Llama na S1; RAG compensa conhecimento; avaliação honesta |
 | Dados sintéticos "fáceis demais" | Curadoria com amostra revisada; teste com perguntas reformuladas |
 | Recesso de fim de ano | P0 fechado em 18/12; recesso sem entregas |
-| Equipe com 4 pessoas | Parte E dividida; P2 só depois de P0+P1 |
+| Equipe com 4 pessoas | Integração e entregáveis distribuídos entre as 4 partes; P2 só depois de P0+P1 |
 | Conteúdo médico incorreto | Protocolos baseados em fontes públicas citadas; aviso de uso acadêmico no README e no app |
 
 ---
 
 ## 11. Pendências [PENDENTE]
 
-1. Quem assume a parte E (opções na seção 7).
-2. Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B (Pedro decide na S1 com um teste rápido).
-3. Dados: confirmar PT-BR sintético como base + PubMedQA só para avaliação.
-4. Vetor store: FAISS × Chroma.
-5. Nome do pacote (`medassist`?).
-6. Provedor para **gerar** os dados sintéticos (Groq gratuito, OpenAI com o crédito do Rodrigo?) — só para criar o dataset, nunca na resposta do assistente.
+1. Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B (Pedro decide na S1 com um teste rápido).
+2. Dados: confirmar PT-BR sintético como base + PubMedQA só para avaliação.
+3. Vetor store: FAISS × Chroma.
+4. Nome do pacote (`medassist`?).
+5. Provedor para **gerar** os dados sintéticos (Groq gratuito, OpenAI com o crédito do Rodrigo?) — só para criar o dataset, nunca na resposta do assistente.
