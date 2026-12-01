@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2 · Status e evolução</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f24; --muted: #5d6673; --line: #e2e6eb; --soft: #f0f2f5;
+    --ok: #1f7a4d; --ok-bg: #e3f4ea; --warn: #8a5a00; --warn-bg: #fdf1d8; --bad: #b42318; --bad-bg: #fde7e5;
+    --info: #2357b5; --info-bg: #e4ecfb; --accent: #2f6fdb;
+    --c-conrado: #2f6fdb; --c-beatriz: #c2410c; --c-pedro: #0f8a6c; --c-rodrigo: #8b3fd1; --c-grupo: #5d6673;
+    --recesso: rgba(93, 102, 115, .10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1216; --card: #171b21; --ink: #e8ebef; --muted: #9aa4b2; --line: #2a3038; --soft: #1e232a;
+      --ok: #5fd39a; --ok-bg: #16301f; --warn: #f2c063; --warn-bg: #33270f; --bad: #ff8a80; --bad-bg: #3a1714;
+      --info: #8fb6e8; --info-bg: #1d2a3b; --accent: #6f9ef5;
+      --c-conrado: #6f9ef5; --c-beatriz: #f08a52; --c-pedro: #3cc9a3; --c-rodrigo: #b88af0; --c-grupo: #9aa4b2;
+      --recesso: rgba(154, 164, 178, .08);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1216; --card: #171b21; --ink: #e8ebef; --muted: #9aa4b2; --line: #2a3038; --soft: #1e232a;
+    --ok: #5fd39a; --ok-bg: #16301f; --warn: #f2c063; --warn-bg: #33270f; --bad: #ff8a80; --bad-bg: #3a1714;
+    --info: #8fb6e8; --info-bg: #1d2a3b; --accent: #6f9ef5;
+    --c-conrado: #6f9ef5; --c-beatriz: #f08a52; --c-pedro: #3cc9a3; --c-rodrigo: #b88af0; --c-grupo: #9aa4b2;
+    --recesso: rgba(154, 164, 178, .08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: end; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 8px; }
+  .sub, .muted { color: var(--muted); }
+  .sub { margin: 0; }
+  .stamp { font-size: 13px; color: var(--muted); text-align: right; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 18px; }
+  .lead { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  code { font: 13px ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--accent); }
+
+  /* Navegação */
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  nav a { font-size: 13px; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+          border-radius: 999px; padding: 4px 12px; }
+  nav a:hover { border-color: var(--accent); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpi .v { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi .l { font-size: 13px; color: var(--muted); }
+
+  /* Sprints */
+  .sprints { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .sprint { border-radius: 10px; padding: 10px 12px; background: var(--soft); border: 1px solid transparent; }
+  .sprint.done { background: var(--ok-bg); }
+  .sprint.now { background: var(--info-bg); border-color: var(--accent); }
+  .sprint.pause { background: transparent; border: 1px dashed var(--line); }
+  .sprint b { display: block; font-size: 14px; }
+  .sprint .d { font-size: 12px; color: var(--muted); }
+  .sprint .m { font-size: 13px; margin-top: 4px; }
+  .sprint .p { height: 4px; background: var(--line); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .sprint .p span { display: block; height: 100%; background: var(--ok); }
+
+  /* Legenda e chips */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--soft);
+          border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--ink); font-family: inherit; }
+  .chip[aria-pressed="false"] { opacity: .4; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .ring { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; border: 2px solid var(--muted); }
+  .key { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; }
+
+  /* Raias */
+  .lanes { position: relative; overflow-x: auto; }
+  .lanes-inner { min-width: 820px; position: relative; }
+  .axis, .lane { display: grid; grid-template-columns: 100px 1fr; align-items: center; }
+  .axis { height: 46px; }
+  .lane { height: 46px; border-top: 1px solid var(--line); }
+  .lane .name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .track { position: relative; height: 100%; }
+  .band { position: absolute; top: 0; bottom: 0; background: var(--recesso); }
+  .week-band { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--line); }
+  .week-label { position: absolute; top: 2px; font-size: 11px; color: var(--muted); white-space: nowrap; padding-left: 4px; }
+  .week-label b { color: var(--ink); font-weight: 600; }
+  .ev { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+        border: 2px solid var(--card); cursor: pointer; transition: transform .1s; padding: 0; }
+  .ev.plan { background: var(--card) !important; border-width: 2px; border-style: solid; }
+  .ev.late { box-shadow: 0 0 0 2px var(--bad); }
+  .ev:hover, .ev:focus-visible { transform: scale(1.35); outline: none; z-index: 2; }
+  .milestone { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--muted); opacity: .5; }
+  .milestone.today { border-left-color: var(--accent); opacity: .95; }
+  .ms-label { position: absolute; bottom: 2px; font-size: 10px; color: var(--muted); white-space: nowrap; transform: translateX(-50%); }
+  #tip { position: fixed; z-index: 10; max-width: 300px; background: var(--ink); color: var(--card); font-size: 13px;
+         padding: 8px 10px; border-radius: 8px; pointer-events: none; opacity: 0; transition: opacity .1s; }
+  #tip b { display: block; }
+
+  /* Tabelas */
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.onde { color: var(--muted); font-size: 13px; }
+  tr.vazio td { text-align: center; color: var(--muted); padding: 16px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-bg); }
+  .tag.warn { color: var(--warn); background: var(--warn-bg); }
+  .tag.bad { color: var(--bad); background: var(--bad-bg); }
+  .tag.info { color: var(--info); background: var(--info-bg); }
+  .tag.todo { color: var(--muted); background: var(--soft); }
+
+  /* Enunciado */
+  .score { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .bar { flex: 1 1 260px; height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden; display: flex; }
+  .bar span { display: block; height: 100%; }
+
+  /* Filtros */
+  .filtros { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 12px; }
+  .filtros label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+  .filtros select, .filtros button {
+    font: inherit; font-size: 14px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; min-width: 140px;
+  }
+  .filtros button { min-width: 0; cursor: pointer; }
+  .filtros button:hover { border-color: var(--accent); }
+  #f-conta { font-size: 13px; margin-left: auto; }
+
+  /* Pessoas */
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .person { border: 1px solid var(--line); border-radius: 10px; padding: 14px; border-top: 4px solid var(--c); }
+  .person h4 { margin: 0; font-size: 15px; }
+  .person .part { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .person ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .person li { margin: 3px 0; }
+  .person .n { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .person .p { height: 6px; background: var(--soft); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .person .p span { display: block; height: 100%; background: var(--c); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cols section { margin-top: 0; }
+  .grid-gap { margin-top: 18px; }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin: 5px 0; }
+  .path { font-size: 14px; line-height: 2.1; }
+  .path span { white-space: nowrap; }
+  footer { margin-top: 24px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .cols { grid-template-columns: 1fr; }
+    .stamp { text-align: left; }
+    #f-conta { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Tech Challenge Fase 3 · G2</h1>
+      <p class="sub"><code>medassist</code>: assistente médico com LLM ajustada (QLoRA) + LangChain + LangGraph</p>
+    </div>
+    <div class="stamp">
+      Status atualizado em <b id="atualizado">—</b><br>
+      main em <code id="commit">—</code> · aberto em <span id="hoje">—</span>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#sprints">Sprints</a><a href="#raias">Linha do tempo</a><a href="#enunciado">Enunciado</a>
+    <a href="#handoffs">Handoffs</a><a href="#pessoas">Pessoas</a><a href="#decisoes">Pendências</a>
+  </nav>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section id="sprints">
+    <h2>Sprints</h2>
+    <p class="lead">Critérios de pronto do <code>PLANEJAMENTO.md</code> (seção 8). A barra mostra a fração de handoffs da semana já feitos.</p>
+    <div class="sprints" id="sprint-cards"></div>
+  </section>
+
+  <section id="raias">
+    <h2>Linha do tempo por pessoa</h2>
+    <p class="lead">Ponto cheio = entrega feita (data do commit ou do merge). Anel = handoff planejado, na data-limite; contorno vermelho = venceu e não foi feito. Faixa cinza = recesso.</p>
+    <div class="legend" id="legend"></div>
+    <div class="lanes"><div class="lanes-inner" id="lanes"></div></div>
+  </section>
+
+  <section id="enunciado">
+    <h2>Checklist do enunciado</h2>
+    <p class="lead">Requisitos R1–R15 da seção 1 do planejamento (<code>docs/enunciado/enunciado-fase3.md</code>) e onde cada um vai ficar.</p>
+    <div class="score" id="score"></div>
+    <div class="tbl"><table id="req"></table></div>
+  </section>
+
+  <section id="handoffs">
+    <h2>Handoffs — cronograma completo</h2>
+    <p class="lead">Distribuídos pelas partes A–D (seção 7) e pelos marcos semanais (seção 8).</p>
+    <div class="filtros">
+      <label>Data
+        <select id="f-data">
+          <option value="">Todas</option>
+          <option value="vencidas">Já venceram</option>
+          <option value="7d">Próximos 7 dias</option>
+        </select>
+      </label>
+      <label>Sprint <select id="f-sprint"><option value="">Todas</option></select></label>
+      <label>Responsável <select id="f-quem"><option value="">Todos</option></select></label>
+      <label>Situação
+        <select id="f-sit">
+          <option value="">Todas</option>
+          <option value="ok">Feito</option>
+          <option value="warn">Em andamento</option>
+          <option value="bad">Atrasado</option>
+          <option value="todo">Pendente</option>
+        </select>
+      </label>
+      <button type="button" id="f-limpar">Limpar</button>
+      <span class="muted" id="f-conta"></span>
+    </div>
+    <div class="tbl"><table id="tab-handoffs"></table></div>
+  </section>
+
+  <section id="pessoas">
+    <h2>O que cada um entrega</h2>
+    <p class="lead">Parte de cada integrante e o progresso dos handoffs dela.</p>
+    <div class="people" id="people"></div>
+  </section>
+
+  <div class="cols grid-gap">
+    <section>
+      <h2>Caminho crítico</h2>
+      <div class="path" id="path"></div>
+      <p class="muted" style="font-size:13px;margin:12px 0 0">Plano B: se o modelo ajustado ficar ruim, o sistema segue com o modelo base no mesmo pipeline e o relatório mostra o comparativo com honestidade. S3 estourando → corta o 2º fluxo e depois o Streamlit.</p>
+    </section>
+    <section id="decisoes">
+      <h2>Pendências de decisão (seção 11)</h2>
+      <div class="tbl"><table id="pend"></table></div>
+    </section>
+  </div>
+
+  <div class="cols grid-gap">
+    <section>
+      <h2>Próximos passos</h2>
+      <ol id="proximos"></ol>
+    </section>
+    <section>
+      <h2>Riscos em observação</h2>
+      <div class="tbl"><table id="riscos"></table></div>
+    </section>
+  </div>
+
+  <footer>Arquivo local, fora do git. Fontes: <code>PLANEJAMENTO.md</code> (seções 1, 7, 8, 10 e 11) e <code>git log</code>.
+    Os responsáveis de cada handoff vêm da divisão em partes A–D; ajuste os arrays no fim do arquivo conforme o grupo for fechando as entregas.</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  /* ================== DADOS — atualize aqui ================== */
+  var ATUALIZADO = "2026-12-01";
+  var COMMIT = "e8f7785";
+
+  var PEOPLE = [
+    { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
+    { id: "beatriz", nome: "Beatriz", parte: "B · dados, prontuários e vídeo" },
+    { id: "pedro",   nome: "Pedro",   parte: "C · fine-tuning, avaliação e relatório" },
+    { id: "rodrigo", nome: "Rodrigo", parte: "D · LangChain, RAG e segurança" },
+    { id: "grupo",   nome: "Grupo",   parte: "entregas coletivas" }
+  ];
+
+  // Entregas realizadas: [data, pessoa, título, PR/commit, destaque]
+  var EV = [
+    ["2026-11-27", "conrado", "Enunciado transcrito e planejamento spec-driven v0.1", "816aa6d", 1],
+    ["2026-12-01", "conrado", "Plano dividido em 4 partes (A–D) após a saída do Alexandre; merge na main", "e8f7785", 1]
+  ];
+
+  // Sprints: [id, nome, início, fim, critério de pronto, tipo]
+  var SPRINTS = [
+    ["S0",  "Setup e contratos", "2026-11-30", "2026-12-04", "Repo + CI verde; domain/ congelado; specs aprovadas; ADRs; fixtures"],
+    ["S1",  "Dados + 1º treino", "2026-12-07", "2026-12-11", "Dataset v1 anonimizado; SQLite; 1º QLoRA no Colab; LangChain com FakeLLM e fontes"],
+    ["S2",  "P0 completo",       "2026-12-14", "2026-12-18", "Adapter no Ollama; fluxo LangGraph ponta a ponta; guardrails + audit; avaliação 1ª rodada"],
+    ["S3a", "Folga / atraso",    "2026-12-21", "2026-12-23", "Só para fechar pendências de P0"],
+    ["—",   "Recesso",           "2026-12-24", "2027-01-03", "Sem entregas previstas", "pause"],
+    ["S3",  "P1",                "2027-01-04", "2027-01-08", "Streamlit; red-team; rubrica; 2º fluxo; avaliação final; code freeze"],
+    ["S4",  "Entrega",           "2027-01-11", "2027-01-19", "Relatório revisado; vídeo ≤ 15 min; README final; tag v1.0; upload"]
+  ];
+
+  var MARCOS = [["2027-01-08", "code freeze"], ["2027-01-13", "entrega interna"], ["2027-01-19", "prazo FIAP"]];
+  var RECESSO = ["2026-12-24", "2027-01-04"];
+  var START = "2026-11-27", END = "2027-01-20";
+
+  // Handoffs: [prazo, quem (ids separados por vírgula), entrega, situação ok|warn|bad|todo, nota]
+  var HANDOFFS = [
+    ["2026-12-01", "conrado", "PLANEJAMENTO v0.1 + divisão em 4 partes", "ok", "feito 01/12 · e8f7785"],
+    ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "todo", ""],
+    ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "todo", ""],
+    ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "todo", ""],
+    ["2026-12-04", "grupo",   "Specs dos módulos A–D aprovadas", "todo", ""],
+    ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "todo", "ver tabela de pendências"],
+    ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
+    ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
+    ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "todo", ""],
+    ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "todo", ""],
+    ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "todo", ""],
+    ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
+    ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
+    ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "todo", ""],
+    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "todo", ""],
+    ["2026-12-18", "beatriz", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "todo", ""],
+    ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
+    ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],
+    ["2027-01-08", "rodrigo", "Suíte red-team (~30 casos) + rubrica determinística", "todo", "P1"],
+    ["2027-01-08", "pedro",   "Avaliação final A1–A4 + figuras", "todo", ""],
+    ["2027-01-08", "grupo",   "Seções do relatório · <b>code freeze</b>", "todo", ""],
+    ["2027-01-12", "grupo",   "Gravação do vídeo (3–4 min cada)", "todo", ""],
+    ["2027-01-13", "beatriz", "Vídeo editado e publicado", "todo", ""],
+    ["2027-01-13", "pedro",   "PDF final do relatório", "todo", ""],
+    ["2027-01-13", "conrado", "README final + tag <code>v1.0</code>", "todo", ""],
+    ["2027-01-14", "grupo",   "Upload na plataforma FIAP", "todo", "responsável a definir"]
+  ];
+
+  // Enunciado: [bloco, id, item, onde, situação ok|warn|todo, quando]
+  var REQ = [
+    ["Fine-tuning", "R1", "Fine-tuning de uma LLM", "finetune/ + notebooks/01_finetune_colab.ipynb (QLoRA)", "todo", ""],
+    ["Fine-tuning", "R2", "Dados: protocolos, FAQ de médicos, laudos/receitas", "data/synthetic/", "todo", ""],
+    ["Fine-tuning", "R3", "Preprocessing, anonimização e curadoria", "data_pipeline/", "todo", ""],
+    ["LangChain", "R4", "Pipeline integrando a LLM customizada", "assistant/llm.py (Ollama/HF)", "todo", ""],
+    ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "todo", ""],
+    ["LangChain", "R6", "Respostas com dados atualizados do paciente", "tools de prontuário + RAG", "todo", ""],
+    ["LangChain", "R7", "Fluxos automatizados com LangGraph", "flows/", "todo", ""],
+    ["Segurança", "R8", "Limites de atuação (sem prescrição sem validação)", "safety/guardrails.py + interrupt", "todo", ""],
+    ["Segurança", "R9", "Logging para auditoria", "safety/audit.py (JSONL + trace_id)", "todo", ""],
+    ["Segurança", "R10", "Explainability (fonte da informação)", "AssistantAnswer.sources[]", "todo", ""],
+    ["Código", "R11", "Projeto Python modularizado", "src/medassist/", "todo", ""],
+    ["Código", "R12", "README com instruções completas", "README.md", "todo", ""],
+    ["Entrega", "R13", "Dataset anonimizado ou sintético", "data/synthetic/ + data/processed/", "todo", ""],
+    ["Entrega", "R14", "Relatório: fine-tuning, assistente, diagrama, avaliação", "reports/ (PDF) + docs/arquitetura.md", "todo", ""],
+    ["Entrega", "R15", "Vídeo ≤ 15 min", "YouTube não listado · docs/roteiro-video.md", "todo", ""]
+  ];
+
+  var PEND = [
+    ["Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B", "Pedro", "S1"],
+    ["Dados: PT-BR sintético + PubMedQA só na avaliação", "grupo", "S0"],
+    ["Vector store: FAISS × Chroma", "Rodrigo", "S0"],
+    ["Nome do pacote (<code>medassist</code>?)", "grupo", "S0"],
+    ["Provedor para gerar os dados sintéticos", "Beatriz / Rodrigo", "S0"]
+  ];
+
+  var RISCOS = [
+    ["Limite de GPU/sessão do Colab", "modelo ≤ 3B, QLoRA, checkpoints no Drive; Kaggle de reserva"],
+    ["Modelo pequeno ruim em português", "Qwen × Llama na S1; RAG compensa; avaliação honesta"],
+    ["Dados sintéticos fáceis demais", "curadoria com amostra revisada; perguntas reformuladas"],
+    ["Recesso de fim de ano", "P0 fechado em 18/12"],
+    ["Equipe com 4 pessoas", "integração distribuída; P2 só depois de P0+P1"]
+  ];
+
+  var PATH = [["Dados v1 (Beatriz)", "2026-12-11"], ["1º QLoRA (Pedro)", "2026-12-11"], ["Adapter no Ollama", "2026-12-18"],
+              ["Fluxo P0 ponta a ponta", "2026-12-18"], ["Avaliação final", "2027-01-08"], ["Relatório + vídeo", "2027-01-13"]];
+  /* ================== FIM DOS DADOS ================== */
+
+  var DAY = 864e5;
+  function d(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function br(s) { var p = s.split("-"); return p[2] + "/" + p[1]; }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var T0 = d(START), T1 = d(END);
+  function pct(x) { var t = typeof x === "string" ? d(x) : x; return Math.max(0, Math.min(100, (t - T0) / (T1 - T0) * 100)); }
+  function left(s) { return Math.round((d(s) - today) / DAY); }
+  function color(id) { return "var(--c-" + id + ")"; }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function strip(t) { return t.replace(/<[^>]+>/g, ""); }
+  function pessoa(id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }
+  function quem(h) { return h[1].split(","); }
+  function sprintDe(s) {
+    var x = d(s);
+    for (var i = 0; i < SPRINTS.length; i++) if (x >= d(SPRINTS[i][2]) && x <= d(SPRINTS[i][3])) return SPRINTS[i][0];
+    for (i = 0; i < SPRINTS.length; i++) if (x < d(SPRINTS[i][2])) return SPRINTS[i][0];
+    return SPRINTS[SPRINTS.length - 1][0];
+  }
+  // Vencido e não feito vira "atrasado"
+  HANDOFFS.forEach(function (h) { if (h[3] !== "ok" && d(h[0]) < today) h.atrasado = true; });
+  function sit(h) { return h.atrasado ? "bad" : h[3]; }
+  var SIT_TXT = { ok: "feito", warn: "em andamento", bad: "atrasado", todo: "pendente" };
+
+  document.getElementById("atualizado").textContent = d(ATUALIZADO).toLocaleDateString("pt-BR");
+  document.getElementById("commit").textContent = COMMIT;
+  document.getElementById("hoje").textContent = today.toLocaleDateString("pt-BR");
+
+  /* KPIs */
+  function dias(s) { var n = left(s); return n >= 0 ? String(n) : "passou"; }
+  var feitos = HANDOFFS.filter(function (h) { return h[3] === "ok"; }).length;
+  var atras = HANDOFFS.filter(function (h) { return h.atrasado; }).length;
+  var reqOk = REQ.filter(function (r) { return r[4] === "ok"; }).length;
+  var cur = SPRINTS.filter(function (s) { return today >= d(s[2]) && today <= d(s[3]); })[0];
+  var kpis = [
+    [cur ? cur[0] + (cur[0] === "—" ? "" : "") : (today < d(SPRINTS[0][2]) ? "pré-S0" : "—"), cur ? "sprint atual · " + cur[1] : "sprint atual"],
+    [dias("2027-01-08"), "dias até o code freeze (08/01)"],
+    [dias("2027-01-13"), "dias até a entrega interna (13/01)"],
+    [dias("2027-01-19"), "dias até o prazo oficial (19/01)"],
+    [reqOk + " / " + REQ.length, "requisitos do enunciado feitos"],
+    [feitos + " / " + HANDOFFS.length, "handoffs feitos" + (atras ? " · " + atras + " atrasado(s)" : "")]
+  ];
+  var kb = document.getElementById("kpis");
+  kpis.forEach(function (k) { kb.appendChild(el("div", "kpi", '<div class="v">' + k[0] + '</div><div class="l">' + k[1] + "</div>")); });
+
+  /* Sprints */
+  var sc = document.getElementById("sprint-cards");
+  SPRINTS.forEach(function (s) {
+    var hs = HANDOFFS.filter(function (h) { return sprintDe(h[0]) === s[0]; });
+    var ok = hs.filter(function (h) { return h[3] === "ok"; }).length;
+    var cls = s[5] === "pause" ? "pause" : today > d(s[3]) ? "done" : today >= d(s[2]) ? "now" : "";
+    var estado = s[5] === "pause" ? "" : cls === "now" ? " · <b style='display:inline'>agora</b>" : "";
+    var card = el("div", "sprint " + cls,
+      "<b>" + s[0] + " · " + s[1] + "</b><span class='d'>" + br(s[2]) + " – " + br(s[3]) + estado + "</span>" +
+      "<div class='m'>" + s[4] + "</div>" +
+      (hs.length ? "<div class='p' title='" + ok + " de " + hs.length + " handoffs'><span style='width:" + (ok / hs.length * 100) + "%'></span></div>" +
+        "<div class='d'>" + ok + " de " + hs.length + " handoffs</div>" : ""));
+    sc.appendChild(card);
+  });
+
+  /* Raias */
+  var ativos = {};
+  PEOPLE.forEach(function (p) { ativos[p.id] = true; });
+  var legend = document.getElementById("legend");
+  PEOPLE.forEach(function (p) {
+    var c = el("button", "chip", '<span class="dot" style="background:' + color(p.id) + '"></span>' + p.nome);
+    c.type = "button"; c.setAttribute("aria-pressed", "true");
+    c.onclick = function () { ativos[p.id] = !ativos[p.id]; c.setAttribute("aria-pressed", String(ativos[p.id])); renderLanes(); };
+    legend.appendChild(c);
+  });
+  legend.appendChild(el("span", "key", '<span class="dot" style="background:var(--muted)"></span>feito <span class="ring"></span>planejado'));
+
+  var tip = document.getElementById("tip");
+  function showTip(e, html) {
+    tip.innerHTML = html;
+    var r = e.target.getBoundingClientRect();
+    tip.style.opacity = 1;
+    var x = Math.min(window.innerWidth - tip.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2));
+    var y = r.top - tip.offsetHeight - 8;
+    if (y < 8) y = r.bottom + 8;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip() { tip.style.opacity = 0; }
+
+  function fundo(track, labels) {
+    var b = el("div", "band"); b.style.left = pct(RECESSO[0]) + "%"; b.style.width = (pct(RECESSO[1]) - pct(RECESSO[0])) + "%"; track.appendChild(b);
+    SPRINTS.forEach(function (s) {
+      if (s[5] === "pause") return;
+      var w = el("div", "week-band"); w.style.left = pct(s[2]) + "%"; track.appendChild(w);
+      if (labels) { var l = el("div", "week-label", "<b>" + s[0] + "</b> " + br(s[2])); l.style.left = pct(s[2]) + "%"; track.appendChild(l); }
+    });
+    var h = el("div", "milestone today"); h.style.left = pct(today) + "%"; track.appendChild(h);
+  }
+
+  function renderLanes() {
+    var lanes = document.getElementById("lanes");
+    lanes.innerHTML = "";
+    var axis = el("div", "axis"); axis.appendChild(el("div"));
+    var at = el("div", "track"); fundo(at, true);
+    MARCOS.forEach(function (m) {
+      var ms = el("div", "milestone"); ms.style.left = pct(m[0]) + "%"; at.appendChild(ms);
+      var lb = el("div", "ms-label", br(m[0]) + " " + m[1]); lb.style.left = pct(m[0]) + "%"; at.appendChild(lb);
+    });
+    var hl = el("div", "ms-label", "hoje"); hl.style.left = pct(today) + "%"; hl.style.color = "var(--accent)"; hl.style.top = "18px"; hl.style.bottom = "auto"; at.appendChild(hl);
+    axis.appendChild(at); lanes.appendChild(axis);
+
+    PEOPLE.forEach(function (p) {
+      if (!ativos[p.id]) return;
+      var lane = el("div", "lane");
+      lane.appendChild(el("div", "name", '<span class="dot" style="background:' + color(p.id) + '"></span>' + p.nome));
+      var tr = el("div", "track"); fundo(tr, false);
+      var seen = {};
+      function ponto(data, cls, bg, html, label) {
+        seen[data] = (seen[data] || 0) + 1;
+        var b = el("button", "ev " + cls); b.type = "button";
+        b.setAttribute("aria-label", label);
+        b.style.left = "calc(" + pct(data) + "% + " + (seen[data] - 1) * 11 + "px)";
+        if (cls.indexOf("plan") >= 0) b.style.borderColor = bg; else b.style.background = bg;
+        b.onmouseenter = b.onfocus = function (e) { showTip(e, html); };
+        b.onmouseleave = b.onblur = hideTip;
+        tr.appendChild(b);
+      }
+      EV.forEach(function (ev) {
+        if (ev[1] !== p.id) return;
+        ponto(ev[0], "", color(p.id), "<b>" + br(ev[0]) + " · " + p.nome + (ev[3] ? " · " + ev[3] : "") + "</b>" + ev[2], br(ev[0]) + ": " + strip(ev[2]));
+      });
+      HANDOFFS.forEach(function (h) {
+        if (h[3] === "ok" || quem(h).indexOf(p.id) < 0) return;
+        ponto(h[0], "plan" + (h.atrasado ? " late" : ""), color(p.id),
+          "<b>até " + br(h[0]) + " · " + p.nome + " · " + SIT_TXT[sit(h)] + "</b>" + h[2], "até " + br(h[0]) + ": " + strip(h[2]));
+      });
+      lane.appendChild(tr); lanes.appendChild(lane);
+    });
+  }
+  renderLanes();
+
+  /* Enunciado */
+  var REQ_TXT = { ok: "feito", warn: "em andamento", todo: "pendente" };
+  var nOk = REQ.filter(function (r) { return r[4] === "ok"; }).length, nW = REQ.filter(function (r) { return r[4] === "warn"; }).length;
+  document.getElementById("score").innerHTML = "<b>" + nOk + " de " + REQ.length + " feitos</b>" +
+    "<div class='bar' aria-hidden='true'><span style='width:" + (nOk / REQ.length * 100) + "%;background:var(--ok)'></span>" +
+    "<span style='width:" + (nW / REQ.length * 100) + "%;background:var(--warn)'></span></div>" +
+    "<span class='muted'>" + nW + " em andamento · " + (REQ.length - nOk - nW) + " pendentes</span>";
+  document.getElementById("req").innerHTML = "<tr><th>Bloco</th><th>#</th><th>Requisito</th><th>Onde</th><th>Desde</th><th>Situação</th></tr>" +
+    REQ.map(function (r) {
+      return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td class='onde'><code>" + r[3].split(" + ").join("</code> + <code>") +
+        "</code></td><td class='date'>" + (r[5] || "—") + "</td><td><span class='tag " + r[4] + "'>" + REQ_TXT[r[4]] + "</span></td></tr>";
+    }).join("");
+
+  /* Handoffs */
+  var tab = document.getElementById("tab-handoffs");
+  tab.innerHTML = "<tr><th>Até</th><th>Sprint</th><th>Quem</th><th>Entrega</th><th>Situação</th></tr>";
+  var linhas = HANDOFFS.map(function (h) {
+    var s = sit(h);
+    var tr = el("tr", "", "<td class='date'>" + br(h[0]) + "</td><td>" + sprintDe(h[0]) + "</td><td>" +
+      quem(h).map(function (q) { return '<span class="dot" style="background:' + color(q) + ';margin-right:5px"></span>' + pessoa(q).nome; }).join(", ") +
+      "</td><td>" + h[2] + "</td><td><span class='tag " + s + "'>" + (h[4] && s === "ok" ? h[4] : SIT_TXT[s]) + "</span>" +
+      (h[4] && s !== "ok" ? "<div class='muted' style='font-size:12px'>" + h[4] + "</div>" : "") + "</td>");
+    tr._h = h; tab.appendChild(tr); return tr;
+  });
+  var vazio = el("tr", "vazio", "<td colspan='5'>Nenhum handoff com esses filtros.</td>"); tab.appendChild(vazio);
+  var fData = document.getElementById("f-data"), fSpr = document.getElementById("f-sprint"),
+      fQuem = document.getElementById("f-quem"), fSit = document.getElementById("f-sit");
+  SPRINTS.forEach(function (s) { if (s[5] !== "pause") fSpr.appendChild(el("option", "", s[0])).value = s[0]; });
+  PEOPLE.forEach(function (p) { var o = el("option", "", p.nome); o.value = p.id; fQuem.appendChild(o); });
+  function aplicar() {
+    var n = 0;
+    linhas.forEach(function (tr) {
+      var h = tr._h, ok = true, t = d(h[0]);
+      if (fData.value === "vencidas") ok = t < today;
+      else if (fData.value === "7d") ok = t >= today && t - today <= 7 * DAY;
+      if (ok && fSpr.value) ok = sprintDe(h[0]) === fSpr.value;
+      if (ok && fQuem.value) ok = quem(h).indexOf(fQuem.value) >= 0;
+      if (ok && fSit.value) ok = sit(h) === fSit.value;
+      tr.style.display = ok ? "" : "none"; if (ok) n++;
+    });
+    vazio.style.display = n ? "none" : "";
+    document.getElementById("f-conta").textContent = n + " de " + linhas.length + " handoffs";
+  }
+  [fData, fSpr, fQuem, fSit].forEach(function (x) { x.addEventListener("change", aplicar); });
+  document.getElementById("f-limpar").onclick = function () { fData.value = fSpr.value = fQuem.value = fSit.value = ""; aplicar(); };
+  aplicar();
+
+  /* Pessoas */
+  var people = document.getElementById("people");
+  PEOPLE.forEach(function (p) {
+    var hs = HANDOFFS.filter(function (h) { return quem(h).indexOf(p.id) >= 0; });
+    var ok = hs.filter(function (h) { return h[3] === "ok"; }).length;
+    var evs = EV.filter(function (e) { return e[1] === p.id; });
+    var prox = hs.filter(function (h) { return h[3] !== "ok"; }).slice(0, 4);
+    var card = el("div", "person");
+    card.style.setProperty("--c", color(p.id));
+    card.innerHTML = "<h4>" + p.nome + "</h4><div class='part'>" + p.parte + "</div>" +
+      (evs.length ? "<h3 style='margin-top:4px'>Entregou</h3><ul>" + evs.map(function (e) { return "<li>" + br(e[0]) + " · " + e[2] + "</li>"; }).join("") + "</ul>" : "") +
+      (prox.length ? "<h3>Próximos</h3><ul>" + prox.map(function (h) { return "<li>" + br(h[0]) + " · " + h[2] + "</li>"; }).join("") + "</ul>" : "") +
+      "<div class='p'><span style='width:" + (hs.length ? ok / hs.length * 100 : 0) + "%'></span></div>" +
+      "<div class='n'>" + ok + " de " + hs.length + " handoffs · " + evs.length + " entregas registradas</div>";
+    people.appendChild(card);
+  });
+
+  /* Caminho crítico, pendências, próximos passos, riscos */
+  document.getElementById("path").innerHTML = PATH.map(function (s) {
+    var cls = d(s[1]) < today ? "bad" : "todo";
+    return "<span><span class='tag " + cls + "'>" + s[0] + " " + br(s[1]) + "</span></span>";
+  }).join(" → ");
+  document.getElementById("pend").innerHTML = "<tr><th>Decisão</th><th>Quem</th><th>Até</th></tr>" +
+    PEND.map(function (p) { return "<tr><td>" + p[0] + "</td><td>" + p[1] + "</td><td>" + p[2] + "</td></tr>"; }).join("");
+  document.getElementById("riscos").innerHTML = "<tr><th>Risco</th><th>Mitigação</th></tr>" +
+    RISCOS.map(function (r) { return "<tr><td>" + r[0] + "</td><td class='onde'>" + r[1] + "</td></tr>"; }).join("");
+  var abertos = HANDOFFS.filter(function (h) { return h[3] !== "ok"; })
+    .sort(function (a, b) { return d(a[0]) - d(b[0]); }).slice(0, 6);
+  document.getElementById("proximos").innerHTML = abertos.map(function (h) {
+    return "<li><span class='tag " + sit(h) + "'>" + br(h[0]) + "</span> <b>" + quem(h).map(function (q) { return pessoa(q).nome; }).join(", ") + ":</b> " + h[2] + "</li>";
+  }).join("");
+})();
+</script>
+</body>
+</html>
