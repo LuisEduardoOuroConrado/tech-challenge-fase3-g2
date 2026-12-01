@@ -1,0 +1,6 @@
+# Finais de linha LF no repositório (o grupo usa Windows e o CI roda em Linux)
+* text=auto eol=lf
+*.ipynb text eol=lf
+*.pdf binary
+*.png binary
+*.db binary

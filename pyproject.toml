@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medassist"
+version = "0.1.0"
+description = "Assistente médico com LLM ajustada (QLoRA), LangChain e fluxos LangGraph — Tech Challenge Fase 3, G2"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-core>=1,<2",
+    "langgraph>=1,<2",
+    "pydantic>=2.10,<3",
+    "python-dotenv>=1,<2",
+    "PyYAML>=6,<7",
+    "rich>=13.9,<15",
+    "typer>=0.15,<1",
+]
+
+[project.scripts]
+medassist = "medassist.cli:app"
+
+[project.optional-dependencies]
+# Inferência com o modelo ajustado servido localmente (GGUF no Ollama).
+ollama = ["langchain-ollama>=1,<2"]
+# Interface web.
+app = ["streamlit>=1.41,<2"]
+dev = [
+    "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
+    "ruff>=0.9,<1",
+]
+# As dependências de treino (transformers, peft, trl, bitsandbytes) ficam só no
+# notebook do Colab: precisam de GPU e não entram no CI.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config -m 'not llm_real'"
+testpaths = ["tests"]
+markers = [
+    "llm_real: usa um modelo real (Ollama ou provedor externo); rodar com pytest -m llm_real",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["medassist"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"

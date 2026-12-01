@@ -1,2 +1,34 @@
 # Configurações locais do Claude Code
 .claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Segredos
+.env
+
+# Saídas locais
+logs/
+
+# Pesos de modelo (adapter/GGUF ficam no Drive ou no Hugging Face Hub, não no git)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+models/
+checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
