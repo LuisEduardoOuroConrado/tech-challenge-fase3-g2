@@ -1,0 +1,52 @@
+# ADR 0001 — Fine-tuning com QLoRA em modelo pequeno, inferência local via Ollama
+
+**Data:** 01/12/2026 · **Situação:** proposta (técnica e infraestrutura) · escolha do modelo base em aberto até a S1 ·
+**Autor:** Luis Conrado · **Executor:** Pedro Henrique Klein (parte C)
+
+## Contexto
+
+- O enunciado exige fine-tuning de uma LLM ("LLaMA, Falcon ou outra") com dados do hospital (R1).
+- O grupo não tem GPU própria. A opção gratuita realista é o Colab com T4 de 16 GB, e o Kaggle (cota semanal)
+  fica de reserva. Sessões caem, e o tempo de GPU é limitado.
+- O assistente precisa rodar na máquina de cada integrante, para o desenvolvimento e o vídeo, e o CI não tem GPU.
+- O prazo é curto (19/01/2027), com recesso no meio. O 1º treino precisa sair na S1 para descobrir problemas
+  cedo.
+
+## Decisão
+
+1. **Técnica: QLoRA.** O modelo base é carregado em 4 bits (`bitsandbytes`, NF4) e o adapter LoRA é treinado
+   com `peft` + `trl` (`SFTTrainer`) no Colab T4, em notebook reproduzível: seed fixa, versões travadas e curva
+   de loss salva em `reports/`.
+2. **Tamanho: modelo instruct de 1,5 a 3 bilhões de parâmetros.** Os candidatos são **Qwen2.5-1.5B-Instruct**
+   e **Llama-3.2-3B-Instruct**. Pedro roda um teste curto com os dois na S1 e decide por:
+   (a) qualidade em português numa amostra do conjunto de validação; (b) caber no T4 com folga de memória;
+   (c) tempo por época. O resultado vira um ADR que complementa este.
+3. **Inferência: merge do adapter → GGUF quantizado → Ollama**, rodando em CPU na máquina de cada um. O
+   assistente fala com o modelo só pela interface do LangChain (`langchain-ollama`), então trocar de modelo é
+   configuração (`MEDASSIST_MODEL`), não código.
+4. **Pesos fora do git.** O adapter e o GGUF ficam no Google Drive do grupo (ou no Hugging Face Hub, P2). O
+   repositório guarda o notebook, a config de treino e as métricas.
+5. **CI e testes nunca dependem do modelo.** Usam um `FakeLLM` determinístico. Testes com modelo real levam
+   a marca `llm_real`.
+
+## Alternativas consideradas
+
+| Alternativa | Por que não |
+|-------------|-------------|
+| Fine-tuning completo (todos os pesos) | Não cabe num T4 nem para 1,5B com folga; é lento e arrisca perder conhecimento geral |
+| Modelo de 7–8B com QLoRA | Cabe no T4 no limite, mas o treino fica lento e a inferência em CPU fica lenta demais para a demo |
+| Fine-tuning via API (OpenAI, etc.) | Dado do "hospital" sairia para terceiros, tem custo, e o modelo não fica sob controle do grupo |
+| Falcon | Citado no enunciado, mas as versões pequenas são mais fracas em português e em instrução que Qwen/Llama |
+| Servir com `HuggingFacePipeline` local | Exige `torch` e mais memória em cada máquina; continua como plano B só para o vídeo no Colab |
+
+## Consequências
+
+- **Mais fácil:** treino cabe no Colab gratuito; a demo roda sem GPU; o CI fica rápido e estável.
+- **Mais difícil / riscos:**
+  - Modelo pequeno sabe pouco de medicina e de português clínico. Mitigação: RAG nos protocolos (o
+    conhecimento vem da fonte citada, não da memória do modelo) e avaliação honesta base × ajustado (A1–A2).
+  - Pode acontecer de o ajuste não ganhar do base. Plano B: o sistema segue com o modelo base no mesmo pipeline
+    e o relatório mostra o comparativo.
+  - A conversão para GGUF pode falhar com algum modelo. Por isso ela entra no teste da S1, não só no fim.
+  - Licenças: o Llama 3.2 exige aceitar a licença no Hugging Face antes do download. Para uso acadêmico,
+    os dois candidatos servem.

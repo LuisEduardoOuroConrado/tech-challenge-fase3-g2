@@ -3,8 +3,10 @@
 Uma decisão relevante por arquivo, numerada em sequência (`0001-titulo-curto.md`). Copie
 [`0000-modelo.md`](0000-modelo.md). Decisão mudou? Crie um novo ADR que substitui o anterior; não apague o antigo.
 
+Uma proposta vira **aceita** quando o PR é aprovado por pelo menos uma pessoa de outra parte.
+
 | # | Decisão | Situação |
 |---|---------|----------|
-| 0001 | Modelo base e técnica de fine-tuning | a escrever (S0) |
-| 0002 | Origem dos dados (sintéticos PT-BR + PubMedQA na avaliação) | a escrever (S0) |
-| 0003 | Segurança em camadas e aprovação humana | a escrever (S0) |
+| [0001](0001-qlora-modelo-pequeno-ollama.md) | QLoRA em modelo de 1,5–3B no Colab; inferência via GGUF/Ollama; CI sem modelo | proposta · modelo base sai na S1 (Pedro) |
+| [0002](0002-dados-sinteticos-ptbr.md) | Dados sintéticos em PT-BR para treino e base; PubMedQA só na avaliação | proposta · aguarda grupo (pendência 2) |
+| [0003](0003-seguranca-em-camadas.md) | Segurança em 4 camadas: prompt, guardrail determinístico, aprovação humana, auditoria com fontes | proposta |

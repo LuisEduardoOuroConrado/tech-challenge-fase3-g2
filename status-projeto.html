@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-01";
-  var COMMIT = "e85b04e";
+  var COMMIT = "240c8f1";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -282,7 +282,8 @@
     ["2026-12-01", "conrado", "Plano dividido em 4 partes (A–D) após a saída do Alexandre; merge na main", "e8f7785", 1],
     ["2026-12-01", "conrado", "Painel de status/evolução, AGENTS.md e CLAUDE.md", "d1631ed bc557c1", 0],
     ["2026-12-01", "conrado", "Esqueleto do repo: pacote medassist, CLI, testes e CI verde (Python 3.11)", "e85b04e", 1],
-    ["2026-12-01", "conrado", "Contratos em domain/ (9 modelos), fixtures, snapshot do schema e spec 04 (em revisão)", "", 1]
+    ["2026-12-01", "conrado", "Contratos em domain/ (9 modelos), fixtures, snapshot do schema e spec 04 (em revisão)", "240c8f1", 1],
+    ["2026-12-01", "conrado", "ADRs 0001 (QLoRA/Ollama), 0002 (dados sintéticos PT-BR) e 0003 (segurança em camadas) propostos", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -305,7 +306,7 @@
     ["2026-12-01", "conrado", "PLANEJAMENTO v0.1 + divisão em 4 partes", "ok", "feito 01/12 · e8f7785"],
     ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "ok", "feito 01/12 · e85b04e"],
     ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "warn", "implementados com fixtures e spec 04; falta revisão de B, C e D para congelar"],
-    ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "todo", ""],
+    ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "warn", "0001–0003 propostos; aguardam aprovação do grupo"],
     ["2026-12-04", "grupo",   "Specs dos módulos A–D aprovadas", "todo", ""],
     ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "todo", "ver tabela de pendências"],
     ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
