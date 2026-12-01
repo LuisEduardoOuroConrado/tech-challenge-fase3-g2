@@ -257,3 +257,41 @@ sistema continua funcionando com o modelo base no mesmo pipeline e o relatório 
 3. Vetor store: FAISS × Chroma.
 4. Nome do pacote (`medassist`?).
 5. Provedor para **gerar** os dados sintéticos (Groq gratuito, OpenAI com o crédito do Rodrigo?) — só para criar o dataset, nunca na resposta do assistente.
+
+---
+
+## 12. Reaproveitamento da Fase 2
+
+Repositório: <https://github.com/LuisEduardoOuroConrado/tech-challenge-fase2-g42>. O núcleo da Fase 2 (GA, rotas,
+frota) não serve aqui; o que serve é a infraestrutura de LLM, relatório, app e processo. **Regra:** cada peça entra
+quando o módulo dela começar, adaptada e com teste. Nada de copiar código sem uso.
+
+### 12.1 Trazer quase como está (só adaptar nomes)
+
+| Fase 2 | Uso na Fase 3 | Dono | Quando |
+|--------|---------------|------|--------|
+| `scripts/build_relatorio.py` + `reports/relatorio/estilo.css` | PDF a partir das seções em Markdown, com Mermaid, via Chrome headless; trocar repo, integrantes (sem o Alexandre) e capítulos | Pedro | S3/S4 |
+| `reports/secoes/<pessoa>-<tema>.md` | Cada um escreve a própria seção; o script junta | todos | S3 |
+| `.editorconfig` | Mesma codificação e mesmo final de linha para o grupo | Conrado | ✅ S0 |
+| `requirements.lock` | Versões travadas para o relatório e o vídeo serem reproduzíveis | Conrado | S2 |
+
+### 12.2 Trazer adaptando
+
+| Fase 2 | Como entra na Fase 3 | Dono |
+|--------|----------------------|------|
+| `llm/client.py` (OpenAI/Groq com nova tentativa em erro de limite) + `llm/cache.py` | **Só para gerar os dados sintéticos** (pendência 5): poupa a cota e deixa a geração reproduzível. O assistente fala com o Ollama pelo LangChain, não por este cliente | Beatriz / Rodrigo |
+| `llm/prompts.py` + `prompts/*.md` (prompts versionados) | Prompts do assistente em arquivo, com a versão registrada no `AuditEvent.model_version` | Rodrigo |
+| `is_faithful` + texto padrão de reserva (`llm/instructions.py`) | Camada 2 do ADR 0003: conferir a resposta contra os dados; se falhar, devolver texto seguro | Rodrigo |
+| `llm/evaluation.py` (critérios determinísticos sobre a resposta crua) | Base da rubrica de qualidade (A1) e do red-team (A3) | Pedro / Rodrigo |
+| `app/streamlit_app.py` + `tests/integration/test_streamlit_app.py` (`AppTest`) | Esqueleto do app e do teste de integração | Conrado (S3) |
+| `experiments/runner.py` (seeds fixas e registro de como cada resultado foi gerado) | Padrão das rodadas base × ajustado | Pedro |
+
+### 12.3 Modelos de documento
+
+- `docs/roteiro-video.md`: estrutura do roteiro (Beatriz).
+- `docs/arquitetura.md`: formato do diagrama Mermaid, para o diagrama do fluxo LangChain exigido no R14 (Conrado).
+- ADR 0006 da Fase 2 (specs e contratos entre módulos): citar no relatório como continuidade do método.
+
+### 12.4 Não trazer
+
+`ga/`, `baselines/`, `constraints/`, `data/`, `viz/` e as configs de frota e fitness (são específicos do problema de rotas).
