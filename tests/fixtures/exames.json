@@ -1,0 +1,47 @@
+[
+  {
+    "id": "EXA-00001",
+    "patient_id": "PAC-0001",
+    "tipo": "lactato",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T08:25:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00002",
+    "patient_id": "PAC-0001",
+    "tipo": "hemocultura (2 amostras)",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T08:25:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00003",
+    "patient_id": "PAC-0001",
+    "tipo": "creatinina",
+    "status": "critico",
+    "resultado": "3,4 mg/dL (basal 1,6 mg/dL)",
+    "solicitado_em": "2026-12-01T08:25:00-03:00",
+    "resultado_em": "2026-12-01T09:40:00-03:00"
+  },
+  {
+    "id": "EXA-00004",
+    "patient_id": "PAC-0002",
+    "tipo": "troponina ultrassensível",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T09:06:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00005",
+    "patient_id": "PAC-0002",
+    "tipo": "eletrocardiograma",
+    "status": "resultado",
+    "resultado": "ritmo sinusal, infradesnivelamento de ST de 1 mm em V4–V6",
+    "solicitado_em": "2026-12-01T09:03:00-03:00",
+    "resultado_em": "2026-12-01T09:10:00-03:00"
+  }
+]

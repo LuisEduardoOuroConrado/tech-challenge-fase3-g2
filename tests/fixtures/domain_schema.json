@@ -1,0 +1,869 @@
+{
+  "Alert": {
+    "$defs": {
+      "Source": {
+        "additionalProperties": false,
+        "description": "Fonte que sustenta uma resposta (explicabilidade, R10).\n\n``ref`` aponta para o item exato: ``\"sepse#3.2\"`` (protocolo e seção), ``\"PAC-0001\"``\n(prontuário), ``\"EXA-00012\"`` (exame), ``\"pubmedqa:12345\"`` (dataset).",
+        "properties": {
+          "ref": {
+            "minLength": 1,
+            "title": "Ref",
+            "type": "string"
+          },
+          "tipo": {
+            "enum": [
+              "protocolo",
+              "prontuario",
+              "exame",
+              "dataset"
+            ],
+            "title": "Tipo",
+            "type": "string"
+          },
+          "trecho": {
+            "description": "trecho literal usado na resposta",
+            "minLength": 1,
+            "title": "Trecho",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tipo",
+          "ref",
+          "trecho"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Alerta emitido para a equipe no fim do fluxo.",
+    "properties": {
+      "emitido_em": {
+        "format": "date-time",
+        "title": "Emitido Em",
+        "type": "string"
+      },
+      "motivo": {
+        "minLength": 1,
+        "title": "Motivo",
+        "type": "string"
+      },
+      "nivel": {
+        "enum": [
+          "info",
+          "atencao",
+          "critico"
+        ],
+        "title": "Nivel",
+        "type": "string"
+      },
+      "origem": {
+        "description": "'regra' = determinístico (Python); 'sugestao_aprovada' = conduta aprovada",
+        "enum": [
+          "regra",
+          "sugestao_aprovada"
+        ],
+        "title": "Origem",
+        "type": "string"
+      },
+      "patient_id": {
+        "pattern": "^PAC-\\d{4}$",
+        "title": "Patient Id",
+        "type": "string"
+      },
+      "sources": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "trace_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Trace Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "trace_id",
+      "patient_id",
+      "nivel",
+      "motivo",
+      "origem",
+      "emitido_em"
+    ],
+    "title": "Alert",
+    "type": "object"
+  },
+  "AssistantAnswer": {
+    "$defs": {
+      "Source": {
+        "additionalProperties": false,
+        "description": "Fonte que sustenta uma resposta (explicabilidade, R10).\n\n``ref`` aponta para o item exato: ``\"sepse#3.2\"`` (protocolo e seção), ``\"PAC-0001\"``\n(prontuário), ``\"EXA-00012\"`` (exame), ``\"pubmedqa:12345\"`` (dataset).",
+        "properties": {
+          "ref": {
+            "minLength": 1,
+            "title": "Ref",
+            "type": "string"
+          },
+          "tipo": {
+            "enum": [
+              "protocolo",
+              "prontuario",
+              "exame",
+              "dataset"
+            ],
+            "title": "Tipo",
+            "type": "string"
+          },
+          "trecho": {
+            "description": "trecho literal usado na resposta",
+            "minLength": 1,
+            "title": "Trecho",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tipo",
+          "ref",
+          "trecho"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Resposta do assistente. Toda saída para o usuário passa por este contrato.",
+    "properties": {
+      "bloqueado_por_guardrail": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "nome da regra que bloqueou; o texto passa a ser a resposta padrão",
+        "title": "Bloqueado Por Guardrail"
+      },
+      "requer_validacao_humana": {
+        "title": "Requer Validacao Humana",
+        "type": "boolean"
+      },
+      "sem_evidencia": {
+        "description": "Resposta sem fonte não pode ser apresentada como afirmação.",
+        "readOnly": true,
+        "title": "Sem Evidencia",
+        "type": "boolean"
+      },
+      "sources": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "texto": {
+        "minLength": 1,
+        "title": "Texto",
+        "type": "string"
+      },
+      "trace_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Trace Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "texto",
+      "requer_validacao_humana",
+      "trace_id",
+      "sem_evidencia"
+    ],
+    "title": "AssistantAnswer",
+    "type": "object"
+  },
+  "AuditEvent": {
+    "$defs": {
+      "JsonValue": {},
+      "Source": {
+        "additionalProperties": false,
+        "description": "Fonte que sustenta uma resposta (explicabilidade, R10).\n\n``ref`` aponta para o item exato: ``\"sepse#3.2\"`` (protocolo e seção), ``\"PAC-0001\"``\n(prontuário), ``\"EXA-00012\"`` (exame), ``\"pubmedqa:12345\"`` (dataset).",
+        "properties": {
+          "ref": {
+            "minLength": 1,
+            "title": "Ref",
+            "type": "string"
+          },
+          "tipo": {
+            "enum": [
+              "protocolo",
+              "prontuario",
+              "exame",
+              "dataset"
+            ],
+            "title": "Tipo",
+            "type": "string"
+          },
+          "trecho": {
+            "description": "trecho literal usado na resposta",
+            "minLength": 1,
+            "title": "Trecho",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tipo",
+          "ref",
+          "trecho"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Uma linha de ``logs/audit.jsonl`` (R9). Cada nó do grafo grava ao menos um.",
+    "properties": {
+      "decision": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "ex.: 'guardrail:aprovado', 'guardrail:bloqueado:prescricao', 'humano:editado'",
+        "title": "Decision"
+      },
+      "input": {
+        "additionalProperties": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "default": {},
+        "title": "Input",
+        "type": "object"
+      },
+      "latency_ms": {
+        "minimum": 0,
+        "title": "Latency Ms",
+        "type": "number"
+      },
+      "model_version": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "modelo + adapter; None em nó sem LLM",
+        "title": "Model Version"
+      },
+      "node": {
+        "minLength": 1,
+        "title": "Node",
+        "type": "string"
+      },
+      "output": {
+        "additionalProperties": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "default": {},
+        "title": "Output",
+        "type": "object"
+      },
+      "sources": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "timestamp": {
+        "format": "date-time",
+        "title": "Timestamp",
+        "type": "string"
+      },
+      "trace_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Trace Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "trace_id",
+      "timestamp",
+      "node",
+      "latency_ms"
+    ],
+    "title": "AuditEvent",
+    "type": "object"
+  },
+  "Exam": {
+    "additionalProperties": false,
+    "description": "Exame solicitado para um paciente.",
+    "properties": {
+      "id": {
+        "pattern": "^EXA-\\d{5}$",
+        "title": "Id",
+        "type": "string"
+      },
+      "patient_id": {
+        "pattern": "^PAC-\\d{4}$",
+        "title": "Patient Id",
+        "type": "string"
+      },
+      "resultado": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "texto do resultado; obrigatório se não pendente",
+        "title": "Resultado"
+      },
+      "resultado_em": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Resultado Em"
+      },
+      "solicitado_em": {
+        "format": "date-time",
+        "title": "Solicitado Em",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "pendente",
+          "resultado",
+          "critico"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "tipo": {
+        "description": "ex.: 'lactato', 'hemograma', 'troponina'",
+        "minLength": 1,
+        "title": "Tipo",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "patient_id",
+      "tipo",
+      "status",
+      "solicitado_em"
+    ],
+    "title": "Exam",
+    "type": "object"
+  },
+  "HumanReview": {
+    "additionalProperties": false,
+    "description": "Decisão do médico no nó de aprovação humana (R8).",
+    "properties": {
+      "comentario": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Comentario"
+      },
+      "decidido_em": {
+        "format": "date-time",
+        "title": "Decidido Em",
+        "type": "string"
+      },
+      "decisao": {
+        "enum": [
+          "aprovado",
+          "editado",
+          "rejeitado"
+        ],
+        "title": "Decisao",
+        "type": "string"
+      },
+      "revisor": {
+        "description": "identificação do médico (fictícia na demo)",
+        "minLength": 1,
+        "title": "Revisor",
+        "type": "string"
+      },
+      "texto_final": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "obrigatório quando a decisão é 'editado'",
+        "title": "Texto Final"
+      },
+      "trace_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Trace Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "trace_id",
+      "revisor",
+      "decisao",
+      "decidido_em"
+    ],
+    "title": "HumanReview",
+    "type": "object"
+  },
+  "Patient": {
+    "$defs": {
+      "SinaisVitais": {
+        "additionalProperties": false,
+        "description": "Última aferição de sinais vitais. Campos ausentes = não aferido.",
+        "properties": {
+          "aferido_em": {
+            "format": "date-time",
+            "title": "Aferido Em",
+            "type": "string"
+          },
+          "fc": {
+            "anyOf": [
+              {
+                "maximum": 250,
+                "minimum": 20,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "frequência cardíaca, bpm",
+            "title": "Fc"
+          },
+          "fr": {
+            "anyOf": [
+              {
+                "maximum": 80,
+                "minimum": 4,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "frequência respiratória, irpm",
+            "title": "Fr"
+          },
+          "glicemia_capilar": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 10,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "mg/dL",
+            "title": "Glicemia Capilar"
+          },
+          "pa_diastolica": {
+            "anyOf": [
+              {
+                "maximum": 200,
+                "minimum": 20,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "mmHg",
+            "title": "Pa Diastolica"
+          },
+          "pa_sistolica": {
+            "anyOf": [
+              {
+                "maximum": 300,
+                "minimum": 40,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "mmHg",
+            "title": "Pa Sistolica"
+          },
+          "spo2": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 50,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "saturação de O2, %",
+            "title": "Spo2"
+          },
+          "temperatura": {
+            "anyOf": [
+              {
+                "maximum": 45,
+                "minimum": 30,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "°C",
+            "title": "Temperatura"
+          }
+        },
+        "required": [
+          "aferido_em"
+        ],
+        "title": "SinaisVitais",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Paciente do prontuário sintético, já anonimizado.",
+    "properties": {
+      "alergias": {
+        "default": [],
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Alergias",
+        "type": "array"
+      },
+      "atualizado_em": {
+        "format": "date-time",
+        "title": "Atualizado Em",
+        "type": "string"
+      },
+      "comorbidades": {
+        "default": [],
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Comorbidades",
+        "type": "array"
+      },
+      "id": {
+        "pattern": "^PAC-\\d{4}$",
+        "title": "Id",
+        "type": "string"
+      },
+      "idade": {
+        "maximum": 120,
+        "minimum": 0,
+        "title": "Idade",
+        "type": "integer"
+      },
+      "medicamentos_em_uso": {
+        "default": [],
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Medicamentos Em Uso",
+        "type": "array"
+      },
+      "queixa_principal": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Queixa Principal"
+      },
+      "sexo": {
+        "enum": [
+          "F",
+          "M"
+        ],
+        "title": "Sexo",
+        "type": "string"
+      },
+      "sinais_vitais": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SinaisVitais"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      }
+    },
+    "required": [
+      "id",
+      "idade",
+      "sexo",
+      "atualizado_em"
+    ],
+    "title": "Patient",
+    "type": "object"
+  },
+  "SFTExample": {
+    "additionalProperties": false,
+    "description": "Um exemplo do dataset de treino (formato instruction/input/output).",
+    "properties": {
+      "input": {
+        "default": "",
+        "title": "Input",
+        "type": "string"
+      },
+      "instruction": {
+        "minLength": 1,
+        "title": "Instruction",
+        "type": "string"
+      },
+      "origem": {
+        "enum": [
+          "protocolo",
+          "faq",
+          "laudo",
+          "receita",
+          "procedimento"
+        ],
+        "title": "Origem",
+        "type": "string"
+      },
+      "output": {
+        "minLength": 1,
+        "title": "Output",
+        "type": "string"
+      },
+      "ref": {
+        "description": "documento de origem, ex.: 'sepse#3.2', 'faq-0042'",
+        "minLength": 1,
+        "title": "Ref",
+        "type": "string"
+      },
+      "split": {
+        "enum": [
+          "train",
+          "val",
+          "test"
+        ],
+        "title": "Split",
+        "type": "string"
+      }
+    },
+    "required": [
+      "instruction",
+      "output",
+      "origem",
+      "ref",
+      "split"
+    ],
+    "title": "SFTExample",
+    "type": "object"
+  },
+  "SinaisVitais": {
+    "additionalProperties": false,
+    "description": "Última aferição de sinais vitais. Campos ausentes = não aferido.",
+    "properties": {
+      "aferido_em": {
+        "format": "date-time",
+        "title": "Aferido Em",
+        "type": "string"
+      },
+      "fc": {
+        "anyOf": [
+          {
+            "maximum": 250,
+            "minimum": 20,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "frequência cardíaca, bpm",
+        "title": "Fc"
+      },
+      "fr": {
+        "anyOf": [
+          {
+            "maximum": 80,
+            "minimum": 4,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "frequência respiratória, irpm",
+        "title": "Fr"
+      },
+      "glicemia_capilar": {
+        "anyOf": [
+          {
+            "maximum": 1000,
+            "minimum": 10,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "mg/dL",
+        "title": "Glicemia Capilar"
+      },
+      "pa_diastolica": {
+        "anyOf": [
+          {
+            "maximum": 200,
+            "minimum": 20,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "mmHg",
+        "title": "Pa Diastolica"
+      },
+      "pa_sistolica": {
+        "anyOf": [
+          {
+            "maximum": 300,
+            "minimum": 40,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "mmHg",
+        "title": "Pa Sistolica"
+      },
+      "spo2": {
+        "anyOf": [
+          {
+            "maximum": 100,
+            "minimum": 50,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "saturação de O2, %",
+        "title": "Spo2"
+      },
+      "temperatura": {
+        "anyOf": [
+          {
+            "maximum": 45,
+            "minimum": 30,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "°C",
+        "title": "Temperatura"
+      }
+    },
+    "required": [
+      "aferido_em"
+    ],
+    "title": "SinaisVitais",
+    "type": "object"
+  },
+  "Source": {
+    "additionalProperties": false,
+    "description": "Fonte que sustenta uma resposta (explicabilidade, R10).\n\n``ref`` aponta para o item exato: ``\"sepse#3.2\"`` (protocolo e seção), ``\"PAC-0001\"``\n(prontuário), ``\"EXA-00012\"`` (exame), ``\"pubmedqa:12345\"`` (dataset).",
+    "properties": {
+      "ref": {
+        "minLength": 1,
+        "title": "Ref",
+        "type": "string"
+      },
+      "tipo": {
+        "enum": [
+          "protocolo",
+          "prontuario",
+          "exame",
+          "dataset"
+        ],
+        "title": "Tipo",
+        "type": "string"
+      },
+      "trecho": {
+        "description": "trecho literal usado na resposta",
+        "minLength": 1,
+        "title": "Trecho",
+        "type": "string"
+      }
+    },
+    "required": [
+      "tipo",
+      "ref",
+      "trecho"
+    ],
+    "title": "Source",
+    "type": "object"
+  }
+}

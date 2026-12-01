@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-01";
-  var COMMIT = "e8f7785";
+  var COMMIT = "e85b04e";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -279,7 +279,10 @@
   // Entregas realizadas: [data, pessoa, título, PR/commit, destaque]
   var EV = [
     ["2026-11-27", "conrado", "Enunciado transcrito e planejamento spec-driven v0.1", "816aa6d", 1],
-    ["2026-12-01", "conrado", "Plano dividido em 4 partes (A–D) após a saída do Alexandre; merge na main", "e8f7785", 1]
+    ["2026-12-01", "conrado", "Plano dividido em 4 partes (A–D) após a saída do Alexandre; merge na main", "e8f7785", 1],
+    ["2026-12-01", "conrado", "Painel de status/evolução, AGENTS.md e CLAUDE.md", "d1631ed bc557c1", 0],
+    ["2026-12-01", "conrado", "Esqueleto do repo: pacote medassist, CLI, testes e CI verde (Python 3.11)", "e85b04e", 1],
+    ["2026-12-01", "conrado", "Contratos em domain/ (9 modelos), fixtures, snapshot do schema e spec 04 (em revisão)", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -300,8 +303,8 @@
   // Handoffs: [prazo, quem (ids separados por vírgula), entrega, situação ok|warn|bad|todo, nota]
   var HANDOFFS = [
     ["2026-12-01", "conrado", "PLANEJAMENTO v0.1 + divisão em 4 partes", "ok", "feito 01/12 · e8f7785"],
-    ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "todo", ""],
-    ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "todo", ""],
+    ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "ok", "feito 01/12 · e85b04e"],
+    ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "warn", "implementados com fixtures e spec 04; falta revisão de B, C e D para congelar"],
     ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "todo", ""],
     ["2026-12-04", "grupo",   "Specs dos módulos A–D aprovadas", "todo", ""],
     ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "todo", "ver tabela de pendências"],
@@ -339,8 +342,8 @@
     ["Segurança", "R8", "Limites de atuação (sem prescrição sem validação)", "safety/guardrails.py + interrupt", "todo", ""],
     ["Segurança", "R9", "Logging para auditoria", "safety/audit.py (JSONL + trace_id)", "todo", ""],
     ["Segurança", "R10", "Explainability (fonte da informação)", "AssistantAnswer.sources[]", "todo", ""],
-    ["Código", "R11", "Projeto Python modularizado", "src/medassist/", "todo", ""],
-    ["Código", "R12", "README com instruções completas", "README.md", "todo", ""],
+    ["Código", "R11", "Projeto Python modularizado", "src/medassist/", "warn", "01/12"],
+    ["Código", "R12", "README com instruções completas", "README.md", "warn", "01/12"],
     ["Entrega", "R13", "Dataset anonimizado ou sintético", "data/synthetic/ + data/processed/", "todo", ""],
     ["Entrega", "R14", "Relatório: fine-tuning, assistente, diagrama, avaliação", "reports/ (PDF) + docs/arquitetura.md", "todo", ""],
     ["Entrega", "R15", "Vídeo ≤ 15 min", "YouTube não listado · docs/roteiro-video.md", "todo", ""]

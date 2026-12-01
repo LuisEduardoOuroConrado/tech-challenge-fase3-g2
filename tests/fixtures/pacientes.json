@@ -1,0 +1,52 @@
+[
+  {
+    "id": "PAC-0001",
+    "idade": 67,
+    "sexo": "F",
+    "queixa_principal": "febre há 2 dias, confusão mental e queda do estado geral",
+    "comorbidades": ["diabetes mellitus tipo 2", "doença renal crônica estágio 3"],
+    "alergias": ["dipirona"],
+    "medicamentos_em_uso": ["metformina", "losartana"],
+    "sinais_vitais": {
+      "pa_sistolica": 88,
+      "pa_diastolica": 52,
+      "fc": 118,
+      "fr": 26,
+      "temperatura": 38.9,
+      "spo2": 91,
+      "glicemia_capilar": 210,
+      "aferido_em": "2026-12-01T08:15:00-03:00"
+    },
+    "atualizado_em": "2026-12-01T08:20:00-03:00"
+  },
+  {
+    "id": "PAC-0002",
+    "idade": 54,
+    "sexo": "M",
+    "queixa_principal": "dor torácica em aperto há 40 minutos, irradiando para o braço esquerdo",
+    "comorbidades": ["hipertensão arterial", "tabagismo"],
+    "alergias": [],
+    "medicamentos_em_uso": ["anlodipino"],
+    "sinais_vitais": {
+      "pa_sistolica": 156,
+      "pa_diastolica": 94,
+      "fc": 96,
+      "fr": 20,
+      "temperatura": 36.6,
+      "spo2": 96,
+      "aferido_em": "2026-12-01T09:02:00-03:00"
+    },
+    "atualizado_em": "2026-12-01T09:05:00-03:00"
+  },
+  {
+    "id": "PAC-0003",
+    "idade": 29,
+    "sexo": "F",
+    "queixa_principal": "retorno ambulatorial, sem queixas",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": null,
+    "atualizado_em": "2026-11-28T14:00:00-03:00"
+  }
+]
