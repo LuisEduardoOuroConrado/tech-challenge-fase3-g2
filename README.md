@@ -8,6 +8,8 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 
 **Grupo:** Luis Conrado · Beatriz Honey · Pedro Henrique Klein · Rodrigo Edson Fernandes
 **Planejamento:** [`PLANEJAMENTO.md`](PLANEJAMENTO.md) · **Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md)
+**Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
+(painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
 
 > Status: **S0 — esqueleto do repositório.** Este README cresce com cada módulo; a versão final sai na S4.
 

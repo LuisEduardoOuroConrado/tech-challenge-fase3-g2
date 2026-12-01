@@ -52,6 +52,9 @@ mudar um contrato exige ADR e aviso ao grupo.
 
 ## Acompanhamento
 
-- [`status-projeto.html`](status-projeto.html) é o painel de status e evolução. Ao concluir uma entrega, atualize o
-  bloco `DADOS — atualize aqui` (handoff `"todo"` → `"ok"`, nova linha em `EV`, `ATUALIZADO` e `COMMIT`).
+- [`status-projeto.html`](status-projeto.html) é o painel de status e evolução, publicado pelo GitHub Pages em
+  <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html> (atualiza sozinho a cada
+  push na `main`).
+- **Todo push atualiza o painel no mesmo commit:** bloco `DADOS — atualize aqui` (handoff `"todo"` → `"warn"`/`"ok"`,
+  nova linha em `EV`, `ATUALIZADO` e `COMMIT` — este aponta para o último commit já existente).
 - Itens `[PENDENTE]` do planejamento dependem do grupo — não decida sozinho; registre a proposta.
