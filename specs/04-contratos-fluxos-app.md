@@ -1,6 +1,6 @@
 # Spec 04 — Contratos, fluxos LangGraph e app
 
-**Parte:** A · **Responsável:** Luis Conrado · **Revisor:** a definir (1 pessoa de outra parte) · **Situação:** §1 contratos **congelados** ·  §2 fluxos escrita em 08/12, aguarda revisor de outra parte
+**Parte:** A · **Responsável:** Luis Conrado · **Revisor:** — (aprovada por merge sem objeção) · **Situação:** §1 contratos **congelados** (PR #6) · §2 fluxos aprovada (PR #4) · §3 app a escrever (S3)
 
 Esta spec é entregue em duas etapas. A **seção 1 (contratos)** fecha na S0, porque as partes B, C e D dependem
 dela. As seções 2 e 3 (fluxos e app) entram na S1.
