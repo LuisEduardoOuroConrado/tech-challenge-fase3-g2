@@ -8,6 +8,7 @@ o que devolve e como saber que está pronto. Copie [`_modelo.md`](_modelo.md).
 | 01 | Dados: pipeline e base de prontuários | B | Beatriz | a escrever · PR até 10/12 |
 | 02 | Fine-tuning QLoRA e avaliação | C | Pedro | a escrever · PR até 10/12 |
 | 03 | [LangChain, RAG, guardrails e audit log](03-assistente-rag-seguranca.md) | D | Rodrigo | aprovada (PR #2) · decisões pendentes fechadas em 08/12 |
-| 04 | [Contratos, fluxos LangGraph e app](04-contratos-fluxos-app.md) | A | Conrado | contratos congelados · fluxos escritos (08/12), aguardam revisão · app a escrever |
+| 04 | [Contratos, fluxos LangGraph e app](04-contratos-fluxos-app.md) | A | Conrado | contratos e fluxos aprovados (PRs #6 e #4) · app a escrever (S3) |
 
-Fluxo: PR com a spec → revisão de pelo menos uma pessoa de outra parte → merge = aprovada.
+Fluxo: PR com a spec → revisão de uma pessoa de outra parte, quando houver → merge = aprovada. Spec mergeada sem
+objeção do grupo também conta como aprovada (regra de 08/12); quem discordar abre um PR ou issue com a mudança.

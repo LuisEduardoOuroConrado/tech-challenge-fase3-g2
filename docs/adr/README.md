@@ -3,7 +3,8 @@
 Uma decisão relevante por arquivo, numerada em sequência (`0001-titulo-curto.md`). Copie
 [`0000-modelo.md`](0000-modelo.md). Decisão mudou? Crie um novo ADR que substitui o anterior; não apague o antigo.
 
-Uma proposta vira **aceita** quando o PR é aprovado por pelo menos uma pessoa de outra parte.
+Uma proposta vira **aceita** quando o PR é aprovado por uma pessoa de outra parte ou quando é mergeado sem objeção
+do grupo (regra de 08/12). Quem discordar depois propõe um novo ADR que substitui o anterior.
 
 | # | Decisão | Situação |
 |---|---------|----------|

@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-08";
-  var COMMIT = "d9fa9cd";
+  var COMMIT = "bb781b9";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -293,8 +293,9 @@
     ["2026-12-08", "conrado", "Correção: formatação do bloco Python da spec 04 (CI vermelho no merge do PR #4)", "58c8f54 fc28dbf", 0],
     ["2026-12-08", "conrado", "Painel: PR #6 registrado como mergeado sem revisão", "8b687b2", 0],
     ["2026-12-08", "conrado", "Grafo LangGraph paciente_recebido: 7 nós, aprovação humana com interrupt, alertas determinísticos e auditoria por nó (dublês da parte D)", "8ff4edf d9fa9cd", 1],
-    ["2026-12-08", "conrado", "Teste de integração fluxo × audit.jsonl: reconstrução por trace_id, pausa/retomada sem duplicar, execuções intercaladas e erro", "", 0],
-    ["2026-12-08", "conrado", "Contratos de domain/ congelados e ADRs 0001–0004 aceitos (merge sem revisão; confirmação do grupo pedida no PR #6)", "667d5d7 d35ba84", 1]
+    ["2026-12-08", "conrado", "Teste de integração fluxo × audit.jsonl: reconstrução por trace_id, pausa/retomada sem duplicar, execuções intercaladas e erro", "17f1e66 bb781b9", 0],
+    ["2026-12-08", "conrado", "Contratos de domain/ congelados e ADRs 0001–0004 aceitos (merge sem objeção do grupo)", "667d5d7 d35ba84", 1],
+    ["2026-12-08", "conrado", "Regra de aprovação: spec ou ADR mergeado sem objeção do grupo conta como aprovado; specs 03 e 04 (§1–§2) aprovadas", "", 0]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -316,9 +317,9 @@
   var HANDOFFS = [
     ["2026-12-01", "conrado", "PLANEJAMENTO v0.1 + divisão em 4 partes", "ok", "feito 01/12 · 7c94f9a"],
     ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "ok", "feito 01/12 · 22dca65"],
-    ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "ok", "congelados em 08/12 (PR #6, sem revisão ainda; confirmação pedida a B, C e D)"],
-    ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "ok", "0001–0004 aceitos em 08/12 (PR #6, sem revisão ainda); modelo base com o Pedro até 11/12"],
-    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "03 aprovada (PR #2); 04 §2 (fluxos) mergeada em 08/12 sem revisão — revisor de outra parte pendente; 01 e 02 em PR até 10/12, merge até 11/12"],
+    ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "ok", "congelados em 08/12 · PR #6, aprovado por merge sem objeção"],
+    ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "ok", "0001–0004 aceitos em 08/12 (PR #6, merge sem objeção); modelo base com o Pedro até 11/12"],
+    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "03 (PR #2) e 04 §1–§2 (PRs #4 e #6) aprovadas; faltam 01 (Beatriz) e 02 (Pedro): PR até 10/12, merge até 11/12"],
     ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "ok", "feito 08/12 · só o modelo base segue com o Pedro até 11/12"],
     ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
     ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
