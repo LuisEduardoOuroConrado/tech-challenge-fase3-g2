@@ -106,16 +106,16 @@ Tipo interno do módulo (não é contrato congelado), montado só com contratos 
 
 ```python
 class EstadoPacienteRecebido(TypedDict, total=False):
-    trace_id: str                      # também é o thread_id do checkpointer
+    trace_id: str  # também é o thread_id do checkpointer
     patient_id: str
     paciente: Patient | None
     exames: list[Exam]
     protocolos: list[Source]
     sugestao: AssistantAnswer | None
-    guardrail: str                     # ResultadoGuardrail.decision, ex.: "guardrail:aprovado"
+    guardrail: str  # ResultadoGuardrail.decision, ex.: "guardrail:aprovado"
     revisao: HumanReview | None
     alertas: list[Alert]
-    encerrado: str | None              # motivo de fim antecipado, ex.: "paciente_inexistente"
+    encerrado: str | None  # motivo de fim antecipado, ex.: "paciente_inexistente"
 ```
 
 ### Interface pública (`flows/paciente_recebido.py`)
