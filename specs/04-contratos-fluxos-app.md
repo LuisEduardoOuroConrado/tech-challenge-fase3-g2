@@ -1,6 +1,6 @@
 # Spec 04 — Contratos, fluxos LangGraph e app
 
-**Parte:** A · **Responsável:** Luis Conrado · **Revisor:** a definir (1 pessoa de outra parte) · **Situação:** rascunho · §1 contratos em revisão · §2 fluxos escrita em 08/12, aguarda revisor de outra parte
+**Parte:** A · **Responsável:** Luis Conrado · **Revisor:** a definir (1 pessoa de outra parte) · **Situação:** §1 contratos **congelados** ·  §2 fluxos escrita em 08/12, aguarda revisor de outra parte
 
 Esta spec é entregue em duas etapas. A **seção 1 (contratos)** fecha na S0, porque as partes B, C e D dependem
 dela. As seções 2 e 3 (fluxos e app) entram na S1.
@@ -55,7 +55,7 @@ As fixtures `pacientes`, `exames` e `sft_exemplos` do `tests/conftest.py` já de
 - [x] Modelos da tabela implementados em `src/medassist/domain/models.py`.
 - [x] Testes das regras (imutabilidade, campos extras, padrões de id, exame × status, edição humana, fontes).
 - [x] Snapshot do schema: qualquer mudança faz `test_contratos_congelados.py` falhar até ser regenerado.
-- [ ] Aprovado por uma pessoa de outra parte (regra de 08/12, igual à das specs) → contratos **congelados**.
+- [x] Aprovado por uma pessoa de outra parte (regra de 08/12, igual à das specs) → contratos **congelados**.
       As partes B e C pedem mudança depois disso pela regra abaixo.
 
 ### Mudanças depois de congelado

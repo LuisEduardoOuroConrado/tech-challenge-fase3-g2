@@ -1,6 +1,6 @@
 # ADR 0004 — Busca nos protocolos com BM25 próprio no P0; embeddings no P1
 
-**Data:** 08/12/2026 · **Situação:** proposta (decidida em 08/12; aceita no merge do PR) ·
+**Data:** 08/12/2026 · **Situação:** aceita (pendência 3, decidida em 08/12) ·
 **Autor:** Luis Conrado, sobre a proposta da spec 03 · **Executor:** Rodrigo Edson Fernandes (parte D)
 
 ## Contexto

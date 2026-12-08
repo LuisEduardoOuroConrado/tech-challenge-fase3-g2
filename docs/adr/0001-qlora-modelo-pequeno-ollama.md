@@ -1,6 +1,6 @@
 # ADR 0001 — Fine-tuning com QLoRA em modelo pequeno, inferência local via Ollama
 
-**Data:** 01/12/2026 · **Situação:** proposta (técnica e infraestrutura) · escolha do modelo base em aberto até a S1 ·
+**Data:** 01/12/2026 · **Situação:** aceita (técnica e infraestrutura) · modelo base: o Pedro decide até 11/12 e registra aqui ·
 **Autor:** Luis Conrado · **Executor:** Pedro Henrique Klein (parte C)
 
 ## Contexto
