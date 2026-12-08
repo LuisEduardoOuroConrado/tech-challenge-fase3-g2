@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-08";
-  var COMMIT = "d35ba84";
+  var COMMIT = "8b687b2";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -291,6 +291,8 @@
     ["2026-12-08", "conrado", "Pendências da seção 11 fechadas (BM25 no P0 → ADR 0004, OpenAI para gerar dados, PT-BR sintético, medassist, fontes só citadas); prazo das specs: PR 10/12, merge 11/12", "b320e3d 30e3dad", 1],
     ["2026-12-08", "conrado", "Spec 04 §2: grafo paciente_recebido, interrupt de aprovação humana e regras de alerta determinísticas", "6a99206 7d2173a", 1],
     ["2026-12-08", "conrado", "Correção: formatação do bloco Python da spec 04 (CI vermelho no merge do PR #4)", "58c8f54 fc28dbf", 0],
+    ["2026-12-08", "conrado", "Painel: PR #6 registrado como mergeado sem revisão", "8b687b2", 0],
+    ["2026-12-08", "conrado", "Grafo LangGraph paciente_recebido: 7 nós, aprovação humana com interrupt, alertas determinísticos e auditoria por nó (dublês da parte D)", "", 1],
     ["2026-12-08", "conrado", "Contratos de domain/ congelados e ADRs 0001–0004 aceitos (merge sem revisão; confirmação do grupo pedida no PR #6)", "667d5d7 d35ba84", 1]
   ];
 
@@ -321,7 +323,7 @@
     ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
     ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "todo", ""],
     ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "todo", ""],
-    ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "todo", ""],
+    ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
     ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "todo", ""],
