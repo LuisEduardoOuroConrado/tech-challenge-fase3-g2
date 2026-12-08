@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from medassist.domain import AssistantAnswer, AuditEvent, Exam, Patient, Source, novo_trace_id
 
@@ -79,6 +80,25 @@ class Resultado:
 def verificar_saida_falso(texto: str) -> Resultado:
     """Bloqueia só o marcador ``PRESCREVO`` (a regra real é da parte D)."""
     return Resultado(False, "prescricao") if "PRESCREVO" in texto else Resultado(True)
+
+
+@dataclass
+class AuditJsonl:
+    """Dublê do ``AuditLogger`` (spec 03): uma linha JSON por evento, UTF-8, append."""
+
+    caminho: Path
+
+    def registrar(self, evento: AuditEvent) -> None:
+        self.caminho.parent.mkdir(parents=True, exist_ok=True)
+        with self.caminho.open("a", encoding="utf-8") as arquivo:
+            arquivo.write(evento.model_dump_json() + "\n")
+
+    def eventos(self, trace_id: str) -> list[AuditEvent]:
+        if not self.caminho.exists():
+            return []
+        linhas = self.caminho.read_text(encoding="utf-8").splitlines()
+        todos = (AuditEvent.model_validate_json(linha) for linha in linhas if linha.strip())
+        return [e for e in todos if e.trace_id == trace_id]
 
 
 @dataclass
