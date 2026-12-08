@@ -214,15 +214,25 @@ PAC-0003 (sem sinais vitais nem exames) → nenhum.
 
 S1 (11/12), com dublês de `responder`, `verificar_saida` e `auditar` nas assinaturas da spec 03:
 
-- [ ] `iniciar(grafo, "PAC-0001")` para em `aguardando_revisao` com a sugestão, as fontes e os alertas previstos
+- [x] `iniciar(grafo, "PAC-0001")` para em `aguardando_revisao` com a sugestão, as fontes e os alertas previstos
       no payload.
-- [ ] `retomar` com `aprovado` → `concluido`, alertas de regra + 1 alerta `sugestao_aprovada`.
-- [ ] `retomar` com `editado` → alerta usa o `texto_final`; com `rejeitado` → só alertas de regra.
-- [ ] `retomar` com `trace_id` diferente → `ValueError`, grafo continua parado.
-- [ ] `PAC-9999` → `encerrado` com motivo `paciente_inexistente`; o dublê de `responder` não é chamado.
-- [ ] Sugestão bloqueada → não passa por `aprovacao_humana`; alertas de regra emitidos.
-- [ ] `alertas_de_regra`: cada regra com um caso que dispara e um que não; o exemplo PAC-0001/PAC-0003 acima.
-- [ ] Todo nó executado aparece no log com o mesmo `trace_id`; `aprovacao_humana` grava **um** evento, não dois.
+- [x] `retomar` com `aprovado` → `concluido`, alertas de regra + 1 alerta `sugestao_aprovada`.
+- [x] `retomar` com `editado` → alerta usa o `texto_final`; com `rejeitado` → só alertas de regra.
+- [x] `retomar` com `trace_id` diferente → `ValueError`, grafo continua parado.
+- [x] `PAC-9999` → `encerrado` com motivo `paciente_inexistente`; o dublê de `responder` não é chamado.
+- [x] Sugestão bloqueada → não passa por `aprovacao_humana`; alertas de regra emitidos.
+- [x] `alertas_de_regra`: cada regra com um caso que dispara e um que não; o exemplo PAC-0001/PAC-0003 acima.
+- [x] Todo nó executado aparece no log com o mesmo `trace_id`; `aprovacao_humana` grava **um** evento, não dois.
+
+Implementado em `flows/` com os dublês em `tests/dubles.py` (`test_fluxo_paciente_recebido.py`,
+`test_alertas.py`). Descobertas da implementação:
+
+- Ao restaurar o checkpoint, o LangGraph reconstrói os contratos **sem validar** e os modelos aninhados
+  (`sources`, `sinais_vitais`) voltam como `dict`. `flows/estado.py::normalizar` revalida o estado lido.
+- Se a retomada falha dentro do nó, o LangGraph guarda o valor inválido e o repete nas tentativas seguintes.
+  Por isso `retomar` valida o `HumanReview` (mesmo `trace_id`, execução parada) **antes** de retomar.
+- O checkpointer (`novo_checkpointer()`) libera explicitamente os contratos de `domain/` no serializador,
+  que avisa que vai bloquear tipos não registrados.
 
 S2 (18/12):
 
