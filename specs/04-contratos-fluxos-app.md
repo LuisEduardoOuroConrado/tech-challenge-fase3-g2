@@ -240,6 +240,7 @@ S2 (18/12):
 - [ ] `medassist fluxo PAC-0001` de ponta a ponta na CLI; com `MEDASSIST_LLM=ollama`, roda com o modelo real
       (teste `llm_real`).
 - [ ] Teste de integração em `tests/integration/` lendo o `audit.jsonl` e reconstruindo a execução pelo `trace_id`.
+      Adiantado em 08/12 com o dublê `AuditJsonl` (`test_audit_fluxo.py`); fecha quando rodar com o `AuditLogger` real.
 
 ### Dependências
 
