@@ -1,6 +1,6 @@
 # ADR 0002 — Dados sintéticos em PT-BR para treino e base do hospital; PubMedQA só na avaliação
 
-**Data:** 01/12/2026 · **Situação:** proposta (pendências 2 e 5 decididas em 08/12; aceita no merge do PR) ·
+**Data:** 01/12/2026 · **Situação:** aceita (pendências 2 e 5 decididas em 08/12) ·
 **Autor:** Luis Conrado · **Executora:** Beatriz Honey (parte B)
 
 ## Contexto

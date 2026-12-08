@@ -1,6 +1,6 @@
 # ADR 0003 — Segurança em camadas, aprovação humana obrigatória, auditoria e fontes
 
-**Data:** 01/12/2026 · **Situação:** proposta · **Autor:** Luis Conrado ·
+**Data:** 01/12/2026 · **Situação:** aceita · **Autor:** Luis Conrado ·
 **Executores:** Rodrigo Edson Fernandes (guardrails, audit log — parte D) e Luis Conrado (aprovação humana — parte A)
 
 ## Contexto
