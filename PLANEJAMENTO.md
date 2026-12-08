@@ -6,7 +6,7 @@ LangChain, com fluxos de decisão automatizados e seguros em LangGraph.
 **Repositório:** <https://github.com/LuisEduardoOuroConrado/tech-challenge-fase3-g2>
 **Grupo (4):** Luis Conrado · Beatriz Honey · Pedro Henrique Klein · Rodrigo Edson Fernandes
 (Alexandre Akio saiu da equipe; a parte dele na Fase 2 — integração, app, CI e entregáveis — foi absorvida pelas 4 partes da seção 7.)
-**Nome do pacote Python:** `medassist` [PENDENTE — sugestão]
+**Nome do pacote Python:** `medassist` [FECHADO — 08/12]
 **Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md)
 
 > Status: **v0.1 — rascunho para o grupo.** [FECHADO] = decidido; [PENDENTE] = depende do grupo (seção 11).
@@ -45,7 +45,7 @@ Mesmo princípio da Fase 2: **P0** = obrigatório para a nota; **P1** = diferenc
 
 ### 2.1 Modelo e onde treinar → **QLoRA em modelo pequeno no Colab/Kaggle (T4 16 GB)** [FECHADO]
 
-- Modelo base: **Qwen2.5-1.5B-Instruct** ou **Llama-3.2-3B-Instruct** [PENDENTE — Pedro testa os dois na S1;
+- Modelo base: **Qwen2.5-1.5B-Instruct** ou **Llama-3.2-3B-Instruct** [PENDENTE — Pedro testa os dois e decide até 11/12;
   Qwen costuma ir melhor em português, Llama é o exemplo citado no enunciado].
 - Técnica: QLoRA (4 bits, `peft` + `trl` SFTTrainer). Adapter LoRA salvo no repositório (ou no Hugging Face Hub).
 - Treino em notebook reproduzível (seed fixa, versões travadas, métricas de loss salvas em `reports/`).
@@ -53,7 +53,7 @@ Mesmo princípio da Fase 2: **P0** = obrigatório para a nota; **P1** = diferenc
   Alternativa: `HuggingFacePipeline` no próprio Colab para o vídeo.
 - CI e testes **nunca** dependem do modelo real: usam `FakeLLM` determinístico.
 
-### 2.2 Dados → **sintéticos em PT-BR como base "do hospital"** [PENDENTE — confirmar]
+### 2.2 Dados → **sintéticos em PT-BR como base "do hospital"** [FECHADO — 08/12, ADR 0002]
 
 | Fonte | Uso | Observação |
 |-------|-----|------------|
@@ -134,7 +134,7 @@ specs/  docs/adr/  docs/enunciado/  reports/  tests/  .github/workflows/
 ```
 
 Stack: Python 3.11 · transformers, peft, trl, bitsandbytes (só no Colab) · langchain, langgraph,
-langchain-ollama · SQLite · FAISS ou Chroma [PENDENTE] · Streamlit · pytest, ruff · GitHub Actions.
+langchain-ollama · SQLite · busca BM25 própria no P0 e embeddings no P1 (ADR 0004) · Streamlit · pytest, ruff · GitHub Actions.
 
 ---
 
@@ -250,13 +250,24 @@ sistema continua funcionando com o modelo base no mesmo pipeline e o relatório 
 
 ---
 
-## 11. Pendências [PENDENTE]
+## 11. Pendências
 
-1. Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B (Pedro decide na S1 com um teste rápido).
-2. Dados: confirmar PT-BR sintético como base + PubMedQA só para avaliação.
-3. Vetor store: FAISS × Chroma.
-4. Nome do pacote (`medassist`?).
-5. Provedor para **gerar** os dados sintéticos (Groq gratuito, OpenAI com o crédito do Rodrigo?) — só para criar o dataset, nunca na resposta do assistente.
+Fechadas em 08/12 (proposta do Conrado sobre as sugestões das specs e ADRs; confirmação do grupo no PR que
+registrou as decisões).
+
+| # | Pendência | Decisão | Situação |
+|---|-----------|---------|----------|
+| 1 | Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B | Pedro decide **até 11/12** com teste rápido no Colab (PT-BR, memória na T4, formato de chat) e registra no ADR 0001 | [PENDENTE — Pedro, 11/12] |
+| 2 | Dados | PT-BR sintético como base do hospital; PubMedQA só na avaliação (ADR 0002) | [FECHADO] |
+| 3 | Vetor store: FAISS × Chroma | Nenhum dos dois no P0: **BM25 próprio** atrás de `BuscadorProtocolos`; embeddings (`InMemoryVectorStore` + `bge-m3`) no P1 como experimento A4 (ADR 0004) | [FECHADO] |
+| 4 | Nome do pacote | `medassist` | [FECHADO] |
+| 5 | Provedor para **gerar** os dados sintéticos | **OpenAI, com o crédito do Rodrigo**, só para criar o dataset, nunca na resposta do assistente; respostas em cache para a geração ser reproduzível e poupar crédito (ADR 0002) | [FECHADO] |
+| 6 | Fontes em `AssistantAnswer.sources` (spec 03) | Só as citadas com `[ref]` no texto; nenhuma citada → "sem evidência". A rubrica A1 mede o efeito; se for ruim, troca-se por todo o contexto | [FECHADO] |
+
+**Specs dos módulos (handoff da S0, replanejado):** spec 03 aprovada (PR #2); specs 01 (Beatriz) e 02 (Pedro) e
+spec 04 §2 (fluxos, Conrado) em PR **até 10/12**; revisão cruzada e merge **até 11/12**. A spec 04 §1
+(contratos de `domain/`) congela com a aprovação de **uma pessoa de outra parte**, mesma regra das specs;
+mudanças depois disso seguem a regra de ADR.
 
 ---
 

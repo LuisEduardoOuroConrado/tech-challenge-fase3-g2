@@ -265,8 +265,8 @@
 <script>
 (function () {
   /* ================== DADOS — atualize aqui ================== */
-  var ATUALIZADO = "2026-12-07";
-  var COMMIT = "9114a65";
+  var ATUALIZADO = "2026-12-08";
+  var COMMIT = "6c7e806";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -287,7 +287,8 @@
     ["2026-12-01", "conrado", "Painel publicado no GitHub Pages; link no README e no AGENTS.md", "7ec6421", 0],
     ["2026-12-01", "conrado", "Planejamento §12: reaproveitamento da Fase 2 por dono; .editorconfig", "701501a", 0],
     ["2026-12-01", "conrado", "E-mail do git corrigido (gemail → gmail) e histórico reescrito: commits ligados à conta no GitHub", "", 0],
-    ["2026-12-07", "rodrigo", "Spec 03 (LangChain, RAG, guardrails e audit log) em revisão; propostas: BM25 no P0 e fontes só citadas", "", 1]
+    ["2026-12-07", "rodrigo", "Spec 03 (LangChain, RAG, guardrails e audit log) aprovada no PR #2; propostas: BM25 no P0 e fontes só citadas", "2a7c674 6c7e806", 1],
+    ["2026-12-08", "conrado", "Pendências da seção 11 fechadas (BM25 no P0 → ADR 0004, OpenAI para gerar dados, PT-BR sintético, medassist, fontes só citadas); prazo das specs: PR 10/12, merge 11/12", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -309,10 +310,10 @@
   var HANDOFFS = [
     ["2026-12-01", "conrado", "PLANEJAMENTO v0.1 + divisão em 4 partes", "ok", "feito 01/12 · 7c94f9a"],
     ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "ok", "feito 01/12 · 22dca65"],
-    ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "warn", "implementados com fixtures e spec 04; falta revisão de B, C e D para congelar"],
+    ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "warn", "implementados com fixtures e spec 04; congela com a aprovação de 1 pessoa de outra parte (regra de 08/12)"],
     ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "warn", "0001–0003 propostos; aguardam aprovação do grupo"],
-    ["2026-12-04", "grupo",   "Specs dos módulos A–D aprovadas", "todo", ""],
-    ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "todo", "ver tabela de pendências"],
+    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "03 aprovada (PR #2); 01, 02 e 04 §2 em PR até 10/12, merge até 11/12 (replanejado de 04/12)"],
+    ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "ok", "feito 08/12 · só o modelo base segue com o Pedro até 11/12"],
     ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
     ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
     ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "todo", ""],
@@ -355,11 +356,7 @@
   ];
 
   var PEND = [
-    ["Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B", "Pedro", "S1"],
-    ["Dados: PT-BR sintético + PubMedQA só na avaliação", "grupo", "S0"],
-    ["Vector store: FAISS × Chroma", "Rodrigo", "S0"],
-    ["Nome do pacote (<code>medassist</code>?)", "grupo", "S0"],
-    ["Provedor para gerar os dados sintéticos", "Beatriz / Rodrigo", "S0"]
+    ["Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B (teste rápido no Colab; registrar no ADR 0001)", "Pedro", "11/12"]
   ];
 
   var RISCOS = [

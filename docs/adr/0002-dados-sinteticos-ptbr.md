@@ -1,6 +1,6 @@
 # ADR 0002 — Dados sintéticos em PT-BR para treino e base do hospital; PubMedQA só na avaliação
 
-**Data:** 01/12/2026 · **Situação:** proposta, aguardando confirmação do grupo (pendência 2) ·
+**Data:** 01/12/2026 · **Situação:** proposta (pendências 2 e 5 decididas em 08/12; aceita no merge do PR) ·
 **Autor:** Luis Conrado · **Executora:** Beatriz Honey (parte B)
 
 ## Contexto
@@ -30,8 +30,9 @@
    fine-tuning piorou o conhecimento médico geral. Ele não entra no treino.
 5. **MedQuAD fica como P2:** só se sobrar tempo, para aumentar o volume de treino, porque exigiria tradução.
 6. **LLM externa só para *gerar* dados**, nunca para responder no assistente. Qual provedor usar
-   (Groq gratuito × OpenAI) é a pendência 5. Tudo que for gerado passa pela curadoria antes de virar dado de
-   treino.
+   (pendência 5, decidida em 08/12): **OpenAI, com o crédito do Rodrigo**; as respostas ficam em cache
+   (`llm/cache.py` da Fase 2) para a geração ser reproduzível e não gastar crédito duas vezes. Tudo que for
+   gerado passa pela curadoria antes de virar dado de treino.
 
 ## Alternativas consideradas
 
