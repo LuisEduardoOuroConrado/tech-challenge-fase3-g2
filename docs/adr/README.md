@@ -8,5 +8,6 @@ Uma proposta vira **aceita** quando o PR é aprovado por pelo menos uma pessoa d
 | # | Decisão | Situação |
 |---|---------|----------|
 | [0001](0001-qlora-modelo-pequeno-ollama.md) | QLoRA em modelo de 1,5–3B no Colab; inferência via GGUF/Ollama; CI sem modelo | proposta · modelo base sai na S1 (Pedro) |
-| [0002](0002-dados-sinteticos-ptbr.md) | Dados sintéticos em PT-BR para treino e base; PubMedQA só na avaliação | proposta · aguarda grupo (pendência 2) |
+| [0002](0002-dados-sinteticos-ptbr.md) | Dados sintéticos em PT-BR para treino e base; PubMedQA só na avaliação; geração com OpenAI | proposta · pendências 2 e 5 decididas em 08/12 |
 | [0003](0003-seguranca-em-camadas.md) | Segurança em 4 camadas: prompt, guardrail determinístico, aprovação humana, auditoria com fontes | proposta |
+| [0004](0004-busca-bm25-protocolos.md) | Busca nos protocolos com BM25 próprio no P0; embeddings no P1 (A4) | proposta · decidida em 08/12 (pendência 3) |

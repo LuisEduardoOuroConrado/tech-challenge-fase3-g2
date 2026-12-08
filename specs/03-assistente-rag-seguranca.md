@@ -93,7 +93,7 @@ def indexar_protocolos(pasta: Path) -> BuscadorProtocolos
 - Cada protocolo é um Markdown dividido por seção (`##`/`###`); o pedaço indexado é a seção, e o `ref` é
   `"<protocolo>#<número da seção>"`, para o médico achar o trecho exato.
 - Só devolve seções com pontuação acima de um limiar; nada relevante → lista vazia (vira "sem evidência").
-- **Implementação: proposta, decisão do grupo** (pendência 3, "FAISS × Chroma"): ver "Decisões pendentes".
+- **Implementação: BM25 próprio no P0** (pendência 3, decidida em 08/12 — [ADR 0004](../docs/adr/0004-busca-bm25-protocolos.md)).
 
 ### `assistant/chain.py` — pipeline do chat (R4, R6)
 
@@ -184,16 +184,17 @@ def auditar(logger, trace_id, node, input, *, model_version=None) -> Iterator[Re
 - Treino, export para Ollama e métricas base × ajustado (parte C). A suíte de red-team e a rubrica (P1, S3)
   ficam em `evaluation/`, junto com o Pedro, e ganham spec própria ou adendo a esta.
 
-## Decisões pendentes (propostas, decisão do grupo)
+## Decisões (fechadas em 08/12)
 
 1. **Busca nos protocolos (pendência 3):** proposta — **BM25 próprio** (léxico, ~50 linhas, sem modelo de
    embeddings) no P0, atrás da interface `BuscadorProtocolos`. Motivos: determinístico e testável no CI com
    ranking real; ~20 protocolos cabem em memória; o `ref` da seção é explicável no relatório. No P1, um buscador
    por embeddings (`InMemoryVectorStore` do `langchain-core` + `bge-m3` no Ollama) entra pela mesma interface e
-   vira o experimento A4 (léxico × semântico). FAISS/Chroma só se o volume crescer. Vira ADR 0004 se aprovado.
+   vira o experimento A4 (léxico × semântico). FAISS/Chroma só se o volume crescer. **Aceita:**
+   [ADR 0004](../docs/adr/0004-busca-bm25-protocolos.md).
 2. **Fontes citadas × fontes do contexto:** proposta — só as citadas (`[ref]` no texto). É mais rigoroso;
    o risco é o modelo pequeno não citar e muita resposta sair "sem evidência". A rubrica A1 mede isso; se for
-   ruim, a alternativa é listar todo o contexto como fonte.
+   ruim, a alternativa é listar todo o contexto como fonte. **Aceita** (planejamento, seção 11, item 6).
 
 ## Critérios de aceite
 
