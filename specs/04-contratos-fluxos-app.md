@@ -1,6 +1,6 @@
 # Spec 04 — Contratos, fluxos LangGraph e app
 
-**Parte:** A · **Responsável:** Luis Conrado · **Revisor:** a definir (1 pessoa de outra parte) · **Situação:** rascunho
+**Parte:** A · **Responsável:** Luis Conrado · **Revisor:** a definir (1 pessoa de outra parte) · **Situação:** rascunho · §1 contratos em revisão · §2 fluxos escrita em 08/12, aguarda revisor de outra parte
 
 Esta spec é entregue em duas etapas. A **seção 1 (contratos)** fecha na S0, porque as partes B, C e D dependem
 dela. As seções 2 e 3 (fluxos e app) entram na S1.
@@ -64,7 +64,181 @@ ADR em `docs/adr/` + aviso ao grupo + snapshot regenerado no mesmo PR (instruç�
 
 ## 2. Fluxos LangGraph — S1
 
-A escrever: estado do grafo, nós da seção 4 do planejamento, `interrupt` de aprovação humana, regras de alerta.
+### Objetivo
+
+Automatizar o fluxo P0 "paciente recebido" (planejamento, seção 4): carregar o prontuário, listar exames
+pendentes, buscar protocolos, pedir à LLM uma sugestão de conduta com fontes, verificar a sugestão, **parar para
+o médico aprovar, editar ou rejeitar** e emitir alertas. Atende R7 (fluxo LangGraph), R8 (camada 3 do ADR 0003:
+aprovação humana), R9 (todo nó no audit log) e R10 (fontes na sugestão e nos alertas).
+
+### Grafo `paciente_recebido`
+
+```mermaid
+flowchart TD
+  I([início: patient_id]) --> CP[carregar_paciente]
+  CP -- não existe --> FIM([fim: encerrado])
+  CP --> EP[verificar_exames_pendentes]
+  EP --> BP[buscar_protocolos]
+  BP --> SC[sugerir_conduta<br/>LLM]
+  SC --> GR[guardrails]
+  GR -- bloqueada --> EA[emitir_alertas]
+  GR -- aprovada --> AH{{aprovacao_humana<br/>interrupt}}
+  AH -- aprovado / editado / rejeitado --> EA
+  EA --> FIM2([fim: concluído])
+```
+
+| Nó | O que faz | Determinístico? | Grava no estado |
+|----|-----------|-----------------|-----------------|
+| `carregar_paciente` | `repo.paciente(patient_id)`; não existe → encerra com motivo `paciente_inexistente`, sem chamar a LLM | sim | `paciente` |
+| `verificar_exames_pendentes` | `repo.exames(patient_id)`; separa pendentes e críticos | sim | `exames` |
+| `buscar_protocolos` | `buscador.buscar(queixa principal + comorbidades)` | sim (BM25, ADR 0004) | `protocolos` |
+| `sugerir_conduta` | `responder(pergunta montada, patient_id, modo="conduta", trace_id=...)` (spec 03) | não (LLM) | `sugestao` |
+| `guardrails` | confere `sugestao.bloqueado_por_guardrail` e roda `verificar_saida` de novo sobre o texto (defesa em profundidade, custo zero) | sim | `guardrail` |
+| `aprovacao_humana` | `interrupt(payload)`; retoma com um `HumanReview` | — (humano) | `revisao` |
+| `emitir_alertas` | regras de alerta (abaixo) + alerta da conduta, se aprovada ou editada | sim | `alertas` |
+
+Sugestão bloqueada pelo guardrail **não** vai para aprovação (não há conduta a aprovar), mas os alertas de regra
+são emitidos do mesmo jeito: eles não dependem da LLM.
+
+### Estado do grafo (`flows/estado.py`)
+
+Tipo interno do módulo (não é contrato congelado), montado só com contratos de `domain/`:
+
+```python
+class EstadoPacienteRecebido(TypedDict, total=False):
+    trace_id: str                      # também é o thread_id do checkpointer
+    patient_id: str
+    paciente: Patient | None
+    exames: list[Exam]
+    protocolos: list[Source]
+    sugestao: AssistantAnswer | None
+    guardrail: str                     # ResultadoGuardrail.decision, ex.: "guardrail:aprovado"
+    revisao: HumanReview | None
+    alertas: list[Alert]
+    encerrado: str | None              # motivo de fim antecipado, ex.: "paciente_inexistente"
+```
+
+### Interface pública (`flows/paciente_recebido.py`)
+
+```python
+@dataclass(frozen=True)
+class DependenciasFluxo:
+    repo: RepositorioProntuario              # spec 03 (RepositorioMemoria nos testes)
+    buscador: BuscadorProtocolos             # spec 03
+    responder: Callable[..., AssistantAnswer]  # assistant.chain.responder com as deps já aplicadas
+    audit: AuditLogger                       # spec 03
+    relogio: Callable[[], datetime] = agora  # injetável: testes usam relógio fixo
+    limites: LimitesAlerta = LimitesAlerta() # faixas das regras de alerta
+
+def construir_grafo(deps: DependenciasFluxo, checkpointer: BaseCheckpointSaver | None = None) -> CompiledStateGraph
+
+@dataclass(frozen=True)
+class ResultadoFluxo:
+    trace_id: str
+    situacao: Literal["aguardando_revisao", "concluido", "encerrado"]
+    sugestao: AssistantAnswer | None
+    alertas: list[Alert]
+    motivo: str | None                       # quando "encerrado"
+
+def iniciar(grafo, patient_id: str, *, trace_id: str | None = None) -> ResultadoFluxo   # roda até o interrupt ou o fim
+def retomar(grafo, trace_id: str, revisao: HumanReview) -> ResultadoFluxo               # Command(resume=revisao)
+```
+
+CLI: `medassist fluxo PAC-0001` roda até a aprovação, mostra a sugestão com as fontes e pergunta
+aprovar / editar / rejeitar; depois mostra os alertas e o `trace_id`. O app Streamlit (seção 3) usa as mesmas
+`iniciar` e `retomar`.
+
+### Aprovação humana (`interrupt`)
+
+- Checkpointer: `InMemorySaver` (testes, CLI e Streamlit, guardado na sessão). `thread_id` = `trace_id`.
+  Persistência em disco (`SqliteSaver`, pacote `langgraph-checkpoint-sqlite`) só se o app precisar no P1.
+- Payload do `interrupt`: `{"trace_id", "patient_id", "sugestao": AssistantAnswer, "exames_pendentes",
+  "alertas_previstos"}` — o médico vê a sugestão, as fontes e o que já vai virar alerta.
+- A retomada exige um `HumanReview` válido com o **mesmo** `trace_id`; outro valor → `ValueError`, o grafo
+  continua parado.
+- `editado` → o `texto_final` do médico substitui a sugestão no alerta. O texto do médico **não** passa pelo
+  guardrail de prescrição: prescrever com validação humana é exatamente o permitido (R8). Fica no log.
+- `rejeitado` → nenhum alerta de conduta; os alertas de regra saem normalmente.
+- O LangGraph **reexecuta o nó do início** ao retomar. Por isso o nó `aprovacao_humana` não tem efeito colateral
+  antes do `interrupt`: o evento de auditoria é gravado só depois da decisão (`decision="humano:<decisão>"`,
+  `input` com o `revisor`). A espera é registrada pelo nó `guardrails` (`output.proximo="aprovacao_humana"`).
+
+### Regras de alerta (`flows/alertas.py`)
+
+Funções puras: `alertas_de_regra(paciente, exames, agora, limites) -> list[Alert]`. Um alerta por regra e item,
+com `origem="regra"` e a fonte que o disparou (`EXA-…` ou `PAC-…` com o trecho do valor).
+
+| Regra | Dispara quando | Nível |
+|-------|----------------|-------|
+| `exame_critico` | exame com `status="critico"` | `critico` |
+| `exame_pendente_atrasado` | exame pendente há mais de `limites.horas_pendente` (padrão 4 h) | `atencao` |
+| `pa_baixa` | PA sistólica < 90 mmHg | `critico` |
+| `spo2_baixa` | SpO₂ < 92 % | `critico` |
+| `fc_alterada` | FC > 120 ou < 50 bpm | `atencao` |
+| `fr_alta` | FR ≥ 22 irpm | `atencao` |
+| `temperatura_alterada` | T ≥ 38 °C ou < 36 °C | `atencao` |
+| `glicemia_alterada` | glicemia capilar < 70 (`critico`) ou > 250 mg/dL (`atencao`) | `critico`/`atencao` |
+
+Faixas iniciais, configuráveis em `LimitesAlerta`; a parte B confere com as fontes públicas de
+`docs/fontes-protocolos.md` e a tabela final vai para o relatório. Sinal vital ausente não dispara nada.
+Conduta aprovada ou editada vira um alerta extra: `nivel="info"`, `origem="sugestao_aprovada"`,
+`motivo` = texto final, `sources` = fontes da sugestão.
+
+Exemplo com as fixtures (relógio fixo em 01/12 14:00 −03:00): PAC-0001 → `exame_critico` (creatinina),
+`exame_pendente_atrasado` (lactato e hemoculturas), `pa_baixa`, `spo2_baixa`, `fr_alta`, `temperatura_alterada`;
+PAC-0003 (sem sinais vitais nem exames) → nenhum.
+
+### Regras
+
+- Nenhuma conduta sai como alerta sem `HumanReview` com decisão `aprovado` ou `editado`.
+- Todo nó grava um `AuditEvent` com o `trace_id` da execução, usando `auditar` (spec 03); erro no nó → evento
+  `decision="erro:<Tipo>"` e a exceção segue.
+- Consultas, exames pendentes e alertas são calculados em Python; a LLM só redige a sugestão.
+- Paciente inexistente encerra o fluxo antes de qualquer chamada à LLM.
+- Testes sem rede, Ollama ou GPU: `FakeLLM`, `RepositorioMemoria`, fixtures e relógio fixo.
+
+### Fora do escopo
+
+- `responder`, guardrails, RAG e `AuditLogger` (parte D, spec 03): o fluxo só os chama.
+- 2º fluxo (alta hospitalar ou triagem): P1, S3, adendo a esta seção.
+- Envio real de alertas (e-mail, pager): o alerta é registrado no estado, no log e mostrado na CLI e no app.
+
+### Decisões pendentes (propostas, decisão do grupo)
+
+1. **RAG em dobro:** `responder()` já busca os protocolos por dentro, então o nó `buscar_protocolos` repete a
+   busca. Proposta — `responder()` ganha um parâmetro opcional `protocolos: list[Source] | None` (se vier,
+   não busca de novo). Alternativa: juntar os nós 3 e 4 num só e o grafo perde um passo visível. Decisão com o
+   Rodrigo (spec 03).
+
+### Critérios de aceite
+
+S1 (11/12), com dublês de `responder`, `verificar_saida` e `auditar` nas assinaturas da spec 03:
+
+- [ ] `iniciar(grafo, "PAC-0001")` para em `aguardando_revisao` com a sugestão, as fontes e os alertas previstos
+      no payload.
+- [ ] `retomar` com `aprovado` → `concluido`, alertas de regra + 1 alerta `sugestao_aprovada`.
+- [ ] `retomar` com `editado` → alerta usa o `texto_final`; com `rejeitado` → só alertas de regra.
+- [ ] `retomar` com `trace_id` diferente → `ValueError`, grafo continua parado.
+- [ ] `PAC-9999` → `encerrado` com motivo `paciente_inexistente`; o dublê de `responder` não é chamado.
+- [ ] Sugestão bloqueada → não passa por `aprovacao_humana`; alertas de regra emitidos.
+- [ ] `alertas_de_regra`: cada regra com um caso que dispara e um que não; o exemplo PAC-0001/PAC-0003 acima.
+- [ ] Todo nó executado aparece no log com o mesmo `trace_id`; `aprovacao_humana` grava **um** evento, não dois.
+
+S2 (18/12):
+
+- [ ] Mesmos testes com `responder`, `verificar_saida` e `AuditLogger` reais da parte D e `FakeLLM`.
+- [ ] `medassist fluxo PAC-0001` de ponta a ponta na CLI; com `MEDASSIST_LLM=ollama`, roda com o modelo real
+      (teste `llm_real`).
+- [ ] Teste de integração em `tests/integration/` lendo o `audit.jsonl` e reconstruindo a execução pelo `trace_id`.
+
+### Dependências
+
+| De quem | O quê | Quando |
+|---------|-------|--------|
+| D · Rodrigo | `responder`, `verificar_saida`, `auditar`/`AuditLogger`, `RepositorioMemoria`, `BuscadorProtocolos` | 11/12 (até lá: dublês com as mesmas assinaturas) |
+| D · Rodrigo | Decisão sobre o parâmetro `protocolos` de `responder()` | 11/12 |
+| B · Beatriz | `hospital.db` e conferência das faixas de alerta com as fontes | 11/12 e 18/12 |
+| C · Pedro | Modelo no Ollama para o teste `llm_real` | 18/12 |
 
 ## 3. App Streamlit — S3
 

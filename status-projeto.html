@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-08";
-  var COMMIT = "6c7e806";
+  var COMMIT = "30e3dad";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -288,7 +288,8 @@
     ["2026-12-01", "conrado", "Planejamento §12: reaproveitamento da Fase 2 por dono; .editorconfig", "701501a", 0],
     ["2026-12-01", "conrado", "E-mail do git corrigido (gemail → gmail) e histórico reescrito: commits ligados à conta no GitHub", "", 0],
     ["2026-12-07", "rodrigo", "Spec 03 (LangChain, RAG, guardrails e audit log) aprovada no PR #2; propostas: BM25 no P0 e fontes só citadas", "2a7c674 6c7e806", 1],
-    ["2026-12-08", "conrado", "Pendências da seção 11 fechadas (BM25 no P0 → ADR 0004, OpenAI para gerar dados, PT-BR sintético, medassist, fontes só citadas); prazo das specs: PR 10/12, merge 11/12", "", 1]
+    ["2026-12-08", "conrado", "Pendências da seção 11 fechadas (BM25 no P0 → ADR 0004, OpenAI para gerar dados, PT-BR sintético, medassist, fontes só citadas); prazo das specs: PR 10/12, merge 11/12", "b320e3d 30e3dad", 1],
+    ["2026-12-08", "conrado", "Spec 04 §2: grafo paciente_recebido, interrupt de aprovação humana e regras de alerta determinísticas", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -312,7 +313,7 @@
     ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "ok", "feito 01/12 · 22dca65"],
     ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "warn", "implementados com fixtures e spec 04; congela com a aprovação de 1 pessoa de outra parte (regra de 08/12)"],
     ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "warn", "0001–0003 propostos; aguardam aprovação do grupo"],
-    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "03 aprovada (PR #2); 01, 02 e 04 §2 em PR até 10/12, merge até 11/12 (replanejado de 04/12)"],
+    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "03 aprovada (PR #2); 04 §2 (fluxos) mergeada em 08/12 sem revisão — revisor de outra parte pendente; 01 e 02 em PR até 10/12, merge até 11/12"],
     ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "ok", "feito 08/12 · só o modelo base segue com o Pedro até 11/12"],
     ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
     ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
