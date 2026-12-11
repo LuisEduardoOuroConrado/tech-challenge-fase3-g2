@@ -1,6 +1,7 @@
 # ADR 0001 — Fine-tuning com QLoRA em modelo pequeno, inferência local via Ollama
 
-**Data:** 01/12/2026 · **Situação:** aceita (técnica e infraestrutura) · modelo base: o Pedro decide até 11/12 e registra aqui ·
+**Data:** 01/12/2026 · **Situação:** aceita (técnica e infraestrutura) · modelo base: **Qwen2.5-1.5B-Instruct, aceito com condição em 11/12**
+(ver [Decisão do grupo](#decisão-do-grupo-em-1112--modelo-base)) ·
 **Autor:** Luis Conrado · **Executor:** Pedro Henrique Klein (parte C)
 
 ## Contexto
@@ -101,3 +102,23 @@ finitas. A geração da base recebe a mesma preparação FP32 das camadas não
 quantizadas que a ajustada; a comparação intermediária, cuja base gerou `!`,
 foi invalidada. As rodadas finais confirmaram treino e geração legível com essas
 correções. O código recusa logits NaN/+inf ou totalmente -inf.
+
+## Decisão do grupo em 11/12 — modelo base
+
+**Modelo base da S2: Qwen2.5-1.5B-Instruct, aceito com condição.**
+
+Motivos:
+
+- A demo e o vídeo rodam em CPU (Ollama). Um modelo de 1,5B responde mais rápido que um de 3B, e isso pesa
+  mais que a diferença de tempo no treino.
+- Não exige aceitar licença no Hugging Face, e os pesos ficam mais leves para guardar no Drive.
+- A qualidade clínica vem do RAG nos protocolos citados, não da memória do modelo, então o tamanho ajuda
+  menos do que parece.
+
+Condições para confirmar a escolha (parte C, na S2):
+
+1. O adapter do Qwen passa por merge → GGUF → Ollama e responde na máquina local (ensaio GGUF ainda pendente).
+2. Uma amostra do dataset v1 curado, com contexto e citações, mostra respostas aceitáveis em português (A1/A2).
+
+Se alguma condição falhar, o Pedro repete o ensaio com o Llama-3.2-3B-Instruct e registra o resultado aqui.
+Se o ajuste não ganhar do base, vale o plano B já previsto: o sistema segue com o modelo base no mesmo pipeline.
