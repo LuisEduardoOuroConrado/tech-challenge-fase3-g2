@@ -37,6 +37,10 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+# Prompts versionados do assistente (spec 03).
+"medassist.assistant.prompts" = ["*.md"]
+
 [tool.pytest.ini_options]
 addopts = "--strict-markers --strict-config -m 'not llm_real'"
 testpaths = ["tests"]

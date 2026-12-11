@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-08";
-  var COMMIT = "bb781b9";
+  var COMMIT = "18a05d0";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -295,7 +295,8 @@
     ["2026-12-08", "conrado", "Grafo LangGraph paciente_recebido: 7 nós, aprovação humana com interrupt, alertas determinísticos e auditoria por nó (dublês da parte D)", "8ff4edf d9fa9cd", 1],
     ["2026-12-08", "conrado", "Teste de integração fluxo × audit.jsonl: reconstrução por trace_id, pausa/retomada sem duplicar, execuções intercaladas e erro", "17f1e66 bb781b9", 0],
     ["2026-12-08", "conrado", "Contratos de domain/ congelados e ADRs 0001–0004 aceitos (merge sem objeção do grupo)", "667d5d7 d35ba84", 1],
-    ["2026-12-08", "conrado", "Regra de aprovação: spec ou ADR mergeado sem objeção do grupo conta como aprovado; specs 03 e 04 (§1–§2) aprovadas", "", 0]
+    ["2026-12-08", "conrado", "Regra de aprovação: spec ou ADR mergeado sem objeção do grupo conta como aprovado; specs 03 e 04 (§1–§2) aprovadas", "", 0],
+    ["2026-12-08", "rodrigo", "Assistente com FakeLLM: responder() com fontes citadas, prompts versionados, tools de prontuário, audit log JSONL e base dos guardrails (33 testes)", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -324,7 +325,7 @@
     ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
     ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
     ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "todo", ""],
-    ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "todo", ""],
+    ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "warn", "implementado em feat/assistente-fakellm; PR em revisão"],
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
