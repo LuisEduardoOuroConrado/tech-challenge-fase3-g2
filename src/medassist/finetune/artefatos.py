@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -39,3 +40,11 @@ def salvar_loss(caminho: Path, historico: list[dict]) -> None:
         for registro in historico:
             if "loss" in registro or "eval_loss" in registro:
                 writer.writerow({campo: registro.get(campo, "") for campo in campos})
+
+
+def validar_historico(historico: list[dict]) -> None:
+    """Uma rodada só conclui com loss de treino e validação finitas."""
+    for campo in ("loss", "eval_loss"):
+        valores = [r[campo] for r in historico if campo in r]
+        if not valores or not all(math.isfinite(v) for v in valores):
+            raise ValueError(f"{campo} ausente ou não finita; piloto não pode ser concluído")

@@ -63,3 +63,18 @@ trainer em CPU não substituem a comparação em T4 nem a revisão das respostas
 Fixtures demonstram execução, não qualidade. A decisão exige os manifestos, loss,
 saídas PT-BR e revisão humana. O dataset v1 da parte B ainda não está na base desta
 branch. O ensaio GGUF depende dos pesos reais e permanece em aberto.
+
+### Precisão numérica do piloto T4
+
+Em 11/12, o Qwen executou 10 passos, mas a validação foi `NaN`; o filtro padrão
+do trainer apresentou a loss de treino como zero. Essa rodada é inválida.
+No diagnóstico com o exemplo de treino da fixture (400 tokens, 98 supervisionados),
+o forward após preparação QLoRA teve loss 2,172723 sem autocast e `NaN` com
+autocast FP16. Repetir com compute FP32 manteve a mesma diferença: 2,172638 sem
+autocast, `NaN` com ele. Ambiente: T4 15.360 MiB, driver 580.82.07, Python 3.13.18,
+torch 2.9.1 e transformers 4.57.3. São medições técnicas, não métricas clínicas.
+
+O piloto mantém pesos NF4 e compute FP16, mas **desativa o autocast do trainer**
+(`fp16=False`, `bf16=False`). Desativa também o filtro que ocultava NaN e exige
+loss finita de treino/validação antes de declarar conclusão. A nova rodada precisa
+validar a correção; a escolha do modelo continua pendente.

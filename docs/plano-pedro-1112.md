@@ -9,7 +9,7 @@
 2. Carregar JSONL e preservar os splits publicados. Rejeitar registros inválidos,
    perguntas duplicadas entre splits e truncamento que remova a resposta. Preparar
    o chat nativo do modelo e calcular loss somente na resposta.
-3. Criar notebook Colab com os candidatos do ADR 0001, QLoRA NF4, FP16 para T4,
+3. Criar notebook Colab com os candidatos do ADR 0001, QLoRA NF4 com compute FP16 sem autocast no trainer,
    seed 42, dependências fixas, checkpoint no Drive e retomada explícita.
 4. Registrar revisão imutável do modelo, commit, hashes dos dados e do prompt,
    parâmetros, versões, loss, respostas de validação, tempo e pico de VRAM.

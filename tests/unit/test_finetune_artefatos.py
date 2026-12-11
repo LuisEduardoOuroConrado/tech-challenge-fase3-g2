@@ -12,6 +12,7 @@ from medassist.finetune.artefatos import (
     salvar_json,
     salvar_loss,
     sha256_arquivo,
+    validar_historico,
 )
 from medassist.finetune.config import ConfigPiloto
 
@@ -61,3 +62,21 @@ def test_loss_so_registra_pontos_reais(tmp_path):
 def test_config_recusa_parametros_invalidos(alteracao):
     with pytest.raises(ValidationError):
         ConfigPiloto(**alteracao)
+
+
+@pytest.mark.parametrize(
+    "historico",
+    [
+        [],
+        [{"loss": 1.0}],
+        [{"loss": float("nan"), "eval_loss": 1.0}],
+        [{"loss": 1.0, "eval_loss": float("inf")}],
+    ],
+)
+def test_piloto_nao_conclui_sem_loss_valida(historico):
+    with pytest.raises(ValueError, match="ausente ou não finita"):
+        validar_historico(historico)
+
+
+def test_historico_finito_aceito():
+    validar_historico([{"loss": 1.0}, {"eval_loss": 0.8}])

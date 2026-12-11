@@ -32,7 +32,9 @@ Saídas por candidato em `reports/finetune-s1/<run-id>/`: `manifesto.json`,
 `loss.csv` e `respostas-val.json`. O manifesto contém estado da execução,
 revisão do modelo/tokenizer, commit, hashes dos dados/config/prompt/notebook,
 contagens de splits, parâmetros, versões, hardware, tempo, memória e métricas.
-`adapter/` e checkpoints ficam no Drive, fora do git. `run-id` identifica uma
+`adapter/` e checkpoints ficam fora do git; Drive é opcional no notebook. Sem
+Drive, baixar o adapter/evidências antes de encerrar a sessão; checkpoints locais
+não sobrevivem ao descarte do runtime. `run-id` identifica uma
 execução; repetir sem retomada usa outro diretório.
 
 Handoff da S2 para D: base e revisão, adapter e revisão/caminho, GGUF, `Modelfile`,
@@ -49,7 +51,9 @@ não são produzidos pelo piloto da S1.
 - `train` atualiza pesos; `val` escolhe modelo/config; `test` não entra na S1.
 - Loss só sobre tokens da resposta (prompt e padding com label `-100`), incluindo
   o fim de turno. Sequência longa causa erro em vez de cortar fonte/resposta.
-- QLoRA NF4 com dupla quantização, FP16, LoRA, gradient checkpointing e seed fixa.
+- QLoRA NF4 com dupla quantização e compute FP16, sem autocast FP16 no trainer,
+  LoRA, gradient checkpointing e seed fixa. O autocast produziu NaN no Qwen/T4
+  em 11/12; toda rodada exige loss de treino e validação finitas.
   Instalar dependências de treino somente no notebook, fora dos extras do app.
 - Revisões do HF resolvidas para SHA antes do carregamento e gravadas. Repetição
   deve reutilizar essas revisões; versões e hashes acompanham cada resultado.

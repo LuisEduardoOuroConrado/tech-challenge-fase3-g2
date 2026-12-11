@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-11";
-  var COMMIT = "10b7347";
+  var COMMIT = "7e715f0";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -299,7 +299,8 @@
     ["2026-12-08", "rodrigo", "Assistente com FakeLLM: responder() com fontes citadas, prompts versionados, tools de prontuário, audit log JSONL e base dos guardrails (33 testes)", "2b0bcb7 2e0fcfb", 1],
     ["2026-12-11", "conrado", "PR #11 do Rodrigo revisado e mergeado (CI verde, 106 testes na main); branch removida", "2e0fcfb", 0],
     ["2026-12-11", "conrado", "Fluxo com as peças reais da parte D (responder, guardrail e AuditLogger) e FakeLLM; comando medassist fluxo PAC-0001 na CLI com aprovação no terminal; dublês aposentados", "", 1],
-    ["2026-12-11", "pedro", "Spec 02 proposta; entrada SFT sem vazamento, notebook QLoRA para Qwen/Llama e ensaio real do SFTTrainer em CPU; pilotos T4 e escolha ainda em andamento", "c074316 4d78132 10b7347", 1]
+    ["2026-12-11", "pedro", "Spec 02 proposta; entrada SFT sem vazamento, notebook QLoRA para Qwen/Llama e ensaio real do SFTTrainer em CPU; pilotos T4 e escolha ainda em andamento", "c074316 4d78132 10b7347", 1],
+    ["2026-12-11", "pedro", "Revisão crítica: piloto Qwen/T4 com NaN invalidado; diagnóstico isolou autocast FP16; filtro de NaN removido e nova rodada preparada sem autocast", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -327,7 +328,7 @@
     ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "ok", "feito 08/12 · só o modelo base segue com o Pedro até 11/12"],
     ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
     ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
-    ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "warn", "11/12 · spec e notebook preparados; trainer validado em CPU; pilotos T4 e decisão pendentes"],
+    ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "warn", "11/12 · spec e notebook preparados; trainer validado em CPU; Qwen/T4 inicial inválido (NaN); correção preparada, comparação e decisão pendentes"],
     ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "ok", "mergeado 11/12 · PR #11 (2e0fcfb)"],
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],

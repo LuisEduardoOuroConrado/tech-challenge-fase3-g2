@@ -19,6 +19,7 @@ from medassist.finetune.artefatos import (
     salvar_json,
     salvar_loss,
     sha256_arquivo,
+    validar_historico,
 )
 from medassist.finetune.config import CANDIDATOS, ConfigPiloto
 from medassist.finetune.dataset import carregar_splits, mensagens_sft, tokenizar_sft
@@ -67,13 +68,15 @@ def preparar_trainer(model, tokenizer, splits, sistema, config, destino, *, use_
         learning_rate=config.learning_rate,
         seed=config.seed,
         data_seed=config.seed,
-        fp16=not use_cpu,
+        # O autocast FP16 produziu NaN no Qwen/T4; compute NF4 segue em FP16.
+        fp16=False,
         bf16=False,
         use_cpu=use_cpu,
         gradient_checkpointing=not use_cpu,
         gradient_checkpointing_kwargs={"use_reentrant": False},
         optim="adamw_torch" if use_cpu else "paged_adamw_8bit",
         logging_steps=1,
+        logging_nan_inf_filter=False,
         eval_strategy="steps",
         eval_steps=config.max_steps,
         save_strategy="steps",
@@ -205,6 +208,8 @@ def executar_piloto(model_id, caminhos, config, destino, *, fixtures, retomar=Fa
             subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()
         ),
     }
+    if not retomar:
+        destino.mkdir(parents=True, exist_ok=False)
     salvar_json(manifesto_path, manifesto)
     inicio = time.perf_counter()
     trainer = None
@@ -246,6 +251,7 @@ def executar_piloto(model_id, caminhos, config, destino, *, fixtures, retomar=Fa
         resultado = trainer.train(resume_from_checkpoint=checkpoint)
         torch.cuda.synchronize()
         manifesto["treino_segundos"] = time.perf_counter() - inicio_treino
+        validar_historico(trainer.state.log_history)
         manifesto["metricas"] = resultado.metrics
         trainer.save_model(str(destino / "adapter"))
         tokenizer.save_pretrained(str(destino / "adapter"))

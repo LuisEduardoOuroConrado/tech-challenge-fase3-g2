@@ -20,13 +20,16 @@ from medassist.finetune.config import ConfigPiloto  # noqa: E402
 from notebooks.colab_s1 import gerar_validacao, preparar_trainer  # noqa: E402
 
 
-def test_sft_real_em_cpu_preserva_labels_e_salva_adapter(tmp_path):
+@pytest.mark.parametrize("pad_equals_eos", [False, True])
+def test_sft_real_em_cpu_preserva_labels_e_salva_adapter(tmp_path, pad_equals_eos):
     vocab = {p: n for n, p in enumerate(["<unk>", "<pad>", "<eos>", "<s>", "<u>", "<a>"])}
     backend = Tokenizer(models.WordLevel(vocab=vocab, unk_token="<unk>"))
     backend.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
     tokenizer = PreTrainedTokenizerFast(
         tokenizer_object=backend, unk_token="<unk>", pad_token="<pad>", eos_token="<eos>"
     )
+    if pad_equals_eos:
+        tokenizer.pad_token = tokenizer.eos_token
     tokenizer.chat_template = (
         "{% for m in messages %}"
         "{% if m['role'] == 'system' %}<s> {% elif m['role'] == 'user' %}<u> "
