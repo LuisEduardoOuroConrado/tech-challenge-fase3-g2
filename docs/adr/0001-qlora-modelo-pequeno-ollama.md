@@ -50,3 +50,16 @@
   - A conversão para GGUF pode falhar com algum modelo. Por isso ela entra no teste da S1, não só no fim.
   - Licenças: o Llama 3.2 exige aceitar a licença no Hugging Face antes do download. Para uso acadêmico,
     os dois candidatos servem.
+
+## Acompanhamento em 11/12 — parte C
+
+A [spec 02](../../specs/02-finetuning-avaliacao.md) propõe o contrato de treino e
+avaliação, e o notebook `notebooks/01_finetune_colab.ipynb` prepara o piloto dos
+dois candidatos com a mesma configuração. Os gabaritos e splits são preservados;
+só `train` atualiza pesos e só `val` participa da seleção na S1.
+
+**Modelo base ainda pendente.** A preparação do notebook e o ensaio técnico do
+trainer em CPU não substituem a comparação em T4 nem a revisão das respostas.
+Fixtures demonstram execução, não qualidade. A decisão exige os manifestos, loss,
+saídas PT-BR e revisão humana. O dataset v1 da parte B ainda não está na base desta
+branch. O ensaio GGUF depende dos pesos reais e permanece em aberto.

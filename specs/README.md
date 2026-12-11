@@ -6,7 +6,7 @@ o que devolve e como saber que está pronto. Copie [`_modelo.md`](_modelo.md).
 | # | Spec | Parte | Responsável | Situação |
 |---|------|-------|-------------|----------|
 | 01 | Dados: pipeline e base de prontuários | B | Beatriz | a escrever · PR até 10/12 |
-| 02 | Fine-tuning QLoRA e avaliação | C | Pedro | a escrever · PR até 10/12 |
+| 02 | [Fine-tuning QLoRA e avaliação](02-finetuning-avaliacao.md) | C | Pedro | proposta em 11/12 · revisão cruzada pendente |
 | 03 | [LangChain, RAG, guardrails e audit log](03-assistente-rag-seguranca.md) | D | Rodrigo | aprovada (PR #2) · decisões pendentes fechadas em 08/12 |
 | 04 | [Contratos, fluxos LangGraph e app](04-contratos-fluxos-app.md) | A | Conrado | contratos e fluxos aprovados (PRs #6 e #4) · app a escrever (S3) |
 
