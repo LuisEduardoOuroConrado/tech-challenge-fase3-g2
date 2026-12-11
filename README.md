@@ -11,7 +11,7 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 **Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
 (painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
 
-> Status: **S0 — esqueleto do repositório.** Este README cresce com cada módulo; a versão final sai na S4.
+> Status: **S1 — fluxo com FakeLLM e piloto QLoRA técnico na T4.** Os dois pilotos estão documentados; a proposta Qwen e a spec 02 aguardam revisão cruzada; a versão final sai na S4.
 
 ## Instalação
 
@@ -39,6 +39,28 @@ medassist fluxo PAC-0001 --decisao aprovado --revisor "Dra. Demo"   # sem pergun
 alertas. O LLM vem de `MEDASSIST_LLM` (`fake` por padrão; `ollama` usa o modelo ajustado) e cada passo vai para
 `logs/audit.jsonl` com o `trace_id` mostrado na tela. Até a base da parte B existir, os pacientes vêm de
 `tests/fixtures/`.
+
+## Piloto QLoRA da S1
+
+O [notebook de treino](notebooks/01_finetune_colab.ipynb) usa ambiente isolado no
+Colab T4, versões fixas e a receita executada em `a4ca712`. O
+[relatório de 11/12](reports/secoes/pedro-finetuning-s1.md) reúne métricas reais,
+curvas de loss, respostas, proposta de Qwen para a S2 e limitações; a [revisão crítica](docs/revisao-pedro-1112.md)
+registra os problemas corrigidos. O piloto usa três fixtures congeladas (um item
+por split), sem avaliar qualidade clínica. O dataset v1 da parte B, GGUF/Ollama e
+A1/A2 permanecem para a S2.
+
+Abra o notebook, selecione T4 e execute as células em ordem. Qwen é público; para
+Llama, configure `HF_TOKEN` nos Secrets após obter acesso ao modelo no Hugging Face.
+Nenhuma chave OpenAI é usada no treino. Mantenha `USAR_FIXTURES=True` para reproduzir
+apenas o ensaio técnico. Drive é opcional; sem ele, baixe o ZIP antes de encerrar
+o runtime. Pesos não entram no git. O último passo de cada rodada gera o backup. Em `MODOS`, selecione `novo`,
+`retomar` ou `pular` para cada candidato ao recuperar uma sessão interrompida.
+
+A [spec 02](specs/02-finetuning-avaliacao.md) está proposta para revisão cruzada.
+Os auxiliares de SFT e os controles de receita têm testes sem GPU. Com a stack
+opcional do notebook instalada, os testes adicionais usam apenas um modelo
+aleatório minúsculo em CPU, sem baixar pesos; incluem retomada real de checkpoint.
 
 ## Desenvolvimento
 

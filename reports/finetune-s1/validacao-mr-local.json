@@ -1,0 +1,30 @@
+{
+  "data": "2026-12-11",
+  "base": "887f610bd6ce938b283b6404e8ce53bc78a231d9",
+  "head_antes_da_correcao": "3c6fb270f984847fe84a103f1c7ebff91d24ed76",
+  "achado_corrigido": "P2: retomada global falha em lote misto; MODOS por candidato",
+  "regressoes_sem_gpu": 8,
+  "suite_com_stack": {
+    "resultado": "159 passed, 1 skipped, 2 deselected",
+    "junit": {
+      "tests": "160",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1"
+    }
+  },
+  "suite_sem_treino": {
+    "resultado": "152 passed, 4 skipped, 2 deselected",
+    "junit": {
+      "tests": "156",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "4"
+    }
+  },
+  "lint": "passou",
+  "formatacao": "71 arquivos",
+  "treino_gpu_reexecutado": false,
+  "motivo": "mudança de orquestração; runner e evidências históricas preservados",
+  "revisao_cruzada": "pendente; não substituída pela simulação"
+}

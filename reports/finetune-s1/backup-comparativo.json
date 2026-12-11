@@ -1,0 +1,19 @@
+{
+  "arquivo": "medassist-s1-1112-comparativo-t4.zip",
+  "bytes": 85173147,
+  "sha256": "9457a69396d934767a5ec066b50ea8f7a142f6e994cc7b8ae54027507661a8cf",
+  "adapters": {
+    "Llama-3.2-3B-Instruct-recuperado": {
+      "modelo": "meta-llama/Llama-3.2-3B-Instruct",
+      "revisao": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "adapter_sha256": "dbcb7e1e6daaf8c44bb2e9c615883b61c84cf1e1713531b5e17c3b43412d53c8"
+    },
+    "Qwen2.5-1.5B-Instruct-comparativo": {
+      "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revisao": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "adapter_sha256": "d071b31d9ab4d6212fa10bf28dd3455f0268133142783d6a81100d809bae076d"
+    }
+  },
+  "destino": "backup local baixado do Colab; pesos fora do git",
+  "destino_compartilhado": "pendente S2"
+}

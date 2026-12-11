@@ -1,0 +1,6 @@
+{
+  "status_revisao": "invalida",
+  "motivo": "eval_loss NaN; loss de treino mascarada pelo filtro padr\u00e3o",
+  "rodada": "Qwen2.5-1.5B-Instruct",
+  "correcao": "97e67a26bf318ac2ce223175c046aec3e5bd1563"
+}

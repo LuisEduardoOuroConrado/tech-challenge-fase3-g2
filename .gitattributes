@@ -4,3 +4,9 @@
 *.pdf binary
 *.png binary
 *.db binary
+
+# Evidências brutas: preservar bytes do CSV para conferir o SHA-256 do manifesto.
+reports/finetune-s1/**/loss.csv -text -eol whitespace=cr-at-eol
+
+# Capturas brutas de terminal contêm CR e espaços de barras de progresso.
+reports/finetune-s1/*.log -text -eol -whitespace

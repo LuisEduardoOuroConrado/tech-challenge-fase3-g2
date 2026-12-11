@@ -1,0 +1,12 @@
+{
+  "Llama-3.2-3B-Instruct-recuperado": {
+    "modelo": "meta-llama/Llama-3.2-3B-Instruct",
+    "revisao": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+    "adapter_sha256": "dbcb7e1e6daaf8c44bb2e9c615883b61c84cf1e1713531b5e17c3b43412d53c8"
+  },
+  "Qwen2.5-1.5B-Instruct-comparativo": {
+    "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revisao": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "adapter_sha256": "d071b31d9ab4d6212fa10bf28dd3455f0268133142783d6a81100d809bae076d"
+  }
+}

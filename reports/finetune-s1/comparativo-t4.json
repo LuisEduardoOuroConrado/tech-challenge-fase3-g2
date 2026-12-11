@@ -1,0 +1,37 @@
+{
+  "data": "2026-12-11",
+  "mesmo_runtime": true,
+  "ordem": [
+    "Llama",
+    "Qwen"
+  ],
+  "mesma_receita_exceto_modelo_revisao": true,
+  "controle": "dois subprocessos sequenciais no runtime recuperado; uma medição por modelo, sem benchmark estatístico",
+  "modelos": {
+    "Qwen2.5-1.5B-Instruct-comparativo": {
+      "manifesto": "Qwen2.5-1.5B-Instruct-comparativo/manifesto.json",
+      "loss": {
+        "inicio": 2.1727,
+        "fim": 0.509,
+        "val": 2.2480199337005615
+      },
+      "treino_segundos": 10.103816176999999,
+      "pico_vram_alocada_gib": 2.328094482421875,
+      "pico_vram_reservada_gib": 2.736328125
+    },
+    "Llama-3.2-3B-Instruct-recuperado": {
+      "manifesto": "Llama-3.2-3B-Instruct-recuperado/manifesto.json",
+      "loss": {
+        "inicio": 2.3472,
+        "fim": 0.1219,
+        "val": 1.9782637357711792
+      },
+      "treino_segundos": 13.86491995099982,
+      "pico_vram_alocada_gib": 3.653102397918701,
+      "pico_vram_reservada_gib": 4.619140625
+    }
+  },
+  "proposta": "Qwen2.5-1.5B-Instruct como base da S2; aguarda revisão do grupo",
+  "motivo": "menor memória e tempo neste ensaio; nenhuma qualidade clínica demonstrada",
+  "revisao_humana": "pendente; inspeção técnica textual não substitui revisão de outra parte"
+}

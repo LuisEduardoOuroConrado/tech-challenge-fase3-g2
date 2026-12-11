@@ -1,0 +1,78 @@
+{
+  "status": "concluido",
+  "iniciado_em": "2026-12-11T17:27:26.787135+00:00",
+  "assinatura": "b48ad5cd1ae47761fbd28711d0235fd320eb558a9809f8dc16dbc50bf103406f",
+  "receita": {
+    "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revisao": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "config": {
+      "seed": 42,
+      "max_steps": 10,
+      "max_length": 1024,
+      "batch_size": 1,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 0.0002,
+      "lora_r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "max_new_tokens": 192,
+      "revisoes": {}
+    },
+    "dados": [
+      {
+        "arquivo": "tests/fixtures/sft_exemplos.jsonl",
+        "sha256": "cf729c48612b20c4a8a99ac74d46b28a9572652e0aedfa2091048ce5d089a0ec"
+      }
+    ],
+    "prompt_sha256": "d5261948135866b84912620447a3b26938f83a63524df193acd2d8d6a2eba32b",
+    "codigo": {
+      "src/medassist/finetune/__init__.py": "8e0fc80cdb0e71089042246743a2664915762e18ae5b8d68bf86c3fa71d3cf95",
+      "src/medassist/finetune/artefatos.py": "f00bc00239cea8d33d9e095b86c4e5e210f71d995b2ea5c9a0de3900c3fc8185",
+      "src/medassist/finetune/config.py": "8afe0d267aa88534492e3087d8dc1e4b74ef766ee1828986dd2b6aa1f5bb200b",
+      "src/medassist/finetune/dataset.py": "c690cbcd8b9bcb6364ed3d0ff5e9b588f953c389d85d7291b7b8a22858cda9b4",
+      "notebooks/colab_s1.py": "795bb7732583f155646776ffb187214472f94ff9ed0884a26d890f17e44624ba",
+      "notebooks/01_finetune_colab.ipynb": "26eaba0461daa59e1e44dbd93abaaf32646059c363b7461c0f3cb05f91de45e8"
+    },
+    "commit": "7e715f07d754eaeb10f66026c29df55b7b0cbda8",
+    "fixtures": true
+  },
+  "contagens": {
+    "train": 1,
+    "val": 1,
+    "test": 1
+  },
+  "test_usado": false,
+  "python": "3.13.18",
+  "versoes": {
+    "torch": "2.9.1",
+    "transformers": "4.57.3",
+    "peft": "0.18.0",
+    "trl": "0.24.0",
+    "bitsandbytes": "0.48.2",
+    "datasets": "4.4.1",
+    "accelerate": "1.12.0"
+  },
+  "gpu": "Tesla T4",
+  "cuda": "12.8",
+  "checkpoint_retomado": null,
+  "arvore_modificada": false,
+  "treino_segundos": 9.601617461000046,
+  "metricas": {
+    "train_runtime": 9.2616,
+    "train_samples_per_second": 4.319,
+    "train_steps_per_second": 1.08,
+    "total_flos": 31669751808000.0,
+    "train_loss": 0.0,
+    "epoch": 10.0
+  },
+  "revisao_humana": "pendente; não escolher modelo automaticamente",
+  "total_segundos": 71.66345471500006,
+  "pico_vram_alocada_gib": 2.7455153465270996,
+  "pico_vram_reservada_gib": 3.099609375,
+  "finalizado_em": "2026-12-11T17:28:38.487836+00:00",
+  "artefatos": {
+    "respostas-base-val.json": "17c2fb1d64bcd69ecf68016a8fb106f5b4289a469fca90043c212b8ab194e3b8",
+    "respostas-val.json": "1d29e10d4112f0a754c6a320a4f1dba5c122cdf077d2edcc03a5c51618511554",
+    "loss.csv": "d4880fc1719ade44aa8185774ea34b60d210ab468991e0ae3cedc8696e89717a"
+  }
+}

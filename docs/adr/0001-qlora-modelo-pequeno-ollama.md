@@ -50,3 +50,54 @@
   - A conversão para GGUF pode falhar com algum modelo. Por isso ela entra no teste da S1, não só no fim.
   - Licenças: o Llama 3.2 exige aceitar a licença no Hugging Face antes do download. Para uso acadêmico,
     os dois candidatos servem.
+
+## Acompanhamento em 11/12 — parte C
+
+**Proposta de modelo base para revisão no PR: Qwen2.5-1.5B-Instruct.** A técnica e
+infraestrutura continuam aceitas; a proposta de base aguarda revisão do grupo.
+Os dois candidatos concluíram QLoRA em subprocessos sequenciais na mesma sessão
+T4, com o commit `a4ca712`, seed/config/dados/prompt e versões iguais. Teste não
+foi usado; as fixtures têm um exemplo por split.
+
+| Medida | Qwen2.5-1.5B | Llama-3.2-3B |
+|---|---:|---:|
+| Treino de dez passos | 10,1038 s | 13,8649 s |
+| Pico PyTorch alocado | 2,3281 GiB | 3,6531 GiB |
+| Pico PyTorch reservado | 2,7363 GiB | 4,6191 GiB |
+
+A proposta considera menor memória e tempo neste ensaio, não qualidade clínica.
+Ambos geraram português, mas falharam em fontes e fidelidade ao alvo. O contexto
+da validação é vazio e a própria fixture não cumpre a citação `[ref]` do sistema.
+Isso impede usá-la como avaliação de qualidade. Losses de tokenizadores diferentes
+não ordenam candidatos; uma medição por modelo não é benchmark estatístico.
+Reavaliar com o dataset v1 curado, A1/A2 e o plano B do modelo base se o ajuste
+não melhorar as respostas. A curadoria e a revisão por outra parte permanecem
+necessárias; esta inspeção técnica não substitui revisão clínica.
+
+Revisões dos pesos:
+
+- Qwen: `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`.
+- Llama: `0cb88a4f764b7a12671c53f0838cd831a0843b95`.
+
+O [relatório S1](../../reports/secoes/pedro-finetuning-s1.md) e o
+[comparativo bruto](../../reports/finetune-s1/comparativo-t4.json) contêm loss,
+respostas, ambiente, hashes e limites. Os dois adapters foram baixados em ZIP,
+com checksums, fora do git. A spec 02 aguarda revisão cruzada/merge; GGUF/Ollama,
+dataset v1 e avaliação completa são a continuação da S2. O ensaio GGUF antecipado
+previsto neste ADR continua pendente, sem presumir conversão validada.
+
+### Precisão numérica: correções sustentadas pelo piloto
+
+A primeira rodada Qwen teve validação NaN, enquanto o filtro padrão do trainer
+mostrou loss de treino zero. A rodada foi invalidada. No diagnóstico com a
+fixture de treino (400 tokens, 98 supervisionados), a loss foi 2,172723 sem
+autocast e NaN com autocast FP16. Compute FP32 manteve a diferença: 2,172638 sem
+autocast e NaN com ele. Ambiente: T4 de 15.360 MiB, driver 580.82.07, Python
+3.13.18, torch 2.9.1 e transformers 4.57.3.
+
+Mantemos pesos NF4 e compute FP16, com autocast do trainer desativado
+(`fp16=False`, `bf16=False`), filtro de NaN desativado e exigência de perdas
+finitas. A geração da base recebe a mesma preparação FP32 das camadas não
+quantizadas que a ajustada; a comparação intermediária, cuja base gerou `!`,
+foi invalidada. As rodadas finais confirmaram treino e geração legível com essas
+correções. O código recusa logits NaN/+inf ou totalmente -inf.

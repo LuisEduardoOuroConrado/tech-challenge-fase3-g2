@@ -1,0 +1,50 @@
+{
+  "data": "2026-12-11",
+  "commit_codigo": "dcf628b",
+  "suite_com_stack_opcional": {
+    "resultado": "151 passed, 1 skipped, 2 deselected",
+    "junit": {
+      "tests": "152",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1"
+    }
+  },
+  "suite_ci_sem_treino": {
+    "resultado": "144 passed, 4 skipped, 2 deselected",
+    "junit": {
+      "tests": "148",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "4"
+    }
+  },
+  "lint": "ruff check --no-cache .: passou",
+  "formatacao": "ruff format --check --no-cache .: 69 arquivos",
+  "painel": "node --check: passou",
+  "cli_fake": {
+    "aprovado": {
+      "eventos": 12,
+      "traces": 1,
+      "decisoes": [
+        "guardrail:aprovado",
+        "guardrail:aprovado",
+        "guardrail:aprovado",
+        "humano:aprovado"
+      ]
+    },
+    "rejeitado": {
+      "eventos": 12,
+      "traces": 1,
+      "decisoes": [
+        "guardrail:aprovado",
+        "guardrail:aprovado",
+        "guardrail:aprovado",
+        "humano:rejeitado"
+      ]
+    }
+  },
+  "retomada": "SFTTrainer/LoRA real CPU: checkpoint-1 para passo 2; não valida QLoRA/CUDA/Drive",
+  "domain_safety_flows_modificados": false,
+  "llm_real": "2 testes não selecionados; modelo não entra no CI"
+}
