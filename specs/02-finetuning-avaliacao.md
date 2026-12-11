@@ -1,7 +1,7 @@
 # Spec 02 — Fine-tuning QLoRA e avaliação
 
 **Parte:** C · **Responsável:** Pedro Henrique Klein · **Revisor:** uma pessoa de outra parte ·
-**Situação:** proposta para revisão no PR de 11/12
+**Situação:** aprovada (PR #14, merge sem objeção em 11/12)
 
 ## Objetivo
 

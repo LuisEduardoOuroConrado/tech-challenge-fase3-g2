@@ -1,7 +1,7 @@
 # Spec 03 — Assistente LangChain, RAG, guardrails e audit log
 
-**Parte:** D · **Responsável:** Rodrigo Edson Fernandes · **Revisor:** a definir (1 pessoa de outra parte) ·
-**Situação:** rascunho
+**Parte:** D · **Responsável:** Rodrigo Edson Fernandes · **Revisor:** — (aprovada por merge sem objeção) ·
+**Situação:** aprovada (PR #2)
 
 ## Objetivo
 
