@@ -146,3 +146,13 @@ da S1 faltam revisão por outra parte e merge da spec 02/proposta de modelo. Na 
 usaremos o dataset v1 curado com contexto e refs válidas, exportaremos GGUF/Ollama
 e executaremos A1/A2 no teste interno e PubMedQA. O ensaio GGUF antecipado do ADR
 0001 continua pendente. Nenhum contrato de domínio ou camada de segurança mudou.
+
+## Revisão pré-MR da orquestração
+
+A simulação local encontrou uma falha ao aplicar retomada global a candidatos
+em estados distintos. `MODOS` passa a definir `novo`, `retomar` ou `pular` para
+cada modelo; uma rodada concluída pode ser pulada enquanto a outra inicia ou
+retoma. Oito testes sem GPU cobrem esse fluxo e recusam configuração inválida
+antes de iniciar subprocessos. O runner e as métricas históricas não mudaram.
+Após a correção, passaram 159 testes com a stack opcional e 152 no ambiente local
+sem treino. Evidência em [validação do MR](../finetune-s1/validacao-mr-local.json).

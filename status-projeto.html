@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-11";
-  var COMMIT = "ea7363c";
+  var COMMIT = "3c6fb27";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -302,7 +302,8 @@
     ["2026-12-11", "pedro", "Spec 02 proposta; entrada SFT sem vazamento, notebook QLoRA para Qwen/Llama e ensaio real do SFTTrainer em CPU; pilotos T4 e escolha ainda em andamento", "c074316 4d78132 10b7347", 1],
     ["2026-12-11", "pedro", "Revisão crítica: piloto Qwen/T4 com NaN invalidado; diagnóstico isolou autocast FP16; filtro de NaN removido e nova rodada preparada sem autocast", "", 1],
     ["2026-12-11", "pedro", "Qwen QLoRA válido na T4 (10 passos, loss finita); evidências e revisão crítica; retomada real do trainer em CPU; comparação Llama posteriormente concluída no mesmo runtime", "a4ca712 dcf628b", 1],
-    ["2026-12-11", "pedro", "Dois pilotos QLoRA concluídos na mesma T4; backup dos adapters conferido; Qwen proposto para S2 por menor memória e tempo; 151 testes e revisão crítica, aguarda revisão do grupo", "a4ca712 dcf628b ea7363c", 1]
+    ["2026-12-11", "pedro", "Dois pilotos QLoRA concluídos na mesma T4; backup dos adapters conferido; Qwen proposto para S2 por menor memória e tempo; 151 testes e revisão crítica, aguarda revisão do grupo", "a4ca712 dcf628b ea7363c", 1],
+    ["2026-12-11", "pedro", "MR simulado e revisão crítica: corrigida retomada de lote misto no notebook; oito regressões; 159 testes com stack e 152 sem treino; aguardando revisão do grupo", "3c6fb27", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]

@@ -13,6 +13,7 @@ não substitui a revisão cruzada de outra parte exigida para aprovar a spec 02.
 | Ausência de proteção contra logits inválidos | Texto inválido poderia ser tratado como resultado | Geração recusa NaN/+inf e linha inteiramente -inf; teste com hook no modelo minúsculo |
 | Retomada sem pasta de checkpoints | Exceção incidental em vez de erro claro | Recusa explícita sem sobrescrever manifesto; testes de receita incompatível, rodada concluída e checkpoint ausente |
 | Só existiam testes negativos de retomada | Não demonstravam recuperação do estado do trainer | Ensaio real CPU: checkpoint-1 com adapter, otimizador, scheduler e RNG; novo trainer retoma até passo 2 |
+| Retomada global do notebook em lote misto | Um candidato concluído e outro novo falhavam juntos com `RETOMAR=True` | `MODOS` explícito por candidato; oito regressões cobrem início, retomada, pular e validação antes de subprocessos |
 
 ## Conclusões que as evidências permitem
 
@@ -61,3 +62,11 @@ Python, GPU e stack iguais, com árvore limpa. Arquivos brutos foram preservados
 O Llama inventa refs com colchetes, não fornecidas no contexto: fonte com formato
 plausível também é uma falha. A proposta Qwen se apoia em viabilidade, não em
 comparação de losses ou qualidade inferida desta única pergunta.
+
+## Simulação do MR antes da publicação
+
+O [MR preparado localmente](mr-pedro-1112.md) reúne descrição e parecer do diff
+contra `main` (`887f610`). A revisão confirmou um P2 adicional na orquestração do
+notebook e a correção passou em oito regressões. Resultado final local: 159 testes
+com a stack opcional e 152 sem treino, Ruff e formatação aprovados. Sem achados
+bloqueantes confirmados após a correção; a revisão de outra parte segue pendente.

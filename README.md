@@ -54,7 +54,8 @@ Abra o notebook, selecione T4 e execute as células em ordem. Qwen é público; 
 Llama, configure `HF_TOKEN` nos Secrets após obter acesso ao modelo no Hugging Face.
 Nenhuma chave OpenAI é usada no treino. Mantenha `USAR_FIXTURES=True` para reproduzir
 apenas o ensaio técnico. Drive é opcional; sem ele, baixe o ZIP antes de encerrar
-o runtime. Pesos não entram no git. O último passo de cada rodada gera o backup.
+o runtime. Pesos não entram no git. O último passo de cada rodada gera o backup. Em `MODOS`, selecione `novo`,
+`retomar` ou `pular` para cada candidato ao recuperar uma sessão interrompida.
 
 A [spec 02](specs/02-finetuning-avaliacao.md) está proposta para revisão cruzada.
 Os auxiliares de SFT e os controles de receita têm testes sem GPU. Com a stack

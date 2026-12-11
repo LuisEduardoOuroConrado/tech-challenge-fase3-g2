@@ -49,6 +49,10 @@ não são produzidos pelo piloto da S1.
 - Normalizar Unicode, caixa e espaços para detectar perguntas repetidas. Isso
   não detecta paráfrases nem substitui a curadoria; a parte B revisa essas fugas.
 - `train` atualiza pesos; `val` escolhe modelo/config; `test` não entra na S1.
+- O notebook escolhe `novo`, `retomar` ou `pular` para cada candidato. Uma sessão
+  interrompida pode ter modelos concluídos, interrompidos e ainda não iniciados;
+  não aplicar retomada global a todos. Modo inválido é recusado antes de iniciar
+  qualquer subprocesso. `pular` é explícito e não certifica a receita anterior.
 - Loss só sobre tokens da resposta (prompt e padding com label `-100`), incluindo
   o fim de turno. Sequência longa causa erro em vez de cortar fonte/resposta.
 - QLoRA NF4 com dupla quantização e compute FP16, sem autocast FP16 no trainer,
@@ -75,6 +79,8 @@ S1 (11/12):
       têm testes determinísticos; nenhuma dependência de treino no CI.
 - [ ] Notebook abre no Colab e permite piloto de ambos os candidatos com config
       fixa, persistência no Drive e retomada de checkpoint do mesmo experimento.
+- [x] Lotes com candidatos em estados diferentes têm execução explícita por modelo
+      e testes sem GPU; configuração inválida não inicia subprocessos.
 - [x] Cada rodada tem manifesto, curva de loss e respostas de validação reais.
 - [ ] Comparação na T4 e revisão PT-BR sustentam a escolha registrada no ADR 0001.
 
