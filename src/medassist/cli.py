@@ -1,9 +1,13 @@
 """CLI do medassist. Os comandos de cada módulo entram aqui conforme forem ficando prontos."""
 
 import importlib
+import sys
+from pathlib import Path
+from typing import Annotated
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from medassist import __version__
@@ -37,6 +41,9 @@ def main(
     ),
 ) -> None:
     """Assistente médico — Tech Challenge Fase 3, G2."""
+    # O console do Windows (cp1252) não tem "≥" nem "–" dos alertas: sem isto o comando quebra.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
 @app.command()
@@ -51,4 +58,96 @@ def info() -> None:
         doc = (importlib.import_module(f"medassist.{nome}").__doc__ or "").strip()
         resumo = doc.splitlines()[0].removesuffix(f" Parte {parte}.") if doc else ""
         tabela.add_row(nome, parte, quem, resumo)
+    console.print(tabela)
+
+
+# Até a base SQLite da parte B (data/hospital.db) existir, o fluxo lê os pacientes sintéticos das
+# fixtures dos testes.
+FIXTURES = Path("tests/fixtures")
+PACIENTES_PADRAO = FIXTURES / "pacientes.json"
+EXAMES_PADRAO = FIXTURES / "exames.json"
+DECISOES = ("aprovado", "editado", "rejeitado")
+AUDIT_PADRAO = Path("logs/audit.jsonl")
+
+
+@app.command()
+def fluxo(
+    patient_id: str = typer.Argument(..., help="Código do paciente, ex.: PAC-0001."),
+    pacientes: Annotated[Path, typer.Option(help="JSON de pacientes.")] = PACIENTES_PADRAO,
+    exames: Annotated[Path, typer.Option(help="JSON de exames.")] = EXAMES_PADRAO,
+    audit: Annotated[Path, typer.Option(help="Arquivo do audit log (JSONL).")] = AUDIT_PADRAO,
+    decisao: str | None = typer.Option(
+        None, help="aprovado, editado ou rejeitado; sem ela, a decisão é perguntada."
+    ),
+    revisor: str | None = typer.Option(None, help="Quem revisa (fictício na demo)."),
+    texto_final: str | None = typer.Option(None, help="Conduta reescrita, se 'editado'."),
+) -> None:
+    """Roda o fluxo paciente_recebido de ponta a ponta, com a aprovação humana no terminal.
+
+    O LLM vem de MEDASSIST_LLM (fake por padrão; ollama usa o modelo ajustado).
+    """
+    from medassist.assistant.rag import BuscadorFixo
+    from medassist.assistant.tools.prontuario import RepositorioMemoria
+    from medassist.domain import HumanReview, agora
+    from medassist.flows import construir_grafo, iniciar, montar_dependencias, retomar
+    from medassist.safety.audit import AuditLogger
+
+    if decisao is not None and decisao not in DECISOES:
+        raise typer.BadParameter(f"use um de {DECISOES}", param_hint="--decisao")
+
+    deps = montar_dependencias(
+        repo=RepositorioMemoria.de_json(pacientes, exames),
+        # Sem protocolos indexados até o BM25 da parte D (ADR 0004): a sugestão cita o prontuário.
+        buscador=BuscadorFixo(),
+        audit=AuditLogger(audit),
+    )
+    grafo = construir_grafo(deps)
+    r = iniciar(grafo, patient_id)
+    console.print(f"[bold]trace_id[/bold] {r.trace_id}")
+
+    if r.situacao == "encerrado":
+        console.print(f"[red]Fluxo encerrado:[/red] {escape(r.motivo or '')}")
+        raise typer.Exit(1)
+
+    if r.situacao == "aguardando_revisao":
+        _mostrar_pendente(r.pendente)
+        while decisao not in DECISOES:
+            decisao = typer.prompt(f"Decisão ({'/'.join(DECISOES)})").strip().lower()
+        revisor = revisor or typer.prompt("Revisor")
+        if decisao == "editado" and not texto_final:
+            texto_final = typer.prompt("Conduta final")
+        revisao = HumanReview(
+            trace_id=r.trace_id,
+            revisor=revisor,
+            decisao=decisao,
+            texto_final=texto_final if decisao == "editado" else None,
+            decidido_em=agora(),
+        )
+        r = retomar(grafo, r.trace_id, revisao)
+    else:
+        console.print("[yellow]Sugestão retida pelo guardrail; sem aprovação humana.[/yellow]")
+        if r.sugestao is not None:
+            console.print(escape(r.sugestao.texto))
+
+    _mostrar_alertas(r.alertas)
+    console.print(f"Audit log: {audit} (filtre por trace_id {r.trace_id})")
+
+
+def _mostrar_pendente(pendente) -> None:
+    sugestao = pendente["sugestao"]
+    console.rule(f"Sugestão para {pendente['patient_id']} — aguardando aprovação")
+    console.print(escape(sugestao.texto))
+    fontes = Table("Fonte", "Tipo", "Trecho", title="Fontes citadas")
+    for s in sugestao.sources:
+        fontes.add_row(escape(s.ref), s.tipo, escape(s.trecho))
+    console.print(fontes if sugestao.sources else "[yellow]Sem evidência citada.[/yellow]")
+    pendentes = ", ".join(e.tipo for e in pendente["exames_pendentes"]) or "nenhum"
+    console.print(f"Exames pendentes: {pendentes}")
+    _mostrar_alertas(pendente["alertas_previstos"], titulo="Alertas previstos")
+
+
+def _mostrar_alertas(alertas, titulo: str = "Alertas emitidos") -> None:
+    tabela = Table("Nível", "Origem", "Motivo", title=titulo)
+    for a in alertas:
+        tabela.add_row(a.nivel, a.origem, escape(a.motivo))
     console.print(tabela)

@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-11";
-  var COMMIT = "2e0fcfb";
+  var COMMIT = "bdba083";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -297,7 +297,8 @@
     ["2026-12-08", "conrado", "Contratos de domain/ congelados e ADRs 0001–0004 aceitos (merge sem objeção do grupo)", "667d5d7 d35ba84", 1],
     ["2026-12-08", "conrado", "Regra de aprovação: spec ou ADR mergeado sem objeção do grupo conta como aprovado; specs 03 e 04 (§1–§2) aprovadas", "", 0],
     ["2026-12-08", "rodrigo", "Assistente com FakeLLM: responder() com fontes citadas, prompts versionados, tools de prontuário, audit log JSONL e base dos guardrails (33 testes)", "2b0bcb7 2e0fcfb", 1],
-    ["2026-12-11", "conrado", "PR #11 do Rodrigo revisado e mergeado (CI verde, 106 testes na main); branch removida", "2e0fcfb", 0]
+    ["2026-12-11", "conrado", "PR #11 do Rodrigo revisado e mergeado (CI verde, 106 testes na main); branch removida", "2e0fcfb", 0],
+    ["2026-12-11", "conrado", "Fluxo com as peças reais da parte D (responder, guardrail e AuditLogger) e FakeLLM; comando medassist fluxo PAC-0001 na CLI com aprovação no terminal; dublês aposentados", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -330,7 +331,7 @@
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
-    ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "todo", ""],
+    ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "11/12 · peças reais + CLI com FakeLLM; falta o modelo no Ollama (teste llm_real) e o hospital.db"],
     ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "todo", ""],
     ["2026-12-18", "beatriz", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "todo", ""],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
@@ -353,7 +354,7 @@
     ["LangChain", "R4", "Pipeline integrando a LLM customizada", "assistant/llm.py (Ollama/HF)", "warn", "11/12 · FakeLLM; Ollama aguarda o adapter"],
     ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "warn", "11/12 · repositório em memória; SQLite aguarda o hospital.db"],
     ["LangChain", "R6", "Respostas com dados atualizados do paciente", "tools de prontuário + RAG", "todo", ""],
-    ["LangChain", "R7", "Fluxos automatizados com LangGraph", "flows/", "warn", "08/12 · paciente_recebido com dublês"],
+    ["LangChain", "R7", "Fluxos automatizados com LangGraph", "flows/", "warn", "11/12 · paciente_recebido com peças reais e CLI"],
     ["Segurança", "R8", "Limites de atuação (sem prescrição sem validação)", "safety/guardrails.py + interrupt", "todo", ""],
     ["Segurança", "R9", "Logging para auditoria", "safety/audit.py (JSONL + trace_id)", "warn", "11/12 · AuditLogger"],
     ["Segurança", "R10", "Explainability (fonte da informação)", "AssistantAnswer.sources[]", "warn", "11/12 · só fontes citadas com [ref]"],

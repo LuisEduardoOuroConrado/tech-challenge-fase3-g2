@@ -1,23 +1,16 @@
-"""Fluxo LangGraph ``paciente_recebido`` com dublês da parte D (critérios S1 da spec 04)."""
+"""Fluxo LangGraph ``paciente_recebido`` com as peças reais da parte D e ``FakeLLM``.
+
+Critérios S1 e S2 da spec 04: ``responder``, ``verificar_saida`` e repositório reais; só o LLM é
+falso.
+"""
 
 import pytest
-from dubles import (
-    AGORA,
-    AuditMemoria,
-    BuscadorFixo,
-    RepositorioMemoria,
-    ResponderFalso,
-    verificar_saida_falso,
-)
+from dubles import AGORA, TEXTO_CONDUTA, AuditMemoria, deps_reais, verificar_saida_falso
 
+from medassist.assistant.llm import FakeLLM
 from medassist.domain import HumanReview, novo_trace_id
 from medassist.flows.alertas import regra_do_alerta
-from medassist.flows.paciente_recebido import (
-    DependenciasFluxo,
-    construir_grafo,
-    iniciar,
-    retomar,
-)
+from medassist.flows.paciente_recebido import construir_grafo, iniciar, retomar
 
 NOS_COM_APROVACAO = [
     "carregar_paciente",
@@ -32,17 +25,9 @@ NOS_COM_APROVACAO = [
 
 @pytest.fixture
 def ambiente(pacientes, exames):
-    responder = ResponderFalso()
+    llm = FakeLLM(padrao=TEXTO_CONDUTA)
     audit = AuditMemoria()
-    deps = DependenciasFluxo(
-        repo=RepositorioMemoria(pacientes, exames),
-        buscador=BuscadorFixo(),
-        responder=responder,
-        verificar_saida=verificar_saida_falso,
-        audit=audit,
-        relogio=lambda: AGORA,
-    )
-    return construir_grafo(deps), responder, audit
+    return construir_grafo(deps_reais(pacientes, exames, audit, llm=llm)), llm, audit
 
 
 def _revisao(trace_id, decisao="aprovado", texto_final=None):
@@ -56,16 +41,37 @@ def _revisao(trace_id, decisao="aprovado", texto_final=None):
 
 
 def test_para_na_aprovacao_com_sugestao_fontes_e_alertas_previstos(ambiente):
-    grafo, responder, audit = ambiente
+    grafo, llm, audit = ambiente
     r = iniciar(grafo, "PAC-0001")
 
     assert r.situacao == "aguardando_revisao"
     assert r.sugestao is not None and r.sugestao.sources[0].ref == "sepse#2.1"
+    assert r.sugestao.requer_validacao_humana
     assert r.pendente["trace_id"] == r.trace_id
     assert {e.id for e in r.pendente["exames_pendentes"]} == {"EXA-00001", "EXA-00002"}
     assert "exame_critico" in {regra_do_alerta(a) for a in r.pendente["alertas_previstos"]}
-    assert responder.chamadas[0]["modo"] == "conduta"
+    (mensagem,) = llm.chamadas  # uma chamada ao LLM, com prontuário, exames e protocolo
+    assert "[PAC-0001]" in mensagem and "[EXA-00003]" in mensagem and "[sepse#2.1]" in mensagem
     assert audit.nos(r.trace_id) == NOS_COM_APROVACAO[:5]
+
+
+def test_passos_do_assistente_ficam_no_log_dentro_de_sugerir_conduta(ambiente):
+    grafo, _, audit = ambiente
+    r = iniciar(grafo, "PAC-0001")
+
+    nos = [e.node for e in audit.eventos if e.trace_id == r.trace_id]
+    inicio = nos.index("assistente.guardrail_entrada")
+    assert nos[inicio:] == [
+        "assistente.guardrail_entrada",
+        "assistente.contexto_paciente",
+        "assistente.buscar_protocolos",
+        "assistente.gerar",
+        "assistente.guardrail_saida",
+        "paciente_recebido.sugerir_conduta",
+        "paciente_recebido.guardrails",
+    ]
+    (gerar,) = [e for e in audit.eventos if e.node == "assistente.gerar"]
+    assert gerar.model_version.startswith("fake:FakeLLM|prompt:")
 
 
 def test_aprovado_emite_alertas_de_regra_e_da_conduta(ambiente):
@@ -122,44 +128,38 @@ def test_retomar_execucao_que_nao_esta_parada(ambiente):
 
 
 def test_paciente_inexistente_encerra_sem_chamar_a_llm(ambiente):
-    grafo, responder, audit = ambiente
+    grafo, llm, audit = ambiente
     r = iniciar(grafo, "PAC-9999")
 
     assert r.situacao == "encerrado" and r.motivo == "paciente_inexistente"
-    assert responder.chamadas == []
+    assert llm.chamadas == []
     (evento,) = audit.eventos
     assert evento.decision == "encerrado:paciente_inexistente"
 
 
 def test_sugestao_bloqueada_pula_aprovacao_e_emite_alertas_de_regra(pacientes, exames):
     audit = AuditMemoria()
-    deps = DependenciasFluxo(
-        repo=RepositorioMemoria(pacientes, exames),
-        buscador=BuscadorFixo(),
-        responder=ResponderFalso(texto="Texto de reserva.", bloqueado_por_guardrail="prescricao"),
-        verificar_saida=verificar_saida_falso,
-        audit=audit,
-        relogio=lambda: AGORA,
-    )
-    grafo = construir_grafo(deps)
-    r = iniciar(grafo, "PAC-0001")
+    # LLM sem texto → o guardrail de saída do assistente bloqueia (resposta_vazia)
+    deps = deps_reais(pacientes, exames, audit, llm=FakeLLM(padrao="   "))
+    r = iniciar(construir_grafo(deps), "PAC-0001")
 
     assert r.situacao == "concluido"
     assert r.alertas and all(a.origem == "regra" for a in r.alertas)
     assert "aprovacao_humana" not in audit.nos(r.trace_id)
     guardrail = next(e for e in audit.eventos if e.node.endswith("guardrails"))
-    assert guardrail.decision == "guardrail:bloqueado:prescricao"
+    assert guardrail.decision == "guardrail:bloqueado:resposta_vazia"
+    assert r.sugestao.sem_evidencia and r.sugestao.bloqueado_por_guardrail == "resposta_vazia"
 
 
 def test_guardrail_do_fluxo_segura_o_que_escapou(pacientes, exames):
+    """Segunda checagem no nó ``guardrails``: aqui só o dublê conhece ``PRESCREVO``."""
     audit = AuditMemoria()
-    deps = DependenciasFluxo(
-        repo=RepositorioMemoria(pacientes, exames),
-        buscador=BuscadorFixo(),
-        responder=ResponderFalso(texto="PRESCREVO amoxicilina [sepse#2.1]."),
+    deps = deps_reais(
+        pacientes,
+        exames,
+        audit,
+        llm=FakeLLM(padrao="PRESCREVO amoxicilina [sepse#2.1]."),
         verificar_saida=verificar_saida_falso,
-        audit=audit,
-        relogio=lambda: AGORA,
     )
     r = iniciar(construir_grafo(deps), "PAC-0001")
 
@@ -186,14 +186,7 @@ def test_erro_no_no_gera_evento_de_erro(pacientes, exames):
             raise RuntimeError("índice indisponível")
 
     audit = AuditMemoria()
-    deps = DependenciasFluxo(
-        repo=RepositorioMemoria(pacientes, exames),
-        buscador=BuscadorQuebrado(),
-        responder=ResponderFalso(),
-        verificar_saida=verificar_saida_falso,
-        audit=audit,
-        relogio=lambda: AGORA,
-    )
+    deps = deps_reais(pacientes, exames, audit, buscador=BuscadorQuebrado())
     with pytest.raises(RuntimeError):
         iniciar(construir_grafo(deps), "PAC-0001")
     assert audit.eventos[-1].decision == "erro:RuntimeError"
