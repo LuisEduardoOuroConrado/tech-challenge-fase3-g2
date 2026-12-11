@@ -85,3 +85,13 @@ texto também foi invalidada: a base precisa da mesma preparação das camadas n
 quantizadas em FP32, antes da geração. O código passa a prepará-la antes de medir
 e rejeita logits NaN/+inf em vez de salvar texto inválido. A rodada final precisa
 confirmar tanto o treino quanto a geração com essa preparação simétrica.
+
+### Evidência recuperada do Qwen final
+
+A rodada `Qwen2.5-1.5B-Instruct-final`, com código `a4ca712`, confirmou a correção
+numérica: treino 2,1727 → 0,5090 e validação 2,2480, dez passos, 10,2093 s de treino,
+picos PyTorch alocado/reservado de 2,3281/2,7363 GiB. São fixtures com um exemplo
+por split. As respostas são legíveis em português, mas não citam `[ref]` e não
+sustentam ganho sobre a base. O [relatório](../../reports/secoes/pedro-finetuning-s1.md)
+preserva as saídas e as limitações. A escolha ainda aguarda a evidência final do
+Llama e a revisão das respostas; acesso autorizado não equivale a treino concluído.

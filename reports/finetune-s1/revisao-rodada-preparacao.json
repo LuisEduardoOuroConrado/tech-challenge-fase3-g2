@@ -1,0 +1,7 @@
+{
+  "rodada": "Qwen2.5-1.5B-Instruct-corrigido",
+  "treino": "valido_tecnicamente",
+  "comparacao_texto": "invalida",
+  "motivo": "base gerou sequ\u00eancia de ! antes da prepara\u00e7\u00e3o num\u00e9rica sim\u00e9trica",
+  "correcao": "a4ca712"
+}

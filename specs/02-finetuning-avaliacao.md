@@ -71,7 +71,7 @@ não são produzidos pelo piloto da S1.
 S1 (11/12):
 
 - [ ] Spec revisada por outra parte e mergeada.
-- [ ] JSONL inválido, vazamento entre splits, chat incompatível e resposta cortada
+- [x] JSONL inválido, vazamento entre splits, chat incompatível e resposta cortada
       têm testes determinísticos; nenhuma dependência de treino no CI.
 - [ ] Notebook abre no Colab e permite piloto de ambos os candidatos com config
       fixa, persistência no Drive e retomada de checkpoint do mesmo experimento.
@@ -103,3 +103,12 @@ Fontes de implementação: [TRL 0.24](https://huggingface.co/docs/trl/v0.24.0/sf
 [PEFT/QLoRA](https://huggingface.co/docs/peft/developer_guides/quantization),
 [Qwen](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) e
 [Llama](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct).
+
+## Evidências de 11/12
+
+[Relatório S1](../reports/secoes/pedro-finetuning-s1.md) e
+[revisão crítica](../docs/revisao-pedro-1112.md). O Qwen final executou dez passos
+com loss finita na T4. Retomada positiva do SFTTrainer/LoRA foi validada em CPU;
+Drive e retomada CUDA não foram ensaiados. O aceite do notebook permanece parcial
+até demonstrar esses caminhos e concluir a comparação com o Llama. Aprovação da
+spec continua dependendo de outra parte; testes locais não equivalem a revisão.

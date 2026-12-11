@@ -1,0 +1,12 @@
+{
+  "arquivo": "medassist-s1-1112-a4ca712-final.zip",
+  "bytes": 37832672,
+  "sha256": "ded89e70c77708639077f50833607150fc81ad08f8be3ba4ab677f3a4e563550",
+  "adapter": {
+    "arquivo": "Qwen2.5-1.5B-Instruct-final/adapter/adapter_model.safetensors",
+    "bytes": 36981072,
+    "sha256": "d071b31d9ab4d6212fa10bf28dd3455f0268133142783d6a81100d809bae076d"
+  },
+  "destino": "backup local baixado do Colab; pesos fora do git",
+  "destino_compartilhado": "pendente S2"
+}

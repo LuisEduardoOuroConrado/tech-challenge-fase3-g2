@@ -1,0 +1,5 @@
+tokens torch.Size([1, 400]) labels ativos 98
+torch.float16 autocast16 False loss 2.1727232933044434
+torch.float16 autocast16 True loss nan
+torch.float32 autocast16 False loss 2.172637939453125
+torch.float32 autocast16 True loss nan

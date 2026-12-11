@@ -4,3 +4,6 @@
 *.pdf binary
 *.png binary
 *.db binary
+
+# Evidências brutas: preservar bytes do CSV para conferir o SHA-256 do manifesto.
+reports/finetune-s1/**/loss.csv -text -eol
