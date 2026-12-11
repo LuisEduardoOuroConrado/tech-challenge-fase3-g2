@@ -193,7 +193,12 @@ def executar_piloto(model_id, caminhos, config, destino, *, fixtures, retomar=Fa
     assinatura = assinatura_receita(receita)
     if anterior and anterior["assinatura"] != assinatura:
         raise ValueError("receita mudou; não retome checkpoint com dados/código/config diferentes")
-    checkpoint = get_last_checkpoint(str(destino / "checkpoints")) if retomar else None
+    pasta_checkpoints = destino / "checkpoints"
+    checkpoint = (
+        get_last_checkpoint(str(pasta_checkpoints))
+        if retomar and pasta_checkpoints.is_dir()
+        else None
+    )
     if retomar and not checkpoint:
         raise ValueError("não há checkpoint salvo para retomar")
     manifesto = {
