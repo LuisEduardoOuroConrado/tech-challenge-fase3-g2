@@ -75,7 +75,7 @@ S1 (11/12):
       têm testes determinísticos; nenhuma dependência de treino no CI.
 - [ ] Notebook abre no Colab e permite piloto de ambos os candidatos com config
       fixa, persistência no Drive e retomada de checkpoint do mesmo experimento.
-- [ ] Cada rodada tem manifesto, curva de loss e respostas de validação reais.
+- [x] Cada rodada tem manifesto, curva de loss e respostas de validação reais.
 - [ ] Comparação na T4 e revisão PT-BR sustentam a escolha registrada no ADR 0001.
 
 S2 (18/12):
@@ -107,8 +107,9 @@ Fontes de implementação: [TRL 0.24](https://huggingface.co/docs/trl/v0.24.0/sf
 ## Evidências de 11/12
 
 [Relatório S1](../reports/secoes/pedro-finetuning-s1.md) e
-[revisão crítica](../docs/revisao-pedro-1112.md). O Qwen final executou dez passos
-com loss finita na T4. Retomada positiva do SFTTrainer/LoRA foi validada em CPU;
-Drive e retomada CUDA não foram ensaiados. O aceite do notebook permanece parcial
-até demonstrar esses caminhos e concluir a comparação com o Llama. Aprovação da
-spec continua dependendo de outra parte; testes locais não equivalem a revisão.
+[revisão crítica](../docs/revisao-pedro-1112.md). Qwen e Llama executaram dez passos
+com loss finita na mesma T4; a proposta de Qwen está registrada no ADR 0001.
+Retomada positiva do SFTTrainer/LoRA foi validada em CPU; Drive e retomada CUDA
+não foram ensaiados, mantendo parcial o aceite desses caminhos. A comparação
+técnica dos candidatos está documentada. A revisão por outra parte e a aprovação
+da spec/proposta continuam pendentes; testes locais não equivalem a revisão.

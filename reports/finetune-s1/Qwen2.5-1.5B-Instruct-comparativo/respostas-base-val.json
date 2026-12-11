@@ -1,0 +1,9 @@
+[
+  {
+    "ref": "faq-0001",
+    "instruction": "Paciente com dor torácica: em quanto tempo o ECG deve ser feito?",
+    "input": "",
+    "esperado": "O protocolo interno de dor torácica (seção 1.2) pede ECG de 12 derivações em até 10 minutos da chegada. Fonte: protocolo dor-toracica#1.2.",
+    "gerado": "Segundo os protocolos do nosso hospital, após diagnóstico inicial da dor torácica, recomendamos realizar o ECG imediatamente para identificar qualquer alteração cardíaca. Este procedimento geralmente é realizado dentro de 15 minutos após a solicitação do paciente."
+  }
+]

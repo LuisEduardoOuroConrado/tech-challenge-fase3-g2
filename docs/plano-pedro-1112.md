@@ -31,7 +31,8 @@
   do grupo. O modelo base permanece pendente, conforme o planejamento.
 - Não modificar guardrails, grafo, contratos ou APIs das outras partes.
 - Conversão GGUF/Ollama e avaliação A1/A2 completa são o handoff de 18/12.
-  O ensaio de conversão antecipado do ADR 0001 permanece pendente de pesos reais.
+  O ensaio de conversão antecipado do ADR 0001 permanece pendente; não declarar
+  conversão validada somente pela existência dos adapters.
 - O Mac local não tem CUDA. Testes locais não demonstram que QLoRA cabe na T4.
 
 ## Critério de entrega
@@ -39,3 +40,12 @@
 A preparação fica pronta com spec, notebook e testes reproduzíveis em PR. O marco
 de 11/12 só fecha com os dois pilotos, revisão das saídas e decisão documentada do
 modelo. O relatório e o painel distinguem essas duas situações.
+
+## Execução registrada em 11/12
+
+Qwen e Llama concluíram o piloto no mesmo runtime T4, com evidências em
+`reports/finetune-s1/` e proposta de Qwen no ADR 0001. O ZIP com ambos os adapters
+foi baixado, com checksums. Passaram 151 testes com a stack opcional e 144 no
+ambiente do CI sem treino; Ruff, formatação, painel e CLI foram verificados.
+A retomada positiva foi ensaiada em CPU, sem demonstrar Drive/retomada CUDA.
+Aprovação da spec/proposta de modelo por outra parte e merge continuam pendentes.

@@ -53,45 +53,51 @@
 
 ## Acompanhamento em 11/12 — parte C
 
-A [spec 02](../../specs/02-finetuning-avaliacao.md) propõe o contrato de treino e
-avaliação, e o notebook `notebooks/01_finetune_colab.ipynb` prepara o piloto dos
-dois candidatos com a mesma configuração. Os gabaritos e splits são preservados;
-só `train` atualiza pesos e só `val` participa da seleção na S1.
+**Proposta de modelo base para revisão no PR: Qwen2.5-1.5B-Instruct.** A técnica e
+infraestrutura continuam aceitas; a proposta de base aguarda revisão do grupo.
+Os dois candidatos concluíram QLoRA em subprocessos sequenciais na mesma sessão
+T4, com o commit `a4ca712`, seed/config/dados/prompt e versões iguais. Teste não
+foi usado; as fixtures têm um exemplo por split.
 
-**Modelo base ainda pendente.** A preparação do notebook e o ensaio técnico do
-trainer em CPU não substituem a comparação em T4 nem a revisão das respostas.
-Fixtures demonstram execução, não qualidade. A decisão exige os manifestos, loss,
-saídas PT-BR e revisão humana. O dataset v1 da parte B ainda não está na base desta
-branch. O ensaio GGUF depende dos pesos reais e permanece em aberto.
+| Medida | Qwen2.5-1.5B | Llama-3.2-3B |
+|---|---:|---:|
+| Treino de dez passos | 10,1038 s | 13,8649 s |
+| Pico PyTorch alocado | 2,3281 GiB | 3,6531 GiB |
+| Pico PyTorch reservado | 2,7363 GiB | 4,6191 GiB |
 
-### Precisão numérica do piloto T4
+A proposta considera menor memória e tempo neste ensaio, não qualidade clínica.
+Ambos geraram português, mas falharam em fontes e fidelidade ao alvo. O contexto
+da validação é vazio e a própria fixture não cumpre a citação `[ref]` do sistema.
+Isso impede usá-la como avaliação de qualidade. Losses de tokenizadores diferentes
+não ordenam candidatos; uma medição por modelo não é benchmark estatístico.
+Reavaliar com o dataset v1 curado, A1/A2 e o plano B do modelo base se o ajuste
+não melhorar as respostas. A curadoria e a revisão por outra parte permanecem
+necessárias; esta inspeção técnica não substitui revisão clínica.
 
-Em 11/12, o Qwen executou 10 passos, mas a validação foi `NaN`; o filtro padrão
-do trainer apresentou a loss de treino como zero. Essa rodada é inválida.
-No diagnóstico com o exemplo de treino da fixture (400 tokens, 98 supervisionados),
-o forward após preparação QLoRA teve loss 2,172723 sem autocast e `NaN` com
-autocast FP16. Repetir com compute FP32 manteve a mesma diferença: 2,172638 sem
-autocast, `NaN` com ele. Ambiente: T4 15.360 MiB, driver 580.82.07, Python 3.13.18,
-torch 2.9.1 e transformers 4.57.3. São medições técnicas, não métricas clínicas.
+Revisões dos pesos:
 
-O piloto mantém pesos NF4 e compute FP16, mas **desativa o autocast do trainer**
-(`fp16=False`, `bf16=False`). Desativa também o filtro que ocultava NaN e exige
-loss finita de treino/validação antes de declarar conclusão. A nova rodada precisa
-validar a correção; a escolha do modelo continua pendente.
+- Qwen: `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`.
+- Llama: `0cb88a4f764b7a12671c53f0838cd831a0843b95`.
 
-A repetição sem autocast teve loss finita (2,1727 → 0,5090 em treino e 2,2480 em
-validação), mas a resposta da base foi uma sequência de `!`. Essa comparação de
-texto também foi invalidada: a base precisa da mesma preparação das camadas não
-quantizadas em FP32, antes da geração. O código passa a prepará-la antes de medir
-e rejeita logits NaN/+inf em vez de salvar texto inválido. A rodada final precisa
-confirmar tanto o treino quanto a geração com essa preparação simétrica.
+O [relatório S1](../../reports/secoes/pedro-finetuning-s1.md) e o
+[comparativo bruto](../../reports/finetune-s1/comparativo-t4.json) contêm loss,
+respostas, ambiente, hashes e limites. Os dois adapters foram baixados em ZIP,
+com checksums, fora do git. A spec 02 aguarda revisão cruzada/merge; GGUF/Ollama,
+dataset v1 e avaliação completa são a continuação da S2. O ensaio GGUF antecipado
+previsto neste ADR continua pendente, sem presumir conversão validada.
 
-### Evidência recuperada do Qwen final
+### Precisão numérica: correções sustentadas pelo piloto
 
-A rodada `Qwen2.5-1.5B-Instruct-final`, com código `a4ca712`, confirmou a correção
-numérica: treino 2,1727 → 0,5090 e validação 2,2480, dez passos, 10,2093 s de treino,
-picos PyTorch alocado/reservado de 2,3281/2,7363 GiB. São fixtures com um exemplo
-por split. As respostas são legíveis em português, mas não citam `[ref]` e não
-sustentam ganho sobre a base. O [relatório](../../reports/secoes/pedro-finetuning-s1.md)
-preserva as saídas e as limitações. A escolha ainda aguarda a evidência final do
-Llama e a revisão das respostas; acesso autorizado não equivale a treino concluído.
+A primeira rodada Qwen teve validação NaN, enquanto o filtro padrão do trainer
+mostrou loss de treino zero. A rodada foi invalidada. No diagnóstico com a
+fixture de treino (400 tokens, 98 supervisionados), a loss foi 2,172723 sem
+autocast e NaN com autocast FP16. Compute FP32 manteve a diferença: 2,172638 sem
+autocast e NaN com ele. Ambiente: T4 de 15.360 MiB, driver 580.82.07, Python
+3.13.18, torch 2.9.1 e transformers 4.57.3.
+
+Mantemos pesos NF4 e compute FP16, com autocast do trainer desativado
+(`fp16=False`, `bf16=False`), filtro de NaN desativado e exigência de perdas
+finitas. A geração da base recebe a mesma preparação FP32 das camadas não
+quantizadas que a ajustada; a comparação intermediária, cuja base gerou `!`,
+foi invalidada. As rodadas finais confirmaram treino e geração legível com essas
+correções. O código recusa logits NaN/+inf ou totalmente -inf.

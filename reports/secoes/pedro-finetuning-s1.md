@@ -5,8 +5,9 @@
 O primeiro QLoRA válido do Qwen executou em uma Tesla T4 de 15.360 MiB no Colab.
 A rodada confirma que o caminho de treino cabe nesse ambiente. Não demonstra
 qualidade clínica, ganho sobre o modelo base ou desempenho no dataset do hospital.
-A comparação com o Llama está em recuperação após troca para a conta correta do
-Colab; nenhum resultado desse processo é presumido como concluído.
+Os dois candidatos concluíram o piloto na mesma sessão T4 recuperada, com a
+mesma receita e versões. Qwen é a proposta de base para a S2 por menor memória
+e tempo neste ensaio; o grupo ainda precisa revisar a proposta no PR.
 
 ## Desenho do ensaio
 
@@ -28,7 +29,7 @@ até 192 tokens. Versões: torch 2.9.1, transformers 4.57.3, peft 0.18.0, trl 0.
 datasets 4.4.1, accelerate 1.12.0 e bitsandbytes 0.48.2. O ambiente Python 3.13.18
 é isolado do kernel do Colab; as dependências de treino não entram no app/CI.
 
-## Resultado Qwen
+## Primeira rodada válida do Qwen (histórico)
 
 Evidência original: [manifesto](../finetune-s1/Qwen2.5-1.5B-Instruct-final/manifesto.json),
 [loss](../finetune-s1/Qwen2.5-1.5B-Instruct-final/loss.csv),
@@ -55,6 +56,35 @@ para ordenar candidatos.
 
 ![Loss do piloto Qwen, n=1 por split](../figures/qlora-s1-qwen-loss.png)
 
+## Comparação final no mesmo runtime T4
+
+A sessão recuperada executou Llama e depois Qwen em subprocessos sequenciais,
+com o mesmo commit, config, dados, prompt, Python, stack fixa e GPU. Os manifestos
+registram árvore limpa. Uma medição de dez passos por candidato é indicativa;
+não é um benchmark estatístico nem estima tempo de uma época do dataset v1.
+
+| Medida | Qwen2.5-1.5B | Llama-3.2-3B |
+|---|---:|---:|
+| Treino (s) | 10,1038 | 13,8649 |
+| Pico PyTorch alocado (GiB) | 2,3281 | 3,6531 |
+| Pico PyTorch reservado (GiB) | 2,7363 | 4,6191 |
+| Loss de treino inicial | 2,1727 | 2,3472 |
+| Loss de treino final | 0,5090 | 0,1219 |
+| Loss de validação, n=1 | 2,2480 | 1,9783 |
+
+**As losses não ordenam os candidatos:** cada tokenizador define sua própria
+unidade de entropia cruzada. Tempos totais incluem carregamento/download e cache,
+portanto a proposta considera somente o trecho de treino sincronizado e a memória,
+além da inspeção das saídas. Nenhum resultado demonstra ganho clínico.
+
+Evidências: [comparativo](../finetune-s1/comparativo-t4.json),
+[manifesto Qwen](../finetune-s1/Qwen2.5-1.5B-Instruct-comparativo/manifesto.json),
+[manifesto Llama](../finetune-s1/Llama-3.2-3B-Instruct-recuperado/manifesto.json),
+[respostas Qwen](../finetune-s1/Qwen2.5-1.5B-Instruct-comparativo/respostas-val.json) e
+[respostas Llama](../finetune-s1/Llama-3.2-3B-Instruct-recuperado/respostas-val.json).
+
+![Loss por candidato, em painéis separados](../figures/qlora-s1-comparativo-loss.png)
+
 ## Inspeção das respostas e limites
 
 A única pergunta de validação pede o prazo de ECG de um protocolo interno,
@@ -68,6 +98,17 @@ diferente do alvo; o ajustado omite o prazo e menciona uma fonte genérica que n
 foi fornecida. Nenhuma traz uma citação `[ref]` válida. A queda da loss não corrige
 essas falhas e não permite afirmar superioridade do ajustado. Esta é uma inspeção
 textual técnica; a revisão por outra parte e a curadoria clínica continuam pendentes.
+
+O Llama base afirma quinze minutos e cita `[ECG#1]`, não fornecido no contexto.
+O ajustado mantém quinze minutos e inventa `[dor-torácica#2.1]` e `[infarto#1.1]`.
+Ter colchetes não torna a fonte válida. A leitura técnica não encontrou base para
+declarar que algum candidato cumpre as regras com esta fixture.
+
+**Proposta para o grupo:** usar Qwen2.5-1.5B-Instruct na S2, pois ocupou menos
+memória e treinou mais rápido neste ensaio, mantendo a arquitetura Ollama prevista.
+A proposta não se baseia em comparar losses entre tokenizadores nem em supor
+melhor qualidade. Reavaliar com o dataset v1 curado e manter o plano B do modelo
+base se o fine-tuning não melhorar A1/A2. Aprovação no PR permanece pendente.
 
 ## Rodadas inválidas e correções
 
@@ -93,13 +134,15 @@ os hashes de dados/prompt/código. Crie outro diretório de saída; uma rodada
 concluída não deve ser sobrescrita. Para retomar uma rodada interrompida, mantenha
 commit/config/dados/revisão/ambiente e use `--resume` com checkpoint existente.
 
-O adapter Qwen está no backup local `medassist-s1-1112-a4ca712-final.zip`, baixado
-do Colab antes da troca de conta. Pesos e checkpoints ficam fora do git. Drive é
+O primeiro adapter Qwen está no backup `medassist-s1-1112-a4ca712-final.zip`.
+Os dois adapters do par final estão em `medassist-s1-1112-comparativo-t4.zip`,
+baixado do Colab, com [checksums](../finetune-s1/backup-comparativo.json) do ZIP
+e dos pesos. Pesos e checkpoints ficam fora do git. Drive é
 opcional: sem montá-lo, baixar o backup antes de encerrar o runtime é obrigatório.
 O handoff compartilhado do modelo ainda precisa ser definido com o grupo.
 
-Para fechar S1 faltam a evidência final do Llama, a revisão das respostas e a
-decisão documentada do modelo, além da revisão cruzada/merge da spec 02. Na S2,
+Os dois pilotos e a proposta técnica estão documentados. Para fechar a aprovação
+da S1 faltam revisão por outra parte e merge da spec 02/proposta de modelo. Na S2,
 usaremos o dataset v1 curado com contexto e refs válidas, exportaremos GGUF/Ollama
 e executaremos A1/A2 no teste interno e PubMedQA. O ensaio GGUF antecipado do ADR
 0001 continua pendente. Nenhum contrato de domínio ou camada de segurança mudou.

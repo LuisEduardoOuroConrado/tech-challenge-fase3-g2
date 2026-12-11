@@ -11,7 +11,7 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 **Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
 (painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
 
-> Status: **S1 — fluxo com FakeLLM e piloto QLoRA técnico na T4.** A comparação dos candidatos e a revisão cruzada da spec 02 estão em andamento; a versão final sai na S4.
+> Status: **S1 — fluxo com FakeLLM e piloto QLoRA técnico na T4.** Os dois pilotos estão documentados; a proposta Qwen e a spec 02 aguardam revisão cruzada; a versão final sai na S4.
 
 ## Instalação
 
@@ -45,7 +45,7 @@ alertas. O LLM vem de `MEDASSIST_LLM` (`fake` por padrão; `ollama` usa o modelo
 O [notebook de treino](notebooks/01_finetune_colab.ipynb) usa ambiente isolado no
 Colab T4, versões fixas e a receita executada em `a4ca712`. O
 [relatório de 11/12](reports/secoes/pedro-finetuning-s1.md) reúne métricas reais,
-curva de loss, respostas e limitações; a [revisão crítica](docs/revisao-pedro-1112.md)
+curvas de loss, respostas, proposta de Qwen para a S2 e limitações; a [revisão crítica](docs/revisao-pedro-1112.md)
 registra os problemas corrigidos. O piloto usa três fixtures congeladas (um item
 por split), sem avaliar qualidade clínica. O dataset v1 da parte B, GGUF/Ollama e
 A1/A2 permanecem para a S2.

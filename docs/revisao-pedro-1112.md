@@ -16,9 +16,15 @@ não substitui a revisão cruzada de outra parte exigida para aprovar a spec 02.
 
 ## Conclusões que as evidências permitem
 
-O piloto Qwen final executou QLoRA NF4 em T4 com treino e validação finitos.
-Os hashes do código, prompt, dados e quatro artefatos leves conferem com o
-manifesto original. Os pesos do adapter foram baixados em ZIP e ficam fora do git.
+Os dois candidatos executaram QLoRA NF4 na mesma T4 com treino e validação
+finitos. Qwen é proposto para a S2 por menor memória e tempo neste ensaio;
+nenhuma superioridade clínica foi demonstrada.
+Os hashes do código, prompt, dados e artefatos leves conferem com os manifestos
+originais. Os pesos foram baixados em ZIP e ficam fora do git. Os checksums
+dos dois adapters estão em `reports/finetune-s1/backup-comparativo.json`. Os CSVs
+preservam CRLF com uma regra específica em `.gitattributes`: normalizá-los para
+LF alteraria os hashes dos manifestos. A conferência foi repetida nos blobs do
+índice Git, além dos arquivos locais.
 
 A fixture tem um exemplo por split. Seu alvo não traz a citação `[ref]` exigida
 pelo sistema e a pergunta de validação não fornece contexto. As duas respostas
@@ -29,18 +35,29 @@ congelada foi preservada; a parte B precisa publicar dados curados compatíveis.
 ## Limites e pendências
 
 - Revisão cruzada e merge da spec 02 por outra parte ainda pendentes.
-- Comparação final do Llama depende de recuperar ou repetir o piloto na conta
-  correta do Colab; acesso ao modelo já foi autorizado no Hugging Face.
+- Os dois pilotos e a proposta de Qwen estão documentados; a aprovação da
+  proposta depende da revisão do grupo no PR.
 - Retomada positiva validada no SFTTrainer/LoRA em CPU; não houve simulação de
   queda e retomada QLoRA/CUDA no Colab nem validação do Drive montado.
 - A assinatura da receita cobre código, commit, configuração, prompt e dados;
   versões de bibliotecas são registradas, mas não fazem parte da assinatura.
   Reutilizar o mesmo ambiente ao retomar; não prometer retomada entre versões.
-- Manifesto cobre hashes dos artefatos leves na raiz, não dos pesos do adapter.
-  Para o handoff da S2, acrescentar checksum dos pesos e destino compartilhado.
+- Manifesto cobre hashes dos artefatos leves na raiz. Os checksums dos dois
+  adapters e do ZIP final estão em `backup-comparativo.json`; o destino
+  compartilhado para o handoff da S2 continua pendente.
 - Tempos são de dez passos com uma fixture, não de uma época do dataset v1;
   picos de memória são do alocador PyTorch, não de toda a VRAM do processo.
 - GGUF/Ollama, A1/A2 e treino no dataset v1 ficam para a S2. O ensaio antecipado
   de conversão descrito no ADR 0001 continua em aberto.
 
 Contratos de `domain/`, guardrails e fluxo de aprovação humana não foram alterados.
+
+## Conferência final dos dois pilotos
+
+O ZIP final foi recebido nos Downloads. Assinaturas das receitas, versões fixas,
+commit e hashes de código/dados/prompt/artefatos e pesos dos adapters conferem.
+As receitas dos candidatos diferem apenas em modelo/revisão; o par final usou
+Python, GPU e stack iguais, com árvore limpa. Arquivos brutos foram preservados.
+O Llama inventa refs com colchetes, não fornecidas no contexto: fonte com formato
+plausível também é uma falha. A proposta Qwen se apoia em viabilidade, não em
+comparação de losses ou qualidade inferida desta única pergunta.
