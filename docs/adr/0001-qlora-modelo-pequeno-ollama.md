@@ -78,3 +78,10 @@ O piloto mantém pesos NF4 e compute FP16, mas **desativa o autocast do trainer*
 (`fp16=False`, `bf16=False`). Desativa também o filtro que ocultava NaN e exige
 loss finita de treino/validação antes de declarar conclusão. A nova rodada precisa
 validar a correção; a escolha do modelo continua pendente.
+
+A repetição sem autocast teve loss finita (2,1727 → 0,5090 em treino e 2,2480 em
+validação), mas a resposta da base foi uma sequência de `!`. Essa comparação de
+texto também foi invalidada: a base precisa da mesma preparação das camadas não
+quantizadas em FP32, antes da geração. O código passa a prepará-la antes de medir
+e rejeita logits NaN/+inf em vez de salvar texto inválido. A rodada final precisa
+confirmar tanto o treino quanto a geração com essa preparação simétrica.

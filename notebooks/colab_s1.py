@@ -104,6 +104,19 @@ def gerar_validacao(model, tokenizer, exemplos, sistema, config):
     """Geração greedy sem o gabarito; somente o split val é passado pelo chamador."""
     import torch
 
+    def exigir_logits_validos(input_ids, scores):
+        # -inf pode ser uma máscara legítima; NaN, +inf ou todos -inf são inválidos.
+        invalido = (
+            torch.isnan(scores).any()
+            or torch.isposinf(scores).any()
+            or torch.isneginf(scores).all(dim=-1).any()
+        )
+        if invalido:
+            raise FloatingPointError(
+                "logits inválidos na geração; não registrar resposta como válida"
+            )
+        return scores
+
     model.eval()
     respostas = []
     for exemplo in exemplos:
@@ -120,6 +133,7 @@ def gerar_validacao(model, tokenizer, exemplos, sistema, config):
                 pad_token_id=tokenizer.pad_token_id,
                 eos_token_id=model.generation_config.eos_token_id,
                 use_cache=True,
+                logits_processor=[exigir_logits_validos],
             )
         respostas.append(
             {
@@ -137,6 +151,7 @@ def executar_piloto(model_id, caminhos, config, destino, *, fixtures, retomar=Fa
     """Executa um candidato e grava sucesso/falha; não escolhe o vencedor."""
     import torch
     from huggingface_hub import HfApi
+    from peft import prepare_model_for_kbit_training
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, set_seed
     from transformers.trainer_utils import get_last_checkpoint
 
@@ -211,6 +226,10 @@ def executar_piloto(model_id, caminhos, config, destino, *, fixtures, retomar=Fa
     if not retomar:
         destino.mkdir(parents=True, exist_ok=False)
     salvar_json(manifesto_path, manifesto)
+    salvar_json(
+        destino / "ambiente.json",
+        {d.metadata["Name"]: d.version for d in importlib.metadata.distributions()},
+    )
     inicio = time.perf_counter()
     trainer = None
     try:
@@ -236,6 +255,11 @@ def executar_piloto(model_id, caminhos, config, destino, *, fixtures, retomar=Fa
                 bnb_4bit_use_double_quant=True,
                 bnb_4bit_compute_dtype=torch.float16,
             ),
+        )
+        # Mesma preparação numérica na base e no ajustado: camadas não quantizadas
+        # em FP32; sem isto a base gerou apenas '!' no Qwen/T4 (revisão de 11/12).
+        model = prepare_model_for_kbit_training(
+            model, gradient_checkpointing_kwargs={"use_reentrant": False}
         )
         # Verificar tamanho antes de gerar; recusa exemplos longos sem consumir treino.
         for split in ("train", "val"):

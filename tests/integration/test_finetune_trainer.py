@@ -74,3 +74,13 @@ def test_sft_real_em_cpu_preserva_labels_e_salva_adapter(tmp_path, pad_equals_eo
     assert (tmp_path / "adapter/adapter_model.safetensors").exists()
     respostas = gerar_validacao(trainer.model, tokenizer, splits["val"], "sistema", config)
     assert len(respostas) == 1 and respostas[0]["ref"] == "demo#1"
+    import torch
+
+    handle = trainer.model.get_base_model().lm_head.register_forward_hook(
+        lambda module, args, output: torch.full_like(output, float("nan"))
+    )
+    try:
+        with pytest.raises(FloatingPointError, match="logits inválidos"):
+            gerar_validacao(trainer.model, tokenizer, splits["val"], "sistema", config)
+    finally:
+        handle.remove()
