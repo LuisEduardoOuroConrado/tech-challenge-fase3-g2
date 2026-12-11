@@ -31,7 +31,14 @@ Extras opcionais: `.[ollama]` (modelo ajustado servido localmente) e `.[app]` (S
 ```bash
 medassist --version
 medassist info        # módulos e responsáveis
+medassist fluxo PAC-0001                                     # fluxo paciente_recebido; pede a decisão
+medassist fluxo PAC-0001 --decisao aprovado --revisor "Dra. Demo"   # sem perguntar
 ```
+
+`medassist fluxo` roda o grafo LangGraph de ponta a ponta: sugestão com fontes, aprovação humana no terminal e
+alertas. O LLM vem de `MEDASSIST_LLM` (`fake` por padrão; `ollama` usa o modelo ajustado) e cada passo vai para
+`logs/audit.jsonl` com o `trace_id` mostrado na tela. Até a base da parte B existir, os pacientes vêm de
+`tests/fixtures/`.
 
 ## Desenvolvimento
 

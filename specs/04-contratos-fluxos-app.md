@@ -236,11 +236,22 @@ Implementado em `flows/` com os dublês em `tests/dubles.py` (`test_fluxo_pacien
 
 S2 (18/12):
 
-- [ ] Mesmos testes com `responder`, `verificar_saida` e `AuditLogger` reais da parte D e `FakeLLM`.
-- [ ] `medassist fluxo PAC-0001` de ponta a ponta na CLI; com `MEDASSIST_LLM=ollama`, roda com o modelo real
-      (teste `llm_real`).
-- [ ] Teste de integração em `tests/integration/` lendo o `audit.jsonl` e reconstruindo a execução pelo `trace_id`.
-      Adiantado em 08/12 com o dublê `AuditJsonl` (`test_audit_fluxo.py`); fecha quando rodar com o `AuditLogger` real.
+- [x] Mesmos testes com `responder`, `verificar_saida` e `AuditLogger` reais da parte D e `FakeLLM`.
+- [x] `medassist fluxo PAC-0001` de ponta a ponta na CLI, com `FakeLLM` (`test_cli_fluxo.py`).
+- [ ] Com `MEDASSIST_LLM=ollama`, o mesmo comando roda com o modelo real: teste `llm_real` escrito, falta o
+      modelo da parte C no Ollama.
+- [x] Teste de integração em `tests/integration/` lendo o `audit.jsonl` e reconstruindo a execução pelo `trace_id`,
+      com o `AuditLogger` real (`test_audit_fluxo.py`).
+
+Implementado em 11/12: `flows/montagem.py::montar_dependencias` liga as peças reais ao grafo; nos testes só o LLM
+(`FakeLLM`) é falso. Sobram em `tests/dubles.py` o log em memória e `verificar_saida_falso`, que testa a segunda
+checagem do nó `guardrails` até a regra `prescricao` real existir. Descobertas:
+
+- O assistente grava os passos `assistente.*` no mesmo log e com o mesmo `trace_id`; eles fecham antes do
+  evento `paciente_recebido.sugerir_conduta` que os chamou. O log reconstrói o grafo e o assistente juntos.
+- Até a base da parte B existir, `medassist fluxo` lê os pacientes de `tests/fixtures/` (`--pacientes`,
+  `--exames`) e roda sem protocolos indexados (`BuscadorFixo` vazio): a sugestão cita o prontuário.
+- A busca de protocolos continua em dobro (decisão pendente 1 acima).
 
 ### Dependências
 

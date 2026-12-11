@@ -1,6 +1,7 @@
 """Fluxos LangGraph com aprovação humana. Parte A."""
 
 from medassist.flows.alertas import LimitesAlerta, alertas_de_regra
+from medassist.flows.montagem import montar_dependencias
 from medassist.flows.paciente_recebido import (
     DependenciasFluxo,
     ResultadoFluxo,
@@ -17,6 +18,7 @@ __all__ = [
     "alertas_de_regra",
     "construir_grafo",
     "iniciar",
+    "montar_dependencias",
     "novo_checkpointer",
     "retomar",
 ]

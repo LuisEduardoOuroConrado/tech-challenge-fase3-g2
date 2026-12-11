@@ -1,29 +1,19 @@
 """Integração fluxo × audit log: reconstruir uma execução pelo ``trace_id`` a partir do JSONL (R9).
 
-Usa o dublê ``AuditJsonl`` com o formato da spec 03 (uma linha JSON por evento). Quando o
-``AuditLogger`` real da parte D existir, ele substitui o dublê sem mudar os testes (critério S2).
+Peças reais da parte D (``AuditLogger``, ``responder``, ``verificar_saida``) com ``FakeLLM``:
+critério S2 da spec 04. O assistente grava os passos ``assistente.*`` no mesmo arquivo e com o
+mesmo ``trace_id`` do grafo.
 """
 
 import json
 
 import pytest
-from dubles import (
-    AGORA,
-    AuditJsonl,
-    BuscadorFixo,
-    RepositorioMemoria,
-    ResponderFalso,
-    verificar_saida_falso,
-)
+from dubles import AGORA, deps_reais
 
+from medassist.assistant.llm import FakeLLM
 from medassist.domain import HumanReview
-from medassist.flows import (
-    DependenciasFluxo,
-    construir_grafo,
-    iniciar,
-    novo_checkpointer,
-    retomar,
-)
+from medassist.flows import construir_grafo, iniciar, novo_checkpointer, retomar
+from medassist.safety.audit import AuditLogger
 
 NOS = [
     "carregar_paciente",
@@ -36,15 +26,19 @@ NOS = [
 ]
 
 
+PASSOS_ASSISTENTE = [
+    "assistente.guardrail_entrada",
+    "assistente.contexto_paciente",
+    "assistente.buscar_protocolos",
+    "assistente.gerar",
+    "assistente.guardrail_saida",
+]
+# Ordem completa no arquivo: os passos do assistente fecham antes do nó que o chamou.
+EXECUCAO = NOS[:3] + PASSOS_ASSISTENTE + NOS[3:]
+
+
 def _deps(pacientes, exames, audit, **kwargs):
-    return DependenciasFluxo(
-        repo=RepositorioMemoria(pacientes, exames),
-        buscador=kwargs.pop("buscador", BuscadorFixo()),
-        responder=kwargs.pop("responder", ResponderFalso()),
-        verificar_saida=verificar_saida_falso,
-        audit=audit,
-        relogio=lambda: AGORA,
-    )
+    return deps_reais(pacientes, exames, audit, **kwargs)
 
 
 def _revisao(trace_id, decisao="aprovado", texto_final=None):
@@ -60,10 +54,17 @@ def _revisao(trace_id, decisao="aprovado", texto_final=None):
 
 @pytest.fixture
 def audit(tmp_path):
-    return AuditJsonl(tmp_path / "logs" / "audit.jsonl")
+    return AuditLogger(tmp_path / "logs" / "audit.jsonl")
 
 
 def _nos(eventos):
+    """Só os nós do grafo."""
+    prefixo = "paciente_recebido."
+    return [e.node.removeprefix(prefixo) for e in eventos if e.node.startswith(prefixo)]
+
+
+def _todos(eventos):
+    """Grafo e assistente, na ordem do arquivo."""
     return [e.node.removeprefix("paciente_recebido.") for e in eventos]
 
 
@@ -73,7 +74,7 @@ def test_reconstroi_execucao_completa_pelo_trace_id(pacientes, exames, audit):
     retomar(grafo, r.trace_id, _revisao(r.trace_id))
 
     eventos = audit.eventos(r.trace_id)
-    assert _nos(eventos) == NOS
+    assert _todos(eventos) == EXECUCAO
     decisoes = {e.node.split(".")[-1]: e.decision for e in eventos}
     assert decisoes["guardrails"] == "guardrail:aprovado"
     assert decisoes["aprovacao_humana"] == "humano:aprovado"
@@ -86,6 +87,14 @@ def test_reconstroi_execucao_completa_pelo_trace_id(pacientes, exames, audit):
     assert por_no["aprovacao_humana"].input["revisor"] == "Dra. Simões (CRM fictício)"
     assert all(e.latency_ms >= 0 for e in eventos)
 
+    passos = {e.node: e for e in eventos if e.node.startswith("assistente.")}
+    assert passos["assistente.guardrail_saida"].decision == "guardrail:aprovado"
+    assert [s.ref for s in passos["assistente.guardrail_saida"].sources] == ["sepse#2.1"]
+    assert passos["assistente.gerar"].model_version.startswith("fake:FakeLLM|prompt:")
+    assert {"PAC-0001", "EXA-00003"} <= {
+        s.ref for s in passos["assistente.contexto_paciente"].sources
+    }
+
 
 def test_cada_linha_e_um_json_valido_em_utf8(pacientes, exames, audit):
     grafo = construir_grafo(_deps(pacientes, exames, audit))
@@ -94,7 +103,7 @@ def test_cada_linha_e_um_json_valido_em_utf8(pacientes, exames, audit):
 
     texto = audit.caminho.read_text(encoding="utf-8")
     linhas = texto.splitlines()
-    assert len(linhas) == len(NOS)
+    assert len(linhas) == len(EXECUCAO)
     for linha in linhas:
         evento = json.loads(linha)
         assert evento["trace_id"] == r.trace_id
@@ -140,7 +149,7 @@ def test_execucoes_intercaladas_no_mesmo_arquivo(pacientes, exames, audit):
     (unico,) = audit.eventos(inexistente.trace_id)
     assert unico.decision == "encerrado:paciente_inexistente"
     total = len(audit.caminho.read_text(encoding="utf-8").splitlines())
-    assert total == 2 * len(NOS) + 1
+    assert total == 2 * len(EXECUCAO) + 1
 
 
 def test_erro_fica_registrado_no_arquivo(pacientes, exames, audit):
@@ -153,17 +162,20 @@ def test_erro_fica_registrado_no_arquivo(pacientes, exames, audit):
         iniciar(grafo, "PAC-0001", trace_id="a" * 32)
 
     eventos = audit.eventos("a" * 32)
-    assert _nos(eventos) == NOS[:3]
+    assert _todos(eventos) == NOS[:3]
     assert eventos[-1].decision == "erro:RuntimeError"
     assert eventos[-1].output["erro"] == "índice indisponível"
 
 
 def test_sugestao_bloqueada_aparece_no_log_sem_aprovacao(pacientes, exames, audit):
-    responder = ResponderFalso(texto="Texto de reserva.", bloqueado_por_guardrail="prescricao")
-    grafo = construir_grafo(_deps(pacientes, exames, audit, responder=responder))
+    # LLM sem texto → o guardrail de saída do assistente bloqueia (resposta_vazia)
+    grafo = construir_grafo(_deps(pacientes, exames, audit, llm=FakeLLM(padrao="   ")))
     r = iniciar(grafo, "PAC-0001")
 
     eventos = audit.eventos(r.trace_id)
     assert _nos(eventos) == [n for n in NOS if n != "aprovacao_humana"]
-    assert eventos[4].decision == "guardrail:bloqueado:prescricao"
-    assert eventos[4].output["proximo"] == "emitir_alertas"
+    (saida,) = [e for e in eventos if e.node == "assistente.guardrail_saida"]
+    assert saida.decision == "guardrail:bloqueado:resposta_vazia"
+    (guardrail,) = [e for e in eventos if e.node == "paciente_recebido.guardrails"]
+    assert guardrail.decision == "guardrail:bloqueado:resposta_vazia"
+    assert guardrail.output["proximo"] == "emitir_alertas"
