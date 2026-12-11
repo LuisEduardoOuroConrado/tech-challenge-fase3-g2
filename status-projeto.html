@@ -265,8 +265,8 @@
 <script>
 (function () {
   /* ================== DADOS — atualize aqui ================== */
-  var ATUALIZADO = "2026-12-08";
-  var COMMIT = "18a05d0";
+  var ATUALIZADO = "2026-12-11";
+  var COMMIT = "2e0fcfb";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -296,7 +296,8 @@
     ["2026-12-08", "conrado", "Teste de integração fluxo × audit.jsonl: reconstrução por trace_id, pausa/retomada sem duplicar, execuções intercaladas e erro", "17f1e66 bb781b9", 0],
     ["2026-12-08", "conrado", "Contratos de domain/ congelados e ADRs 0001–0004 aceitos (merge sem objeção do grupo)", "667d5d7 d35ba84", 1],
     ["2026-12-08", "conrado", "Regra de aprovação: spec ou ADR mergeado sem objeção do grupo conta como aprovado; specs 03 e 04 (§1–§2) aprovadas", "", 0],
-    ["2026-12-08", "rodrigo", "Assistente com FakeLLM: responder() com fontes citadas, prompts versionados, tools de prontuário, audit log JSONL e base dos guardrails (33 testes)", "", 1]
+    ["2026-12-08", "rodrigo", "Assistente com FakeLLM: responder() com fontes citadas, prompts versionados, tools de prontuário, audit log JSONL e base dos guardrails (33 testes)", "2b0bcb7 2e0fcfb", 1],
+    ["2026-12-11", "conrado", "PR #11 do Rodrigo revisado e mergeado (CI verde, 106 testes na main); branch removida", "2e0fcfb", 0]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -325,7 +326,7 @@
     ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
     ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
     ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "todo", ""],
-    ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "warn", "implementado em feat/assistente-fakellm; PR em revisão"],
+    ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "ok", "mergeado 11/12 · PR #11 (2e0fcfb)"],
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
@@ -349,13 +350,13 @@
     ["Fine-tuning", "R1", "Fine-tuning de uma LLM", "finetune/ + notebooks/01_finetune_colab.ipynb (QLoRA)", "todo", ""],
     ["Fine-tuning", "R2", "Dados: protocolos, FAQ de médicos, laudos/receitas", "data/synthetic/", "todo", ""],
     ["Fine-tuning", "R3", "Preprocessing, anonimização e curadoria", "data_pipeline/", "todo", ""],
-    ["LangChain", "R4", "Pipeline integrando a LLM customizada", "assistant/llm.py (Ollama/HF)", "todo", ""],
-    ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "todo", ""],
+    ["LangChain", "R4", "Pipeline integrando a LLM customizada", "assistant/llm.py (Ollama/HF)", "warn", "11/12 · FakeLLM; Ollama aguarda o adapter"],
+    ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "warn", "11/12 · repositório em memória; SQLite aguarda o hospital.db"],
     ["LangChain", "R6", "Respostas com dados atualizados do paciente", "tools de prontuário + RAG", "todo", ""],
-    ["LangChain", "R7", "Fluxos automatizados com LangGraph", "flows/", "todo", ""],
+    ["LangChain", "R7", "Fluxos automatizados com LangGraph", "flows/", "warn", "08/12 · paciente_recebido com dublês"],
     ["Segurança", "R8", "Limites de atuação (sem prescrição sem validação)", "safety/guardrails.py + interrupt", "todo", ""],
-    ["Segurança", "R9", "Logging para auditoria", "safety/audit.py (JSONL + trace_id)", "todo", ""],
-    ["Segurança", "R10", "Explainability (fonte da informação)", "AssistantAnswer.sources[]", "todo", ""],
+    ["Segurança", "R9", "Logging para auditoria", "safety/audit.py (JSONL + trace_id)", "warn", "11/12 · AuditLogger"],
+    ["Segurança", "R10", "Explainability (fonte da informação)", "AssistantAnswer.sources[]", "warn", "11/12 · só fontes citadas com [ref]"],
     ["Código", "R11", "Projeto Python modularizado", "src/medassist/", "warn", "01/12"],
     ["Código", "R12", "README com instruções completas", "README.md", "warn", "01/12"],
     ["Entrega", "R13", "Dataset anonimizado ou sintético", "data/synthetic/ + data/processed/", "todo", ""],
