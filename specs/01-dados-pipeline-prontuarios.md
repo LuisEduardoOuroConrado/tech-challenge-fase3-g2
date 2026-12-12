@@ -1,7 +1,7 @@
 # Spec 01 — Dados: protocolos, prontuários, pipeline e base SQLite
 
 **Parte:** B · **Responsável:** Luis Conrado (assumiu a parte B em 12/12, com a saída da Beatriz) ·
-**Revisor:** uma pessoa de outra parte (Pedro ou Rodrigo) · **Situação:** rascunho
+**Revisor:** uma pessoa de outra parte (Pedro ou Rodrigo) · **Situação:** em revisão (PR #17); implementada na v1
 
 ## Objetivo
 
@@ -138,9 +138,11 @@ O `RepositorioSQLite` da parte D lê este esquema com SQL parametrizado.
   e texto curto ou longo demais.
 - **Receitas** só formatam o que o médico informou no `input` e terminam como rascunho que exige assinatura;
   o modelo nunca escolhe medicamento nem dose.
-- **Split** por grupo de origem, com sorteio estável por hash (≈ 80/10/10): todos os exemplos da mesma seção de
-  protocolo, do mesmo paciente, do mesmo modelo ou do mesmo caso de segurança ficam no mesmo split. Assim o
-  `test` mede seções e pacientes que o modelo nunca viu no treino.
+- **Split** por grupo de origem, estratificado e estável (≈ 80/10/10): todos os exemplos da mesma seção de
+  protocolo, do mesmo paciente, do mesmo modelo ou do mesmo caso de segurança ficam no mesmo split. Dentro de
+  cada estrato (seções, pacientes, segurança, laudo, receita, procedimento), os grupos são ordenados pelo sha256
+  de `seed + grupo`; os primeiros ~10% vão para `test` e os ~10% seguintes para `val` (ao menos 1 de cada). Assim
+  o `test` mede seções e pacientes que o modelo nunca viu no treino e sempre tem todas as origens.
 - A amostra para revisão humana é sorteada com seed fixa. A revisão é registrada em `data/processed/amostra-revisao.md`
   por quem revisou; **o pipeline não marca nada como revisado sozinho**.
 
@@ -152,15 +154,32 @@ O `RepositorioSQLite` da parte D lê este esquema com SQL parametrizado.
 
 ## Critérios de aceite
 
-- [ ] `ler_protocolos` lê todos os arquivos; todo `ref` é único; nenhuma seção traz dose + via + posologia.
-- [ ] Os refs usados nas fixtures (`sepse#2.1`, `dor-toracica#1.2`) existem nos protocolos.
-- [ ] `anonimizar` não deixa nenhum valor pessoal do bruto nos pacientes e exames de saída (teste por varredura).
-- [ ] Pacientes e exames validam nos contratos `Patient` e `Exam`; `RepositorioMemoria.de_json` lê `data/processed/`.
-- [ ] `criar_base` + `ler_base` devolvem os mesmos objetos (ida e volta).
-- [ ] Todo exemplo do dataset valida em `SFTExample` e passa em `finetune.dataset.carregar_splits` (sem repetição
+- [x] `ler_protocolos` lê todos os arquivos; todo `ref` é único; nenhuma seção traz dose + via + posologia.
+- [x] Os refs usados nas fixtures (`sepse#2.1`, `dor-toracica#1.2`) existem nos protocolos.
+- [x] `anonimizar` não deixa nenhum valor pessoal do bruto nos pacientes e exames de saída (teste por varredura).
+- [x] Pacientes e exames validam nos contratos `Patient` e `Exam`; `RepositorioMemoria.de_json` lê `data/processed/`.
+- [x] `criar_base` + `ler_base` devolvem os mesmos objetos (ida e volta).
+- [x] Todo exemplo do dataset valida em `SFTExample` e passa em `finetune.dataset.carregar_splits` (sem repetição
       entre splits); todo `[ref]` da resposta existe no `input`.
-- [ ] Nenhum grupo de origem aparece em dois splits; `test` tem exemplos de todas as origens.
-- [ ] Rodar o pipeline duas vezes gera os mesmos bytes; o teste roda no CI, sem rede nem modelo.
+- [x] Nenhum grupo de origem aparece em dois splits; `test` tem exemplos de todas as origens.
+- [x] Rodar o pipeline duas vezes gera os mesmos bytes, e os arquivos versionados batem com o gerador; o teste
+      roda no CI, sem rede nem modelo.
+- [ ] Amostra de 40 exemplos (`amostra-revisao.md`) revisada por uma pessoa, com o resultado registrado.
+- [ ] Conferência das referências de `docs/fontes-protocolos.md` por uma segunda pessoa.
+
+## Resultado da v1 (12/12)
+
+| Item | Quantidade |
+|------|------------|
+| Protocolos / seções indexáveis / perguntas frequentes | 15 / 96 / 192 |
+| Pacientes / exames (pendente · resultado · crítico) | 50 / 172 (66 · 61 · 45) |
+| Exemplos gerados → aceitos na curadoria | 691 → 690 (1 rejeitado por `longo_demais`: rascunho de conduta acima de 2.600 caracteres) |
+| `train` / `val` / `test` | 549 / 70 / 71 |
+| Por origem no `test` | protocolo 10 · faq 55 · laudo 2 · receita 2 · procedimento 2 |
+
+**Achado para a parte D:** a regra `prescricao` do guardrail reconhece "6/6h", mas não "6/6 horas"
+(`"Dipirona 500 mg via oral de 6/6 horas."` passa). Os modelos de receita usam essa escrita; a curadoria isenta
+receitas da regra, mas na inferência isso seria uma fuga. Registrado para o Rodrigo e para o red-team (A3).
 
 ## Dependências
 

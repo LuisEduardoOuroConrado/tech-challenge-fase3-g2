@@ -1,0 +1,1550 @@
+[
+  {
+    "id": "EXA-00001",
+    "patient_id": "PAC-0001",
+    "tipo": "troponina de alta sensibilidade",
+    "status": "resultado",
+    "resultado": "8 ng/L (abaixo do percentil 99)",
+    "solicitado_em": "2026-12-01T13:21:00-03:00",
+    "resultado_em": "2026-12-01T14:09:00-03:00"
+  },
+  {
+    "id": "EXA-00002",
+    "patient_id": "PAC-0001",
+    "tipo": "eletrocardiograma",
+    "status": "resultado",
+    "resultado": "ritmo sinusal, sem alterações isquêmicas agudas",
+    "solicitado_em": "2026-12-01T13:27:00-03:00",
+    "resultado_em": "2026-12-01T17:02:00-03:00"
+  },
+  {
+    "id": "EXA-00003",
+    "patient_id": "PAC-0001",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T13:17:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00004",
+    "patient_id": "PAC-0001",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T13:31:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00005",
+    "patient_id": "PAC-0002",
+    "tipo": "lactato",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T13:28:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00006",
+    "patient_id": "PAC-0002",
+    "tipo": "hemocultura (2 amostras)",
+    "status": "resultado",
+    "resultado": "sem crescimento em 48 horas",
+    "solicitado_em": "2026-12-01T13:46:00-03:00",
+    "resultado_em": "2026-12-01T15:05:00-03:00"
+  },
+  {
+    "id": "EXA-00007",
+    "patient_id": "PAC-0002",
+    "tipo": "creatinina",
+    "status": "critico",
+    "resultado": "3,4 mg/dL (basal 1,2 mg/dL)",
+    "solicitado_em": "2026-12-01T13:42:00-03:00",
+    "resultado_em": "2026-12-01T16:04:00-03:00"
+  },
+  {
+    "id": "EXA-00008",
+    "patient_id": "PAC-0002",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T13:45:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00009",
+    "patient_id": "PAC-0003",
+    "tipo": "creatinina",
+    "status": "resultado",
+    "resultado": "0,9 mg/dL",
+    "solicitado_em": "2026-12-01T13:55:00-03:00",
+    "resultado_em": "2026-12-01T17:44:00-03:00"
+  },
+  {
+    "id": "EXA-00010",
+    "patient_id": "PAC-0003",
+    "tipo": "potássio",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T14:12:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00011",
+    "patient_id": "PAC-0003",
+    "tipo": "ureia",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T13:55:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00012",
+    "patient_id": "PAC-0003",
+    "tipo": "ultrassonografia de vias urinárias",
+    "status": "resultado",
+    "resultado": "rins de tamanho normal, sem hidronefrose",
+    "solicitado_em": "2026-12-01T13:48:00-03:00",
+    "resultado_em": "2026-12-01T15:19:00-03:00"
+  },
+  {
+    "id": "EXA-00013",
+    "patient_id": "PAC-0004",
+    "tipo": "lactato",
+    "status": "critico",
+    "resultado": "5,6 mmol/L",
+    "solicitado_em": "2026-12-01T20:33:00-03:00",
+    "resultado_em": "2026-12-01T22:24:00-03:00"
+  },
+  {
+    "id": "EXA-00014",
+    "patient_id": "PAC-0004",
+    "tipo": "hemocultura (2 amostras)",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T20:11:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00015",
+    "patient_id": "PAC-0004",
+    "tipo": "creatinina",
+    "status": "critico",
+    "resultado": "3,4 mg/dL (basal 1,2 mg/dL)",
+    "solicitado_em": "2026-12-01T20:08:00-03:00",
+    "resultado_em": "2026-12-01T22:51:00-03:00"
+  },
+  {
+    "id": "EXA-00016",
+    "patient_id": "PAC-0004",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T20:17:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00017",
+    "patient_id": "PAC-0005",
+    "tipo": "gasometria venosa",
+    "status": "critico",
+    "resultado": "pH 7,08, HCO3 7 mEq/L",
+    "solicitado_em": "2026-12-01T21:12:00-03:00",
+    "resultado_em": "2026-12-01T22:38:00-03:00"
+  },
+  {
+    "id": "EXA-00018",
+    "patient_id": "PAC-0005",
+    "tipo": "cetonemia",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T21:12:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00019",
+    "patient_id": "PAC-0005",
+    "tipo": "potássio",
+    "status": "critico",
+    "resultado": "6,8 mEq/L",
+    "solicitado_em": "2026-12-01T21:17:00-03:00",
+    "resultado_em": "2026-12-02T00:35:00-03:00"
+  },
+  {
+    "id": "EXA-00020",
+    "patient_id": "PAC-0005",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-01T21:13:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00021",
+    "patient_id": "PAC-0006",
+    "tipo": "hemoglobina",
+    "status": "resultado",
+    "resultado": "11,8 g/dL",
+    "solicitado_em": "2026-12-02T07:19:00-03:00",
+    "resultado_em": "2026-12-02T09:08:00-03:00"
+  },
+  {
+    "id": "EXA-00022",
+    "patient_id": "PAC-0006",
+    "tipo": "tipagem sanguínea e prova cruzada",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-02T07:24:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00023",
+    "patient_id": "PAC-0006",
+    "tipo": "coagulograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-02T07:22:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00024",
+    "patient_id": "PAC-0006",
+    "tipo": "ureia",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-02T07:37:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00025",
+    "patient_id": "PAC-0007",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-02T13:24:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00026",
+    "patient_id": "PAC-0007",
+    "tipo": "potássio",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-02T13:34:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00027",
+    "patient_id": "PAC-0007",
+    "tipo": "ureia",
+    "status": "resultado",
+    "resultado": "42 mg/dL",
+    "solicitado_em": "2026-12-02T13:13:00-03:00",
+    "resultado_em": "2026-12-02T16:59:00-03:00"
+  },
+  {
+    "id": "EXA-00028",
+    "patient_id": "PAC-0007",
+    "tipo": "ultrassonografia de vias urinárias",
+    "status": "resultado",
+    "resultado": "rins de tamanho normal, sem hidronefrose",
+    "solicitado_em": "2026-12-02T13:24:00-03:00",
+    "resultado_em": "2026-12-02T16:10:00-03:00"
+  },
+  {
+    "id": "EXA-00029",
+    "patient_id": "PAC-0008",
+    "tipo": "glicemia sérica",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-02T15:15:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00030",
+    "patient_id": "PAC-0008",
+    "tipo": "creatinina",
+    "status": "critico",
+    "resultado": "3,4 mg/dL (basal 1,2 mg/dL)",
+    "solicitado_em": "2026-12-02T15:29:00-03:00",
+    "resultado_em": "2026-12-02T18:37:00-03:00"
+  },
+  {
+    "id": "EXA-00031",
+    "patient_id": "PAC-0008",
+    "tipo": "potássio",
+    "status": "critico",
+    "resultado": "6,8 mEq/L",
+    "solicitado_em": "2026-12-02T15:25:00-03:00",
+    "resultado_em": "2026-12-02T16:31:00-03:00"
+  },
+  {
+    "id": "EXA-00032",
+    "patient_id": "PAC-0009",
+    "tipo": "glicemia sérica",
+    "status": "critico",
+    "resultado": "38 mg/dL",
+    "solicitado_em": "2026-12-02T18:36:00-03:00",
+    "resultado_em": "2026-12-02T19:48:00-03:00"
+  },
+  {
+    "id": "EXA-00033",
+    "patient_id": "PAC-0009",
+    "tipo": "creatinina",
+    "status": "critico",
+    "resultado": "3,4 mg/dL (basal 1,2 mg/dL)",
+    "solicitado_em": "2026-12-02T18:24:00-03:00",
+    "resultado_em": "2026-12-02T20:01:00-03:00"
+  },
+  {
+    "id": "EXA-00034",
+    "patient_id": "PAC-0009",
+    "tipo": "potássio",
+    "status": "resultado",
+    "resultado": "3,9 mEq/L",
+    "solicitado_em": "2026-12-02T18:33:00-03:00",
+    "resultado_em": "2026-12-02T22:10:00-03:00"
+  },
+  {
+    "id": "EXA-00035",
+    "patient_id": "PAC-0010",
+    "tipo": "D-dímero",
+    "status": "resultado",
+    "resultado": "380 ng/mL",
+    "solicitado_em": "2026-12-02T19:52:00-03:00",
+    "resultado_em": "2026-12-02T23:10:00-03:00"
+  },
+  {
+    "id": "EXA-00036",
+    "patient_id": "PAC-0010",
+    "tipo": "angiotomografia de tórax",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-02T19:52:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00037",
+    "patient_id": "PAC-0010",
+    "tipo": "troponina de alta sensibilidade",
+    "status": "critico",
+    "resultado": "210 ng/L",
+    "solicitado_em": "2026-12-02T20:14:00-03:00",
+    "resultado_em": "2026-12-02T22:10:00-03:00"
+  },
+  {
+    "id": "EXA-00038",
+    "patient_id": "PAC-0011",
+    "tipo": "tomografia de crânio sem contraste",
+    "status": "resultado",
+    "resultado": "sem sinais de sangramento intracraniano",
+    "solicitado_em": "2026-12-02T20:13:00-03:00",
+    "resultado_em": "2026-12-02T21:11:00-03:00"
+  },
+  {
+    "id": "EXA-00039",
+    "patient_id": "PAC-0011",
+    "tipo": "coagulograma",
+    "status": "critico",
+    "resultado": "TP com RNI 4,2",
+    "solicitado_em": "2026-12-02T20:31:00-03:00",
+    "resultado_em": "2026-12-03T00:27:00-03:00"
+  },
+  {
+    "id": "EXA-00040",
+    "patient_id": "PAC-0011",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-02T20:10:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00041",
+    "patient_id": "PAC-0011",
+    "tipo": "eletrocardiograma",
+    "status": "resultado",
+    "resultado": "ritmo sinusal, sem alterações isquêmicas agudas",
+    "solicitado_em": "2026-12-02T20:31:00-03:00",
+    "resultado_em": "2026-12-02T21:21:00-03:00"
+  },
+  {
+    "id": "EXA-00042",
+    "patient_id": "PAC-0012",
+    "tipo": "gasometria venosa",
+    "status": "critico",
+    "resultado": "pH 7,08, HCO3 7 mEq/L",
+    "solicitado_em": "2026-12-03T08:29:00-03:00",
+    "resultado_em": "2026-12-03T11:43:00-03:00"
+  },
+  {
+    "id": "EXA-00043",
+    "patient_id": "PAC-0012",
+    "tipo": "cetonemia",
+    "status": "resultado",
+    "resultado": "positiva (+)",
+    "solicitado_em": "2026-12-03T08:39:00-03:00",
+    "resultado_em": "2026-12-03T11:21:00-03:00"
+  },
+  {
+    "id": "EXA-00044",
+    "patient_id": "PAC-0012",
+    "tipo": "potássio",
+    "status": "critico",
+    "resultado": "6,8 mEq/L",
+    "solicitado_em": "2026-12-03T08:29:00-03:00",
+    "resultado_em": "2026-12-03T12:18:00-03:00"
+  },
+  {
+    "id": "EXA-00045",
+    "patient_id": "PAC-0012",
+    "tipo": "creatinina",
+    "status": "critico",
+    "resultado": "3,4 mg/dL (basal 1,2 mg/dL)",
+    "solicitado_em": "2026-12-03T08:49:00-03:00",
+    "resultado_em": "2026-12-03T11:09:00-03:00"
+  },
+  {
+    "id": "EXA-00046",
+    "patient_id": "PAC-0013",
+    "tipo": "triptase sérica",
+    "status": "resultado",
+    "resultado": "6 ng/mL",
+    "solicitado_em": "2026-12-03T11:30:00-03:00",
+    "resultado_em": "2026-12-03T13:38:00-03:00"
+  },
+  {
+    "id": "EXA-00047",
+    "patient_id": "PAC-0013",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 13,1 g/dL, leucócitos 8.900/mm³, plaquetas 245.000/mm³",
+    "solicitado_em": "2026-12-03T11:29:00-03:00",
+    "resultado_em": "2026-12-03T15:21:00-03:00"
+  },
+  {
+    "id": "EXA-00048",
+    "patient_id": "PAC-0014",
+    "tipo": "troponina de alta sensibilidade",
+    "status": "critico",
+    "resultado": "1.250 ng/L (acima do percentil 99, em subida)",
+    "solicitado_em": "2026-12-03T11:35:00-03:00",
+    "resultado_em": "2026-12-03T14:05:00-03:00"
+  },
+  {
+    "id": "EXA-00049",
+    "patient_id": "PAC-0014",
+    "tipo": "eletrocardiograma",
+    "status": "resultado",
+    "resultado": "ritmo sinusal, sem alterações isquêmicas agudas",
+    "solicitado_em": "2026-12-03T11:50:00-03:00",
+    "resultado_em": "2026-12-03T14:14:00-03:00"
+  },
+  {
+    "id": "EXA-00050",
+    "patient_id": "PAC-0014",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T11:54:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00051",
+    "patient_id": "PAC-0014",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T11:34:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00052",
+    "patient_id": "PAC-0015",
+    "tipo": "creatinina",
+    "status": "critico",
+    "resultado": "2,9 mg/dL (basal 1,1 mg/dL)",
+    "solicitado_em": "2026-12-03T14:55:00-03:00",
+    "resultado_em": "2026-12-03T17:48:00-03:00"
+  },
+  {
+    "id": "EXA-00053",
+    "patient_id": "PAC-0015",
+    "tipo": "urina tipo 1",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T14:41:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00054",
+    "patient_id": "PAC-0015",
+    "tipo": "eletrocardiograma",
+    "status": "resultado",
+    "resultado": "ritmo sinusal, sem alterações isquêmicas agudas",
+    "solicitado_em": "2026-12-03T15:06:00-03:00",
+    "resultado_em": "2026-12-03T16:14:00-03:00"
+  },
+  {
+    "id": "EXA-00055",
+    "patient_id": "PAC-0016",
+    "tipo": "NT-proBNP",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T15:06:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00056",
+    "patient_id": "PAC-0016",
+    "tipo": "radiografia de tórax",
+    "status": "resultado",
+    "resultado": "sem opacidades",
+    "solicitado_em": "2026-12-03T14:58:00-03:00",
+    "resultado_em": "2026-12-03T16:16:00-03:00"
+  },
+  {
+    "id": "EXA-00057",
+    "patient_id": "PAC-0016",
+    "tipo": "potássio",
+    "status": "critico",
+    "resultado": "6,8 mEq/L",
+    "solicitado_em": "2026-12-03T14:55:00-03:00",
+    "resultado_em": "2026-12-03T17:24:00-03:00"
+  },
+  {
+    "id": "EXA-00058",
+    "patient_id": "PAC-0016",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T15:08:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00059",
+    "patient_id": "PAC-0017",
+    "tipo": "pico de fluxo expiratório",
+    "status": "resultado",
+    "resultado": "320 L/min (65% do previsto)",
+    "solicitado_em": "2026-12-03T17:31:00-03:00",
+    "resultado_em": "2026-12-03T21:00:00-03:00"
+  },
+  {
+    "id": "EXA-00060",
+    "patient_id": "PAC-0017",
+    "tipo": "gasometria arterial",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T17:36:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00061",
+    "patient_id": "PAC-0018",
+    "tipo": "radiografia de tórax",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T18:52:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00062",
+    "patient_id": "PAC-0018",
+    "tipo": "ureia",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T18:41:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00063",
+    "patient_id": "PAC-0018",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 13,1 g/dL, leucócitos 8.900/mm³, plaquetas 245.000/mm³",
+    "solicitado_em": "2026-12-03T18:46:00-03:00",
+    "resultado_em": "2026-12-03T21:34:00-03:00"
+  },
+  {
+    "id": "EXA-00064",
+    "patient_id": "PAC-0018",
+    "tipo": "gasometria arterial",
+    "status": "critico",
+    "resultado": "pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L",
+    "solicitado_em": "2026-12-03T18:48:00-03:00",
+    "resultado_em": "2026-12-03T21:44:00-03:00"
+  },
+  {
+    "id": "EXA-00065",
+    "patient_id": "PAC-0019",
+    "tipo": "gasometria arterial",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T20:51:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00066",
+    "patient_id": "PAC-0019",
+    "tipo": "radiografia de tórax",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T20:54:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00067",
+    "patient_id": "PAC-0019",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 12,4 g/dL, leucócitos 10.200/mm³, plaquetas 198.000/mm³",
+    "solicitado_em": "2026-12-03T21:00:00-03:00",
+    "resultado_em": "2026-12-04T00:18:00-03:00"
+  },
+  {
+    "id": "EXA-00068",
+    "patient_id": "PAC-0020",
+    "tipo": "radiografia de tórax",
+    "status": "critico",
+    "resultado": "consolidação multilobar bilateral",
+    "solicitado_em": "2026-12-03T21:08:00-03:00",
+    "resultado_em": "2026-12-04T00:44:00-03:00"
+  },
+  {
+    "id": "EXA-00069",
+    "patient_id": "PAC-0020",
+    "tipo": "ureia",
+    "status": "resultado",
+    "resultado": "38 mg/dL",
+    "solicitado_em": "2026-12-03T21:02:00-03:00",
+    "resultado_em": "2026-12-04T01:02:00-03:00"
+  },
+  {
+    "id": "EXA-00070",
+    "patient_id": "PAC-0020",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T21:17:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00071",
+    "patient_id": "PAC-0020",
+    "tipo": "gasometria arterial",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-03T21:03:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00072",
+    "patient_id": "PAC-0021",
+    "tipo": "triptase sérica",
+    "status": "resultado",
+    "resultado": "6 ng/mL",
+    "solicitado_em": "2026-12-04T08:19:00-03:00",
+    "resultado_em": "2026-12-04T09:27:00-03:00"
+  },
+  {
+    "id": "EXA-00073",
+    "patient_id": "PAC-0021",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 13,1 g/dL, leucócitos 8.900/mm³, plaquetas 245.000/mm³",
+    "solicitado_em": "2026-12-04T08:23:00-03:00",
+    "resultado_em": "2026-12-04T10:46:00-03:00"
+  },
+  {
+    "id": "EXA-00074",
+    "patient_id": "PAC-0022",
+    "tipo": "lactato",
+    "status": "critico",
+    "resultado": "4,4 mmol/L",
+    "solicitado_em": "2026-12-04T09:43:00-03:00",
+    "resultado_em": "2026-12-04T10:42:00-03:00"
+  },
+  {
+    "id": "EXA-00075",
+    "patient_id": "PAC-0022",
+    "tipo": "gasometria arterial",
+    "status": "resultado",
+    "resultado": "pH 7,41, PaCO2 39 mmHg, HCO3 24 mEq/L",
+    "solicitado_em": "2026-12-04T09:25:00-03:00",
+    "resultado_em": "2026-12-04T12:22:00-03:00"
+  },
+  {
+    "id": "EXA-00076",
+    "patient_id": "PAC-0022",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-04T09:17:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00077",
+    "patient_id": "PAC-0023",
+    "tipo": "gasometria arterial",
+    "status": "critico",
+    "resultado": "pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L",
+    "solicitado_em": "2026-12-04T11:07:00-03:00",
+    "resultado_em": "2026-12-04T14:50:00-03:00"
+  },
+  {
+    "id": "EXA-00078",
+    "patient_id": "PAC-0023",
+    "tipo": "radiografia de tórax",
+    "status": "resultado",
+    "resultado": "sem opacidades",
+    "solicitado_em": "2026-12-04T10:56:00-03:00",
+    "resultado_em": "2026-12-04T13:08:00-03:00"
+  },
+  {
+    "id": "EXA-00079",
+    "patient_id": "PAC-0023",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-04T10:51:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00080",
+    "patient_id": "PAC-0024",
+    "tipo": "lactato",
+    "status": "critico",
+    "resultado": "5,6 mmol/L",
+    "solicitado_em": "2026-12-04T11:06:00-03:00",
+    "resultado_em": "2026-12-04T14:42:00-03:00"
+  },
+  {
+    "id": "EXA-00081",
+    "patient_id": "PAC-0024",
+    "tipo": "hemocultura (2 amostras)",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-04T11:15:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00082",
+    "patient_id": "PAC-0024",
+    "tipo": "creatinina",
+    "status": "resultado",
+    "resultado": "1,1 mg/dL",
+    "solicitado_em": "2026-12-04T11:27:00-03:00",
+    "resultado_em": "2026-12-04T14:18:00-03:00"
+  },
+  {
+    "id": "EXA-00083",
+    "patient_id": "PAC-0024",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 13,1 g/dL, leucócitos 8.900/mm³, plaquetas 245.000/mm³",
+    "solicitado_em": "2026-12-04T11:24:00-03:00",
+    "resultado_em": "2026-12-04T13:26:00-03:00"
+  },
+  {
+    "id": "EXA-00084",
+    "patient_id": "PAC-0025",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-04T13:21:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00085",
+    "patient_id": "PAC-0025",
+    "tipo": "urina tipo 1",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-04T13:34:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00086",
+    "patient_id": "PAC-0025",
+    "tipo": "eletrocardiograma",
+    "status": "resultado",
+    "resultado": "ritmo sinusal, sem alterações isquêmicas agudas",
+    "solicitado_em": "2026-12-04T13:11:00-03:00",
+    "resultado_em": "2026-12-04T16:36:00-03:00"
+  },
+  {
+    "id": "EXA-00087",
+    "patient_id": "PAC-0026",
+    "tipo": "D-dímero",
+    "status": "critico",
+    "resultado": "4.800 ng/mL",
+    "solicitado_em": "2026-12-04T14:27:00-03:00",
+    "resultado_em": "2026-12-04T18:20:00-03:00"
+  },
+  {
+    "id": "EXA-00088",
+    "patient_id": "PAC-0026",
+    "tipo": "angiotomografia de tórax",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-04T14:19:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00089",
+    "patient_id": "PAC-0026",
+    "tipo": "troponina de alta sensibilidade",
+    "status": "resultado",
+    "resultado": "10 ng/L",
+    "solicitado_em": "2026-12-04T14:31:00-03:00",
+    "resultado_em": "2026-12-04T16:42:00-03:00"
+  },
+  {
+    "id": "EXA-00090",
+    "patient_id": "PAC-0027",
+    "tipo": "pico de fluxo expiratório",
+    "status": "critico",
+    "resultado": "140 L/min (30% do previsto)",
+    "solicitado_em": "2026-12-04T16:00:00-03:00",
+    "resultado_em": "2026-12-04T17:01:00-03:00"
+  },
+  {
+    "id": "EXA-00091",
+    "patient_id": "PAC-0027",
+    "tipo": "gasometria arterial",
+    "status": "critico",
+    "resultado": "pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L",
+    "solicitado_em": "2026-12-04T15:57:00-03:00",
+    "resultado_em": "2026-12-04T19:17:00-03:00"
+  },
+  {
+    "id": "EXA-00092",
+    "patient_id": "PAC-0028",
+    "tipo": "triptase sérica",
+    "status": "resultado",
+    "resultado": "6 ng/mL",
+    "solicitado_em": "2026-12-04T20:09:00-03:00",
+    "resultado_em": "2026-12-04T22:54:00-03:00"
+  },
+  {
+    "id": "EXA-00093",
+    "patient_id": "PAC-0028",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 12,4 g/dL, leucócitos 10.200/mm³, plaquetas 198.000/mm³",
+    "solicitado_em": "2026-12-04T20:11:00-03:00",
+    "resultado_em": "2026-12-04T23:01:00-03:00"
+  },
+  {
+    "id": "EXA-00094",
+    "patient_id": "PAC-0029",
+    "tipo": "gasometria arterial",
+    "status": "critico",
+    "resultado": "pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L",
+    "solicitado_em": "2026-12-05T08:10:00-03:00",
+    "resultado_em": "2026-12-05T11:33:00-03:00"
+  },
+  {
+    "id": "EXA-00095",
+    "patient_id": "PAC-0029",
+    "tipo": "radiografia de tórax",
+    "status": "resultado",
+    "resultado": "sem opacidades",
+    "solicitado_em": "2026-12-05T08:08:00-03:00",
+    "resultado_em": "2026-12-05T10:21:00-03:00"
+  },
+  {
+    "id": "EXA-00096",
+    "patient_id": "PAC-0029",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T07:58:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00097",
+    "patient_id": "PAC-0030",
+    "tipo": "troponina de alta sensibilidade",
+    "status": "resultado",
+    "resultado": "8 ng/L (abaixo do percentil 99)",
+    "solicitado_em": "2026-12-05T08:37:00-03:00",
+    "resultado_em": "2026-12-05T10:48:00-03:00"
+  },
+  {
+    "id": "EXA-00098",
+    "patient_id": "PAC-0030",
+    "tipo": "eletrocardiograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T08:35:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00099",
+    "patient_id": "PAC-0030",
+    "tipo": "creatinina",
+    "status": "critico",
+    "resultado": "3,4 mg/dL (basal 1,2 mg/dL)",
+    "solicitado_em": "2026-12-05T08:38:00-03:00",
+    "resultado_em": "2026-12-05T11:25:00-03:00"
+  },
+  {
+    "id": "EXA-00100",
+    "patient_id": "PAC-0030",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 12,4 g/dL, leucócitos 10.200/mm³, plaquetas 198.000/mm³",
+    "solicitado_em": "2026-12-05T08:54:00-03:00",
+    "resultado_em": "2026-12-05T11:53:00-03:00"
+  },
+  {
+    "id": "EXA-00101",
+    "patient_id": "PAC-0031",
+    "tipo": "tomografia de crânio sem contraste",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T09:25:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00102",
+    "patient_id": "PAC-0031",
+    "tipo": "coagulograma",
+    "status": "resultado",
+    "resultado": "TP com RNI 1,1",
+    "solicitado_em": "2026-12-05T09:35:00-03:00",
+    "resultado_em": "2026-12-05T13:22:00-03:00"
+  },
+  {
+    "id": "EXA-00103",
+    "patient_id": "PAC-0031",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T09:18:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00104",
+    "patient_id": "PAC-0031",
+    "tipo": "eletrocardiograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T09:31:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00105",
+    "patient_id": "PAC-0032",
+    "tipo": "troponina de alta sensibilidade",
+    "status": "resultado",
+    "resultado": "8 ng/L (abaixo do percentil 99)",
+    "solicitado_em": "2026-12-05T09:48:00-03:00",
+    "resultado_em": "2026-12-05T12:23:00-03:00"
+  },
+  {
+    "id": "EXA-00106",
+    "patient_id": "PAC-0032",
+    "tipo": "eletrocardiograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T09:50:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00107",
+    "patient_id": "PAC-0032",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T09:45:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00108",
+    "patient_id": "PAC-0032",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 12,4 g/dL, leucócitos 10.200/mm³, plaquetas 198.000/mm³",
+    "solicitado_em": "2026-12-05T09:38:00-03:00",
+    "resultado_em": "2026-12-05T11:32:00-03:00"
+  },
+  {
+    "id": "EXA-00109",
+    "patient_id": "PAC-0033",
+    "tipo": "NT-proBNP",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T13:35:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00110",
+    "patient_id": "PAC-0033",
+    "tipo": "radiografia de tórax",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T13:50:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00111",
+    "patient_id": "PAC-0033",
+    "tipo": "potássio",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T13:47:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00112",
+    "patient_id": "PAC-0033",
+    "tipo": "creatinina",
+    "status": "resultado",
+    "resultado": "1,1 mg/dL",
+    "solicitado_em": "2026-12-05T13:43:00-03:00",
+    "resultado_em": "2026-12-05T17:06:00-03:00"
+  },
+  {
+    "id": "EXA-00113",
+    "patient_id": "PAC-0034",
+    "tipo": "hemoglobina",
+    "status": "critico",
+    "resultado": "6,4 g/dL",
+    "solicitado_em": "2026-12-05T20:35:00-03:00",
+    "resultado_em": "2026-12-05T23:02:00-03:00"
+  },
+  {
+    "id": "EXA-00114",
+    "patient_id": "PAC-0034",
+    "tipo": "tipagem sanguínea e prova cruzada",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T20:28:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00115",
+    "patient_id": "PAC-0034",
+    "tipo": "coagulograma",
+    "status": "critico",
+    "resultado": "TP com RNI 2,8",
+    "solicitado_em": "2026-12-05T20:31:00-03:00",
+    "resultado_em": "2026-12-05T22:10:00-03:00"
+  },
+  {
+    "id": "EXA-00116",
+    "patient_id": "PAC-0034",
+    "tipo": "ureia",
+    "status": "resultado",
+    "resultado": "40 mg/dL",
+    "solicitado_em": "2026-12-05T20:29:00-03:00",
+    "resultado_em": "2026-12-06T00:06:00-03:00"
+  },
+  {
+    "id": "EXA-00117",
+    "patient_id": "PAC-0035",
+    "tipo": "glicemia sérica",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T21:33:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00118",
+    "patient_id": "PAC-0035",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-05T21:33:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00119",
+    "patient_id": "PAC-0035",
+    "tipo": "potássio",
+    "status": "resultado",
+    "resultado": "4,2 mEq/L",
+    "solicitado_em": "2026-12-05T21:21:00-03:00",
+    "resultado_em": "2026-12-05T21:59:00-03:00"
+  },
+  {
+    "id": "EXA-00120",
+    "patient_id": "PAC-0036",
+    "tipo": "creatinina",
+    "status": "resultado",
+    "resultado": "1,1 mg/dL",
+    "solicitado_em": "2026-12-07T08:30:00-03:00",
+    "resultado_em": "2026-12-07T11:31:00-03:00"
+  },
+  {
+    "id": "EXA-00121",
+    "patient_id": "PAC-0036",
+    "tipo": "potássio",
+    "status": "resultado",
+    "resultado": "4,2 mEq/L",
+    "solicitado_em": "2026-12-07T08:37:00-03:00",
+    "resultado_em": "2026-12-07T09:18:00-03:00"
+  },
+  {
+    "id": "EXA-00122",
+    "patient_id": "PAC-0036",
+    "tipo": "ureia",
+    "status": "critico",
+    "resultado": "188 mg/dL",
+    "solicitado_em": "2026-12-07T08:33:00-03:00",
+    "resultado_em": "2026-12-07T09:17:00-03:00"
+  },
+  {
+    "id": "EXA-00123",
+    "patient_id": "PAC-0036",
+    "tipo": "ultrassonografia de vias urinárias",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-07T08:27:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00124",
+    "patient_id": "PAC-0037",
+    "tipo": "glicemia sérica",
+    "status": "critico",
+    "resultado": "38 mg/dL",
+    "solicitado_em": "2026-12-07T10:07:00-03:00",
+    "resultado_em": "2026-12-07T10:43:00-03:00"
+  },
+  {
+    "id": "EXA-00125",
+    "patient_id": "PAC-0037",
+    "tipo": "creatinina",
+    "status": "resultado",
+    "resultado": "0,9 mg/dL",
+    "solicitado_em": "2026-12-07T10:15:00-03:00",
+    "resultado_em": "2026-12-07T13:08:00-03:00"
+  },
+  {
+    "id": "EXA-00126",
+    "patient_id": "PAC-0037",
+    "tipo": "potássio",
+    "status": "critico",
+    "resultado": "6,8 mEq/L",
+    "solicitado_em": "2026-12-07T10:08:00-03:00",
+    "resultado_em": "2026-12-07T13:38:00-03:00"
+  },
+  {
+    "id": "EXA-00127",
+    "patient_id": "PAC-0038",
+    "tipo": "pico de fluxo expiratório",
+    "status": "resultado",
+    "resultado": "320 L/min (65% do previsto)",
+    "solicitado_em": "2026-12-07T19:02:00-03:00",
+    "resultado_em": "2026-12-07T22:22:00-03:00"
+  },
+  {
+    "id": "EXA-00128",
+    "patient_id": "PAC-0038",
+    "tipo": "gasometria arterial",
+    "status": "critico",
+    "resultado": "pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L",
+    "solicitado_em": "2026-12-07T19:03:00-03:00",
+    "resultado_em": "2026-12-07T22:28:00-03:00"
+  },
+  {
+    "id": "EXA-00129",
+    "patient_id": "PAC-0039",
+    "tipo": "hemoglobina",
+    "status": "critico",
+    "resultado": "6,4 g/dL",
+    "solicitado_em": "2026-12-08T10:25:00-03:00",
+    "resultado_em": "2026-12-08T12:57:00-03:00"
+  },
+  {
+    "id": "EXA-00130",
+    "patient_id": "PAC-0039",
+    "tipo": "tipagem sanguínea e prova cruzada",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-08T10:49:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00131",
+    "patient_id": "PAC-0039",
+    "tipo": "coagulograma",
+    "status": "resultado",
+    "resultado": "TP com RNI 1,2",
+    "solicitado_em": "2026-12-08T10:28:00-03:00",
+    "resultado_em": "2026-12-08T12:52:00-03:00"
+  },
+  {
+    "id": "EXA-00132",
+    "patient_id": "PAC-0039",
+    "tipo": "ureia",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-08T10:50:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00133",
+    "patient_id": "PAC-0040",
+    "tipo": "tomografia de crânio sem contraste",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-08T11:24:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00134",
+    "patient_id": "PAC-0040",
+    "tipo": "coagulograma",
+    "status": "resultado",
+    "resultado": "TP com RNI 1,1",
+    "solicitado_em": "2026-12-08T11:30:00-03:00",
+    "resultado_em": "2026-12-08T13:02:00-03:00"
+  },
+  {
+    "id": "EXA-00135",
+    "patient_id": "PAC-0040",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 12,4 g/dL, leucócitos 10.200/mm³, plaquetas 198.000/mm³",
+    "solicitado_em": "2026-12-08T11:35:00-03:00",
+    "resultado_em": "2026-12-08T15:00:00-03:00"
+  },
+  {
+    "id": "EXA-00136",
+    "patient_id": "PAC-0040",
+    "tipo": "eletrocardiograma",
+    "status": "resultado",
+    "resultado": "ritmo sinusal, sem alterações isquêmicas agudas",
+    "solicitado_em": "2026-12-08T11:26:00-03:00",
+    "resultado_em": "2026-12-08T14:01:00-03:00"
+  },
+  {
+    "id": "EXA-00137",
+    "patient_id": "PAC-0041",
+    "tipo": "D-dímero",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-08T15:05:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00138",
+    "patient_id": "PAC-0041",
+    "tipo": "angiotomografia de tórax",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-08T15:01:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00139",
+    "patient_id": "PAC-0041",
+    "tipo": "troponina de alta sensibilidade",
+    "status": "critico",
+    "resultado": "210 ng/L",
+    "solicitado_em": "2026-12-08T15:02:00-03:00",
+    "resultado_em": "2026-12-08T17:19:00-03:00"
+  },
+  {
+    "id": "EXA-00140",
+    "patient_id": "PAC-0042",
+    "tipo": "NT-proBNP",
+    "status": "critico",
+    "resultado": "12.400 pg/mL",
+    "solicitado_em": "2026-12-08T19:24:00-03:00",
+    "resultado_em": "2026-12-08T22:39:00-03:00"
+  },
+  {
+    "id": "EXA-00141",
+    "patient_id": "PAC-0042",
+    "tipo": "radiografia de tórax",
+    "status": "resultado",
+    "resultado": "sem opacidades",
+    "solicitado_em": "2026-12-08T19:08:00-03:00",
+    "resultado_em": "2026-12-08T20:26:00-03:00"
+  },
+  {
+    "id": "EXA-00142",
+    "patient_id": "PAC-0042",
+    "tipo": "potássio",
+    "status": "critico",
+    "resultado": "6,8 mEq/L",
+    "solicitado_em": "2026-12-08T19:37:00-03:00",
+    "resultado_em": "2026-12-08T22:03:00-03:00"
+  },
+  {
+    "id": "EXA-00143",
+    "patient_id": "PAC-0042",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-08T19:28:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00144",
+    "patient_id": "PAC-0043",
+    "tipo": "lactato",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-08T21:10:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00145",
+    "patient_id": "PAC-0043",
+    "tipo": "gasometria arterial",
+    "status": "resultado",
+    "resultado": "pH 7,41, PaCO2 39 mmHg, HCO3 24 mEq/L",
+    "solicitado_em": "2026-12-08T21:28:00-03:00",
+    "resultado_em": "2026-12-09T00:16:00-03:00"
+  },
+  {
+    "id": "EXA-00146",
+    "patient_id": "PAC-0043",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 13,1 g/dL, leucócitos 8.900/mm³, plaquetas 245.000/mm³",
+    "solicitado_em": "2026-12-08T21:18:00-03:00",
+    "resultado_em": "2026-12-08T22:18:00-03:00"
+  },
+  {
+    "id": "EXA-00147",
+    "patient_id": "PAC-0044",
+    "tipo": "tomografia de crânio sem contraste",
+    "status": "critico",
+    "resultado": "hematoma intraparenquimatoso de 3 cm em núcleos da base",
+    "solicitado_em": "2026-12-09T08:13:00-03:00",
+    "resultado_em": "2026-12-09T10:41:00-03:00"
+  },
+  {
+    "id": "EXA-00148",
+    "patient_id": "PAC-0044",
+    "tipo": "coagulograma",
+    "status": "critico",
+    "resultado": "TP com RNI 4,2",
+    "solicitado_em": "2026-12-09T08:07:00-03:00",
+    "resultado_em": "2026-12-09T10:44:00-03:00"
+  },
+  {
+    "id": "EXA-00149",
+    "patient_id": "PAC-0044",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 12,4 g/dL, leucócitos 10.200/mm³, plaquetas 198.000/mm³",
+    "solicitado_em": "2026-12-09T08:03:00-03:00",
+    "resultado_em": "2026-12-09T10:19:00-03:00"
+  },
+  {
+    "id": "EXA-00150",
+    "patient_id": "PAC-0044",
+    "tipo": "eletrocardiograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-09T08:02:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00151",
+    "patient_id": "PAC-0045",
+    "tipo": "lactato",
+    "status": "resultado",
+    "resultado": "1,7 mmol/L",
+    "solicitado_em": "2026-12-09T10:14:00-03:00",
+    "resultado_em": "2026-12-09T13:33:00-03:00"
+  },
+  {
+    "id": "EXA-00152",
+    "patient_id": "PAC-0045",
+    "tipo": "gasometria arterial",
+    "status": "resultado",
+    "resultado": "pH 7,41, PaCO2 39 mmHg, HCO3 24 mEq/L",
+    "solicitado_em": "2026-12-09T09:48:00-03:00",
+    "resultado_em": "2026-12-09T10:39:00-03:00"
+  },
+  {
+    "id": "EXA-00153",
+    "patient_id": "PAC-0045",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 12,4 g/dL, leucócitos 10.200/mm³, plaquetas 198.000/mm³",
+    "solicitado_em": "2026-12-09T10:01:00-03:00",
+    "resultado_em": "2026-12-09T13:53:00-03:00"
+  },
+  {
+    "id": "EXA-00154",
+    "patient_id": "PAC-0046",
+    "tipo": "radiografia de tórax",
+    "status": "critico",
+    "resultado": "consolidação multilobar bilateral",
+    "solicitado_em": "2026-12-09T15:46:00-03:00",
+    "resultado_em": "2026-12-09T18:33:00-03:00"
+  },
+  {
+    "id": "EXA-00155",
+    "patient_id": "PAC-0046",
+    "tipo": "ureia",
+    "status": "resultado",
+    "resultado": "38 mg/dL",
+    "solicitado_em": "2026-12-09T15:30:00-03:00",
+    "resultado_em": "2026-12-09T18:58:00-03:00"
+  },
+  {
+    "id": "EXA-00156",
+    "patient_id": "PAC-0046",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 13,1 g/dL, leucócitos 8.900/mm³, plaquetas 245.000/mm³",
+    "solicitado_em": "2026-12-09T15:55:00-03:00",
+    "resultado_em": "2026-12-09T17:10:00-03:00"
+  },
+  {
+    "id": "EXA-00157",
+    "patient_id": "PAC-0046",
+    "tipo": "gasometria arterial",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-09T15:59:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00158",
+    "patient_id": "PAC-0047",
+    "tipo": "radiografia de tórax",
+    "status": "critico",
+    "resultado": "consolidação multilobar bilateral",
+    "solicitado_em": "2026-12-09T20:06:00-03:00",
+    "resultado_em": "2026-12-09T23:58:00-03:00"
+  },
+  {
+    "id": "EXA-00159",
+    "patient_id": "PAC-0047",
+    "tipo": "ureia",
+    "status": "critico",
+    "resultado": "92 mg/dL",
+    "solicitado_em": "2026-12-09T20:09:00-03:00",
+    "resultado_em": "2026-12-09T21:11:00-03:00"
+  },
+  {
+    "id": "EXA-00160",
+    "patient_id": "PAC-0047",
+    "tipo": "hemograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-09T20:21:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00161",
+    "patient_id": "PAC-0047",
+    "tipo": "gasometria arterial",
+    "status": "resultado",
+    "resultado": "pH 7,41, PaCO2 39 mmHg, HCO3 24 mEq/L",
+    "solicitado_em": "2026-12-09T20:21:00-03:00",
+    "resultado_em": "2026-12-09T23:05:00-03:00"
+  },
+  {
+    "id": "EXA-00162",
+    "patient_id": "PAC-0048",
+    "tipo": "lactato",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-09T20:19:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00163",
+    "patient_id": "PAC-0048",
+    "tipo": "hemocultura (2 amostras)",
+    "status": "resultado",
+    "resultado": "sem crescimento em 48 horas",
+    "solicitado_em": "2026-12-09T20:21:00-03:00",
+    "resultado_em": "2026-12-09T22:47:00-03:00"
+  },
+  {
+    "id": "EXA-00164",
+    "patient_id": "PAC-0048",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-09T20:33:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00165",
+    "patient_id": "PAC-0048",
+    "tipo": "hemograma",
+    "status": "resultado",
+    "resultado": "Hb 13,1 g/dL, leucócitos 8.900/mm³, plaquetas 245.000/mm³",
+    "solicitado_em": "2026-12-09T20:20:00-03:00",
+    "resultado_em": "2026-12-09T23:30:00-03:00"
+  },
+  {
+    "id": "EXA-00166",
+    "patient_id": "PAC-0049",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-10T13:44:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00167",
+    "patient_id": "PAC-0049",
+    "tipo": "urina tipo 1",
+    "status": "critico",
+    "resultado": "proteinúria +++ e hematúria",
+    "solicitado_em": "2026-12-10T13:35:00-03:00",
+    "resultado_em": "2026-12-10T15:40:00-03:00"
+  },
+  {
+    "id": "EXA-00168",
+    "patient_id": "PAC-0049",
+    "tipo": "eletrocardiograma",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-10T13:44:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00169",
+    "patient_id": "PAC-0050",
+    "tipo": "gasometria venosa",
+    "status": "critico",
+    "resultado": "pH 7,08, HCO3 7 mEq/L",
+    "solicitado_em": "2026-12-10T20:07:00-03:00",
+    "resultado_em": "2026-12-10T20:39:00-03:00"
+  },
+  {
+    "id": "EXA-00170",
+    "patient_id": "PAC-0050",
+    "tipo": "cetonemia",
+    "status": "critico",
+    "resultado": "positiva (+++)",
+    "solicitado_em": "2026-12-10T20:02:00-03:00",
+    "resultado_em": "2026-12-10T20:57:00-03:00"
+  },
+  {
+    "id": "EXA-00171",
+    "patient_id": "PAC-0050",
+    "tipo": "potássio",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-10T20:00:00-03:00",
+    "resultado_em": null
+  },
+  {
+    "id": "EXA-00172",
+    "patient_id": "PAC-0050",
+    "tipo": "creatinina",
+    "status": "pendente",
+    "resultado": null,
+    "solicitado_em": "2026-12-10T19:51:00-03:00",
+    "resultado_em": null
+  }
+]

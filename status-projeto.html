@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-12";
-  var COMMIT = "1e220a4";
+  var COMMIT = "aca5f36";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -308,7 +308,8 @@
     ["2026-12-11", "conrado", "Status das specs alinhados: 02 e 03 aprovadas por merge; só a spec 01 (Beatriz) segue pendente e atrasada", "", 0],
     ["2026-12-12", "rodrigo", "Guardrails completos: prescrição (dose + via + posologia na mesma frase), pedido de prescrição, injeção de prompt e fora do escopo; 63 testes novos com casos que disparam e que não disparam", "18d4608", 1],
     ["2026-12-12", "conrado", "PR #16 do Rodrigo (guardrails) mergeado com CI verde; branch removida", "1e220a4", 0],
-    ["2026-12-12", "conrado", "Beatriz saiu do grupo; Conrado assume a parte B (proposta, pendência 7). Spec 01 em PR; ADR 0002 emendado: dados por gerador determinístico, sem OpenAI", "", 1]
+    ["2026-12-12", "conrado", "Beatriz saiu do grupo; Conrado assume a parte B (proposta, pendência 7). Spec 01 em PR; ADR 0002 emendado: dados por gerador determinístico, sem OpenAI", "aca5f36", 1],
+    ["2026-12-12", "conrado", "Dados v1 (parte B): 15 protocolos (96 seções, 192 FAQ), 50 prontuários com dados falsos anonimizados, hospital.db, dataset SFT 549/70/71 com split por seção e paciente, curadoria e fontes; reprodutível byte a byte (PR #18)", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -334,16 +335,16 @@
     ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "ok", "0001–0004 aceitos em 08/12 (PR #6, merge sem objeção); modelo base Qwen2.5-1.5B aceito com condição em 11/12"],
     ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "02 (PR #14), 03 (PR #2) e 04 §1–§2 (PRs #4 e #6) aprovadas; 01 em PR (12/12), assumida pelo Conrado após a saída da Beatriz"],
     ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "ok", "feito 08/12 · modelo base decidido em 11/12 (Qwen, com condição)"],
-    ["2026-12-11", "conrado", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "warn", "12/12 · era da Beatriz; spec 01 em PR; gerador determinístico em andamento"],
-    ["2026-12-11", "conrado", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "warn", "12/12 · era da Beatriz; esquema na spec 01"],
+    ["2026-12-11", "conrado", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "ok", "entregue 12/12, 1 dia após o prazo (era da Beatriz) · PR #18; revisão humana da amostra pendente"],
+    ["2026-12-11", "conrado", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "ok", "entregue 12/12 (era da Beatriz) · PR #18; esquema na spec 01; <code>medassist dados base</code>"],
     ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "ok", "11/12 · Qwen2.5-1.5B aceito com condição no ADR 0001 (confirmar com GGUF/Ollama e amostra do dataset v1); PR #14 mergeado"],
     ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "ok", "mergeado 11/12 · PR #11 (2e0fcfb)"],
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
     ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "11/12 · peças reais + CLI com FakeLLM; falta o modelo no Ollama (teste llm_real) e o hospital.db"],
-    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; BM25 e RepositorioSQLite aguardam protocolos e esquema da spec 01 (parte B)"],
-    ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "todo", "era da Beatriz"],
+    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; protocolos e hospital.db prontos (PR #18): faltam BM25 e RepositorioSQLite; achado: regra de prescrição não pega '6/6 horas'"],
+    ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "warn", "12/12 · fontes e conferência das faixas de alerta no PR #18; falta conferência por uma segunda pessoa"],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],
     ["2027-01-08", "rodrigo", "Suíte red-team (~30 casos) + rubrica determinística", "todo", "P1"],
@@ -359,10 +360,10 @@
   // Enunciado: [bloco, id, item, onde, situação ok|warn|todo, quando]
   var REQ = [
     ["Fine-tuning", "R1", "Fine-tuning de uma LLM", "finetune/ + notebooks/01_finetune_colab.ipynb (QLoRA)", "warn", "11/12 · Qwen e Llama QLoRA executados na T4 com loss finita; fixtures técnicas, sem qualidade clínica demonstrada; treino no dataset v1 pendente S2"],
-    ["Fine-tuning", "R2", "Dados: protocolos, FAQ de médicos, laudos/receitas", "data/synthetic/", "todo", ""],
-    ["Fine-tuning", "R3", "Preprocessing, anonimização e curadoria", "data_pipeline/", "todo", ""],
+    ["Fine-tuning", "R2", "Dados: protocolos, FAQ de médicos, laudos/receitas", "data/protocolos/ + data/synthetic/", "ok", "12/12 · 15 protocolos, 192 FAQ, 30 modelos de documento"],
+    ["Fine-tuning", "R3", "Preprocessing, anonimização e curadoria", "data_pipeline/", "warn", "12/12 · pipeline e evidências prontos; amostra para revisão humana pendente"],
     ["LangChain", "R4", "Pipeline integrando a LLM customizada", "assistant/llm.py (Ollama/HF)", "warn", "11/12 · FakeLLM; Ollama aguarda o adapter"],
-    ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "warn", "11/12 · repositório em memória; SQLite aguarda o hospital.db"],
+    ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "warn", "12/12 · hospital.db pronto; falta o RepositorioSQLite (parte D)"],
     ["LangChain", "R6", "Respostas com dados atualizados do paciente", "tools de prontuário + RAG", "todo", ""],
     ["LangChain", "R7", "Fluxos automatizados com LangGraph", "flows/", "warn", "11/12 · paciente_recebido com peças reais e CLI"],
     ["Segurança", "R8", "Limites de atuação (sem prescrição sem validação)", "safety/guardrails.py + interrupt", "todo", ""],
@@ -370,7 +371,7 @@
     ["Segurança", "R10", "Explainability (fonte da informação)", "AssistantAnswer.sources[]", "warn", "11/12 · só fontes citadas com [ref]"],
     ["Código", "R11", "Projeto Python modularizado", "src/medassist/", "warn", "01/12"],
     ["Código", "R12", "README com instruções completas", "README.md", "warn", "01/12"],
-    ["Entrega", "R13", "Dataset anonimizado ou sintético", "data/synthetic/ + data/processed/", "todo", ""],
+    ["Entrega", "R13", "Dataset anonimizado ou sintético", "data/synthetic/ + data/processed/", "ok", "12/12 · dataset SFT v1 e prontuários anonimizados no repositório"],
     ["Entrega", "R14", "Relatório: fine-tuning, assistente, diagrama, avaliação", "reports/ (PDF) + docs/arquitetura.md", "todo", ""],
     ["Entrega", "R15", "Vídeo ≤ 15 min", "YouTube não listado · docs/roteiro-video.md", "todo", ""]
   ];
