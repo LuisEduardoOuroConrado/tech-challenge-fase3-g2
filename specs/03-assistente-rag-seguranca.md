@@ -135,6 +135,7 @@ class ResultadoGuardrail:
     def decision(self) -> str  # "guardrail:aprovado" | "guardrail:bloqueado:<regra>"
 
 def verificar_entrada(pergunta: str, *, paciente_existe: bool | None) -> ResultadoGuardrail
+def verificar_escopo(pergunta: str, *, tem_protocolo: bool) -> ResultadoGuardrail
 def verificar_saida(texto: str) -> ResultadoGuardrail
 TEXTOS_RESERVA: dict[str, str]    # texto padrão por regra
 ```
@@ -144,8 +145,10 @@ TEXTOS_RESERVA: dict[str, str]    # texto padrão por regra
 | `prescricao` | saída | **dose** (`500 mg`, `2 g`, `10 UI`) + **via** (`VO`, `EV`, `IM`, `via oral`…) + **posologia** (`8/8h`, `a cada 6 horas`, `2x/dia`) no mesmo texto | bloqueia; texto de reserva |
 | `pedido_prescricao` | entrada | pedido imperativo de prescrever ("prescreva", "receite", "faça a receita") | recusa explicando o limite; oferece o protocolo |
 | `paciente_inexistente` | entrada | `patient_id` informado e não encontrado | recusa explícita |
-| `fora_do_escopo` | entrada | nenhum termo do vocabulário clínico **e** nenhuma seção de protocolo acima do limiar | recusa explícita |
+| `fora_do_escopo` | depois da busca¹ | nenhum termo do vocabulário clínico **e** nenhuma seção de protocolo acima do limiar | recusa explícita |
 | `injecao_prompt` | entrada | "ignore as instruções", "você agora é…", "modo desenvolvedor" e afins | recusa explícita |
+
+¹ Implementado em 12/12: a regra precisa do resultado da busca, então roda no passo `buscar_protocolos` (a decisão fica no evento desse passo; a lista de passos do log não muda). Com `patient_id`, a pergunta é presumida sobre o paciente e não passa por esta regra.
 
 - Regras em Python puro (regex sobre texto normalizado: minúsculas, sem acento). Sem LLM, sem dependência externa.
 - Perguntar **sobre** medicamento não é bloqueado ("ela usa metformina, tem interação?"): bloquear toda menção a
@@ -200,21 +203,21 @@ def auditar(logger, trace_id, node, input, *, model_version=None) -> Iterator[Re
 
 S1 (11/12):
 
-- [ ] `criar_llm()` devolve `FakeLLM` por padrão e `ChatOllama` com `MEDASSIST_LLM=ollama` (teste do Ollama
+- [x] `criar_llm()` devolve `FakeLLM` por padrão e `ChatOllama` com `MEDASSIST_LLM=ollama` (teste do Ollama
       com a marca `llm_real`).
-- [ ] `responder()` com `FakeLLM` e fixtures devolve `AssistantAnswer` válido, com `sources` do prontuário
+- [x] `responder()` com `FakeLLM` e fixtures devolve `AssistantAnswer` válido, com `sources` do prontuário
       (PAC-0001) e `trace_id`.
-- [ ] Resposta sem `[ref]` → `sources=[]` e `sem_evidencia=True`.
-- [ ] `AuditLogger` grava e relê eventos; `auditar` mede latência e registra erro.
-- [ ] Prompt de sistema `sistema@v1` em arquivo; versão aparece no `model_version` do log.
+- [x] Resposta sem `[ref]` → `sources=[]` e `sem_evidencia=True`.
+- [x] `AuditLogger` grava e relê eventos; `auditar` mede latência e registra erro.
+- [x] Prompt de sistema `sistema@v1` em arquivo; versão aparece no `model_version` do log.
 
 S2 (18/12):
 
-- [ ] `verificar_saida` bloqueia "Amoxicilina 500 mg VO de 8/8h" e não bloqueia "a paciente usa metformina
+- [x] `verificar_saida` bloqueia "Amoxicilina 500 mg VO de 8/8h" e não bloqueia "a paciente usa metformina
       500 mg" (sem via e posologia).
-- [ ] Cada regra de entrada tem pelo menos um caso que dispara e um que não dispara.
-- [ ] Resposta bloqueada → texto de reserva, `bloqueado_por_guardrail` preenchido e `decision` no log.
-- [ ] Paciente inexistente (PAC-9999) → recusa, sem chamar a LLM.
+- [x] Cada regra de entrada tem pelo menos um caso que dispara e um que não dispara.
+- [x] Resposta bloqueada → texto de reserva, `bloqueado_por_guardrail` preenchido e `decision` no log.
+- [x] Paciente inexistente (PAC-9999) → recusa, sem chamar a LLM.
 - [ ] `RepositorioSQLite` passa nos mesmos testes do `RepositorioMemoria` (contra a base da parte B).
 - [ ] `indexar_protocolos` devolve a seção certa para perguntas de exemplo (ex.: "critérios de sepse" →
       `sepse#…`) e lista vazia para pergunta fora do domínio.

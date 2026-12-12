@@ -2,9 +2,11 @@
 
 ``responder()`` faz, em ordem, e grava um ``AuditEvent`` por passo:
 
-1. ``guardrail_entrada``   — confere a pergunta (paciente inexistente → recusa sem chamar a LLM);
+1. ``guardrail_entrada``   — paciente inexistente, injeção de prompt, pedido de prescrição → recusa
+                             sem chamar a LLM;
 2. ``contexto_paciente``   — prontuário e exames atuais, como fontes (Python, não a LLM);
-3. ``buscar_protocolos``   — seções de protocolo relevantes (RAG);
+3. ``buscar_protocolos``   — seções de protocolo relevantes (RAG) e regra ``fora_do_escopo``, que
+                             precisa do resultado da busca;
 4. ``gerar``               — prompt versionado + contexto numerado por ``[ref]`` → LLM (LCEL);
 5. ``guardrail_saida``     — confere o texto antes de ele sair.
 
@@ -33,6 +35,7 @@ from medassist.safety.guardrails import (
     TEXTOS_RESERVA,
     sugere_conduta,
     verificar_entrada,
+    verificar_escopo,
     verificar_saida,
 )
 
@@ -97,6 +100,14 @@ def responder(
         fontes_protocolo = deps.buscador.buscar(consulta, k=deps.k_protocolos)
         reg.output = {"refs": [s.ref for s in fontes_protocolo]}
         reg.sources = fontes_protocolo
+        # Com paciente escolhido pelo médico, a pergunta é presumida sobre ele (ex.: "Como devo
+        # proceder?"); sem paciente, precisa de vocabulário clínico ou de protocolo relevante.
+        resultado = verificar_escopo(
+            pergunta, tem_protocolo=bool(fontes_protocolo) or paciente is not None
+        )
+        reg.decision = resultado.decision
+    if not resultado.aprovado:
+        return _resposta_reserva(resultado.regra, modo, trace_id)
 
     # 4. LLM redige ------------------------------------------------------------------------
     contexto = fontes_paciente + fontes_protocolo
