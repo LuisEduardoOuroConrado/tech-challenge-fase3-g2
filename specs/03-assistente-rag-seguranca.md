@@ -228,8 +228,8 @@ S2 (18/12):
 
 | De quem | O quê | Quando |
 |---------|-------|--------|
-| B · Beatriz | Esquema e arquivo `data/hospital.db` | 11/12 (até lá: `RepositorioMemoria` com fixtures) |
-| B · Beatriz | Protocolos em Markdown com seções numeradas (formato combinado nesta spec) | 18/12 (até lá: 2 protocolos de exemplo nos testes) |
+| B · Conrado (era Beatriz) | Esquema e arquivo `data/hospital.db` (spec 01) | atrasado (era 11/12); até lá: `RepositorioMemoria` com fixtures |
+| B · Conrado (era Beatriz) | Protocolos em Markdown com seções numeradas (formato na spec 01) | 18/12 (até lá: 2 protocolos de exemplo nos testes) |
 | C · Pedro | Modelo ajustado no Ollama (`MEDASSIST_MODEL`) | 18/12 (até lá: `FakeLLM` ou modelo base no Ollama) |
 | A · Conrado | Nós do grafo chamando `responder(modo="conduta")`, `verificar_saida` e `auditar` | 18/12 |
 

@@ -259,7 +259,7 @@ checagem do nó `guardrails` até a regra `prescricao` real existir. Descobertas
 |---------|-------|--------|
 | D · Rodrigo | `responder`, `verificar_saida`, `auditar`/`AuditLogger`, `RepositorioMemoria`, `BuscadorProtocolos` | 11/12 (até lá: dublês com as mesmas assinaturas) |
 | D · Rodrigo | Decisão sobre o parâmetro `protocolos` de `responder()` | 11/12 |
-| B · Beatriz | `hospital.db` e conferência das faixas de alerta com as fontes | 11/12 e 18/12 |
+| B · Conrado (era Beatriz) | `hospital.db` e conferência das faixas de alerta com as fontes | 11/12 (atrasado) e 18/12 |
 | C · Pedro | Modelo no Ollama para o teste `llm_real` | 18/12 |
 
 ## 3. App Streamlit — S3

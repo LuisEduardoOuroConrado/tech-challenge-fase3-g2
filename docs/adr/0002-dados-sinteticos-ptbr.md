@@ -1,7 +1,8 @@
 # ADR 0002 — Dados sintéticos em PT-BR para treino e base do hospital; PubMedQA só na avaliação
 
-**Data:** 01/12/2026 · **Situação:** aceita (pendências 2 e 5 decididas em 08/12) ·
-**Autor:** Luis Conrado · **Executora:** Beatriz Honey (parte B)
+**Data:** 01/12/2026 · **Situação:** aceita (pendências 2 e 5 decididas em 08/12); item 6 emendado em 12/12
+(ver "Emenda de 12/12") · **Autor:** Luis Conrado · **Executor:** parte B (Beatriz Honey até 12/12; Luis Conrado
+desde então)
 
 ## Contexto
 
@@ -33,6 +34,24 @@
    (pendência 5, decidida em 08/12): **OpenAI, com o crédito do Rodrigo**; as respostas ficam em cache
    (`llm/cache.py` da Fase 2) para a geração ser reproduzível e não gastar crédito duas vezes. Tudo que for
    gerado passa pela curadoria antes de virar dado de treino.
+
+## Emenda de 12/12 — gerador determinístico no lugar da OpenAI (item 6)
+
+**Contexto.** A Beatriz saiu do grupo em 12/12 com o dataset v1 e a base SQLite atrasados (prazo 11/12), e o treino
+da S2 (18/12) depende deles. A geração pela OpenAI dependia da chave e do crédito do Rodrigo, além de uma rodada de
+curadoria sobre texto gerado.
+
+**Decisão.** Nenhum dado é gerado por LLM externa. Os textos-fonte (15 protocolos, perguntas frequentes escritas
+junto de cada seção, modelos de documento e casos de segurança) são escritos à mão em arquivos versionados, e um
+gerador Python com seed fixa monta deles os prontuários e os exemplos SFT (spec 01). O cliente `llm/client.py` da
+Fase 2 (§12.2 do planejamento) não é trazido.
+
+**Consequências.**
+- Mais fácil: reprodutível byte a byte e testado no CI; sem chave nem custo; destrava a parte C e a parte D já.
+- Mais difícil: menos variedade de redação que uma LLM daria, o que agrava o risco "dados fáceis demais". Mitigações
+  mantidas: split por seção e paciente (o teste traz seções nunca vistas), distratoras no contexto, PubMedQA como
+  medida externa e amostra revisada à mão. Se sobrar tempo e crédito, a OpenAI pode **parafrasear** as perguntas
+  (P2), passando pela mesma curadoria.
 
 ## Alternativas consideradas
 

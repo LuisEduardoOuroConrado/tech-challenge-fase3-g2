@@ -6,7 +6,7 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 > **Uso acadêmico.** Dados 100% sintéticos. O assistente não substitui avaliação médica e nunca prescreve sem
 > validação humana.
 
-**Grupo:** Luis Conrado · Beatriz Honey · Pedro Henrique Klein · Rodrigo Edson Fernandes
+**Grupo:** Luis Conrado · Pedro Henrique Klein · Rodrigo Edson Fernandes
 **Planejamento:** [`PLANEJAMENTO.md`](PLANEJAMENTO.md) · **Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md)
 **Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
 (painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
@@ -80,7 +80,7 @@ src/medassist/
   domain/          contratos entre módulos (Pydantic)            A · Conrado
   flows/           fluxos LangGraph + aprovação humana           A · Conrado
   app/             Streamlit                                     A · Conrado
-  data_pipeline/   preprocess, anonimização, curadoria, split    B · Beatriz
+  data_pipeline/   preprocess, anonimização, curadoria, split    B · Conrado
   finetune/        SFT, QLoRA, export GGUF/Ollama                C · Pedro
   evaluation/      base × ajustado, PubMedQA, red-team           C · Pedro
   assistant/       LLM, RAG, tools de prontuário                 D · Rodrigo
