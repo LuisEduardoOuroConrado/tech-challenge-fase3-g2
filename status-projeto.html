@@ -265,8 +265,8 @@
 <script>
 (function () {
   /* ================== DADOS — atualize aqui ================== */
-  var ATUALIZADO = "2026-12-11";
-  var COMMIT = "69cd33b";
+  var ATUALIZADO = "2026-12-12";
+  var COMMIT = "8eb0f30";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
@@ -306,7 +306,8 @@
     ["2026-12-11", "pedro", "MR simulado e revisão crítica: corrigida retomada de lote misto no notebook; oito regressões; 159 testes com stack e 152 sem treino; aguardando revisão do grupo", "3c6fb27", 1],
     ["2026-12-11", "conrado", "PR #14 do Pedro mergeado (CI verde); branch removida", "69cd33b", 0],
     ["2026-12-11", "grupo", "Modelo base decidido: Qwen2.5-1.5B-Instruct aceito com condição (GGUF/Ollama e amostra do dataset v1); registrado no ADR 0001", "", 1],
-    ["2026-12-11", "conrado", "Status das specs alinhados: 02 e 03 aprovadas por merge; só a spec 01 (Beatriz) segue pendente e atrasada", "", 0]
+    ["2026-12-11", "conrado", "Status das specs alinhados: 02 e 03 aprovadas por merge; só a spec 01 (Beatriz) segue pendente e atrasada", "", 0],
+    ["2026-12-12", "rodrigo", "Guardrails completos: prescrição (dose + via + posologia na mesma frase), pedido de prescrição, injeção de prompt e fora do escopo; 63 testes novos com casos que disparam e que não disparam", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -340,7 +341,7 @@
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
     ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "11/12 · peças reais + CLI com FakeLLM; falta o modelo no Ollama (teste llm_real) e o hospital.db"],
-    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "todo", ""],
+    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails em PR (feat/guardrails); BM25 aguarda formato dos protocolos e SQLite aguarda esquema da Beatriz"],
     ["2026-12-18", "beatriz", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "todo", ""],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],
