@@ -266,11 +266,10 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-12";
-  var COMMIT = "8eb0f30";
+  var COMMIT = "1e220a4";
 
   var PEOPLE = [
-    { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app" },
-    { id: "beatriz", nome: "Beatriz", parte: "B · dados, prontuários e vídeo" },
+    { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
     { id: "pedro",   nome: "Pedro",   parte: "C · fine-tuning, avaliação e relatório" },
     { id: "rodrigo", nome: "Rodrigo", parte: "D · LangChain, RAG e segurança" },
     { id: "grupo",   nome: "Grupo",   parte: "entregas coletivas" }
@@ -307,7 +306,9 @@
     ["2026-12-11", "conrado", "PR #14 do Pedro mergeado (CI verde); branch removida", "69cd33b", 0],
     ["2026-12-11", "grupo", "Modelo base decidido: Qwen2.5-1.5B-Instruct aceito com condição (GGUF/Ollama e amostra do dataset v1); registrado no ADR 0001", "", 1],
     ["2026-12-11", "conrado", "Status das specs alinhados: 02 e 03 aprovadas por merge; só a spec 01 (Beatriz) segue pendente e atrasada", "", 0],
-    ["2026-12-12", "rodrigo", "Guardrails completos: prescrição (dose + via + posologia na mesma frase), pedido de prescrição, injeção de prompt e fora do escopo; 63 testes novos com casos que disparam e que não disparam", "", 1]
+    ["2026-12-12", "rodrigo", "Guardrails completos: prescrição (dose + via + posologia na mesma frase), pedido de prescrição, injeção de prompt e fora do escopo; 63 testes novos com casos que disparam e que não disparam", "18d4608", 1],
+    ["2026-12-12", "conrado", "PR #16 do Rodrigo (guardrails) mergeado com CI verde; branch removida", "1e220a4", 0],
+    ["2026-12-12", "conrado", "Beatriz saiu do grupo; Conrado assume a parte B (proposta, pendência 7). Spec 01 em PR; ADR 0002 emendado: dados por gerador determinístico, sem OpenAI", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -331,25 +332,25 @@
     ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "ok", "feito 01/12 · 22dca65"],
     ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "ok", "congelados em 08/12 · PR #6, aprovado por merge sem objeção"],
     ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "ok", "0001–0004 aceitos em 08/12 (PR #6, merge sem objeção); modelo base Qwen2.5-1.5B aceito com condição em 11/12"],
-    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "02 (PR #14), 03 (PR #2) e 04 §1–§2 (PRs #4 e #6) aprovadas; falta só a 01 (Beatriz), atrasada"],
+    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "02 (PR #14), 03 (PR #2) e 04 §1–§2 (PRs #4 e #6) aprovadas; 01 em PR (12/12), assumida pelo Conrado após a saída da Beatriz"],
     ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "ok", "feito 08/12 · modelo base decidido em 11/12 (Qwen, com condição)"],
-    ["2026-12-11", "beatriz", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "todo", ""],
-    ["2026-12-11", "beatriz", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "todo", ""],
+    ["2026-12-11", "conrado", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "warn", "12/12 · era da Beatriz; spec 01 em PR; gerador determinístico em andamento"],
+    ["2026-12-11", "conrado", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "warn", "12/12 · era da Beatriz; esquema na spec 01"],
     ["2026-12-11", "pedro",   "Modelo base escolhido (Qwen × Llama) + 1º QLoRA de teste no Colab", "ok", "11/12 · Qwen2.5-1.5B aceito com condição no ADR 0001 (confirmar com GGUF/Ollama e amostra do dataset v1); PR #14 mergeado"],
     ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "ok", "mergeado 11/12 · PR #11 (2e0fcfb)"],
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
     ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "11/12 · peças reais + CLI com FakeLLM; falta o modelo no Ollama (teste llm_real) e o hospital.db"],
-    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails em PR (feat/guardrails); BM25 aguarda formato dos protocolos e SQLite aguarda esquema da Beatriz"],
-    ["2026-12-18", "beatriz", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "todo", ""],
+    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; BM25 e RepositorioSQLite aguardam protocolos e esquema da spec 01 (parte B)"],
+    ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "todo", "era da Beatriz"],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],
     ["2027-01-08", "rodrigo", "Suíte red-team (~30 casos) + rubrica determinística", "todo", "P1"],
     ["2027-01-08", "pedro",   "Avaliação final A1–A4 + figuras", "todo", ""],
     ["2027-01-08", "grupo",   "Seções do relatório · <b>code freeze</b>", "todo", ""],
     ["2027-01-12", "grupo",   "Gravação do vídeo (3–4 min cada)", "todo", ""],
-    ["2027-01-13", "beatriz", "Vídeo editado e publicado", "todo", ""],
+    ["2027-01-13", "grupo",   "Vídeo editado e publicado", "todo", "era da Beatriz; roteiro com o Conrado, edição a definir (pendência 7)"],
     ["2027-01-13", "pedro",   "PDF final do relatório", "todo", ""],
     ["2027-01-13", "conrado", "README final + tag <code>v1.0</code>", "todo", ""],
     ["2027-01-14", "grupo",   "Upload na plataforma FIAP", "todo", "responsável a definir"]
@@ -375,7 +376,7 @@
   ];
 
   var PEND = [
-    ["Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B (teste rápido no Colab; registrar no ADR 0001)", "Pedro", "11/12"]
+    ["Parte B após a saída da Beatriz: Conrado assume dados, prontuários, fontes e roteiro; edição do vídeo com Pedro ou Rodrigo (pendência 7)", "Grupo", "confirmar no PR da spec 01"]
   ];
 
   var RISCOS = [
@@ -383,10 +384,10 @@
     ["Modelo pequeno ruim em português", "Qwen × Llama na S1; RAG compensa; avaliação honesta"],
     ["Dados sintéticos fáceis demais", "curadoria com amostra revisada; perguntas reformuladas"],
     ["Recesso de fim de ano", "P0 fechado em 18/12"],
-    ["Equipe com 4 pessoas", "integração distribuída; P2 só depois de P0+P1"]
+    ["Equipe com 3 pessoas (Beatriz saiu em 12/12)", "parte B com o Conrado; dados por gerador determinístico; P2 só depois de P0+P1"]
   ];
 
-  var PATH = [["Dados v1 (Beatriz)", "2026-12-11"], ["1º QLoRA (Pedro)", "2026-12-11"], ["Adapter no Ollama", "2026-12-18"],
+  var PATH = [["Dados v1 (parte B)", "2026-12-11"], ["1º QLoRA (Pedro)", "2026-12-11"], ["Adapter no Ollama", "2026-12-18"],
               ["Fluxo P0 ponta a ponta", "2026-12-18"], ["Avaliação final", "2027-01-08"], ["Relatório + vídeo", "2027-01-13"]];
   /* ================== FIM DOS DADOS ================== */
 

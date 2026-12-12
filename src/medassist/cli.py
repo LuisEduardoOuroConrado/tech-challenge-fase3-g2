@@ -20,7 +20,7 @@ MODULOS = [
     ("domain", "A", "Conrado"),
     ("flows", "A", "Conrado"),
     ("app", "A", "Conrado"),
-    ("data_pipeline", "B", "Beatriz"),
+    ("data_pipeline", "B", "Conrado"),
     ("finetune", "C", "Pedro"),
     ("evaluation", "C", "Pedro"),
     ("assistant", "D", "Rodrigo"),

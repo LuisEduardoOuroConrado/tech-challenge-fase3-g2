@@ -9,8 +9,9 @@ Assistente virtual médico (`medassist`): LLM pequena ajustada com QLoRA sobre d
 integrada via LangChain, com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 explicabilidade (`sources[]` em toda resposta). Enunciado em [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md).
 
-- Grupo: Luis Conrado (A · arquitetura, LangGraph, integração e app), Beatriz Honey (B · dados e vídeo),
+- Grupo: Luis Conrado (A · arquitetura, LangGraph, integração e app; B · dados e vídeo desde 12/12),
   Pedro Henrique Klein (C · fine-tuning, avaliação e relatório), Rodrigo Edson Fernandes (D · LangChain, RAG e segurança).
+  Beatriz Honey (B) saiu em 12/12; o plano segue com 4 partes (A–D).
 - Prazo oficial: 19/01/2027 · code freeze 08/01 · entrega interna 13/01.
 
 ## Estrutura (planejada — seção 3 do planejamento)

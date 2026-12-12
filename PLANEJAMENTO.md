@@ -4,8 +4,9 @@
 LangChain, com fluxos de decisão automatizados e seguros em LangGraph.
 
 **Repositório:** <https://github.com/LuisEduardoOuroConrado/tech-challenge-fase3-g2>
-**Grupo (4):** Luis Conrado · Beatriz Honey · Pedro Henrique Klein · Rodrigo Edson Fernandes
-(Alexandre Akio saiu da equipe; a parte dele na Fase 2 — integração, app, CI e entregáveis — foi absorvida pelas 4 partes da seção 7.)
+**Grupo (3):** Luis Conrado · Pedro Henrique Klein · Rodrigo Edson Fernandes
+(Alexandre Akio saiu da equipe; a parte dele na Fase 2 — integração, app, CI e entregáveis — foi absorvida pelas 4 partes da seção 7.
+Beatriz Honey saiu em 12/12; a parte B passou para o Conrado — seção 7 e pendência 7.)
 **Nome do pacote Python:** `medassist` [FECHADO — 08/12]
 **Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md)
 
@@ -58,7 +59,7 @@ Mesmo princípio da Fase 2: **P0** = obrigatório para a nota; **P1** = diferenc
 | Fonte | Uso | Observação |
 |-------|-----|------------|
 | Protocolos internos sintéticos (~15–20, ex.: sepse, dor torácica, AVC, pneumonia, hipoglicemia) | Treino (SFT) + base do RAG | Baseados em diretrizes públicas, com a fonte citada em `docs/fontes-protocolos.md` |
-| Perguntas frequentes de médicos (~400–800 pares) | Treino (SFT) | Geradas a partir dos protocolos e curadas à mão (amostra revisada) |
+| Perguntas frequentes de médicos (~400–800 pares) | Treino (SFT) | Escritas junto de cada seção dos protocolos e montadas por gerador determinístico (emenda de 12/12 ao ADR 0002); amostra revisada à mão |
 | Modelos de laudo, receita e procedimento (~30 modelos) | Treino (SFT) | Formato fixo, campos marcados |
 | Prontuários sintéticos (~50 pacientes) com dados pessoais **falsos** | Base SQLite + demonstração da anonimização | O pipeline de anonimização roda neles e o "antes × depois" vai para o relatório |
 | PubMedQA (pqa-l, 1.000 itens rotulados) | **Avaliação** (base × ajustado) | Em inglês; métrica objetiva (sim/não/talvez) |
@@ -169,7 +170,7 @@ class SFTExample(BaseModel): instruction, input, output, origem, split   # forma
 ```
 
 Com isso cada um trabalha em paralelo com fixtures: Rodrigo usa `FakeLLM` até o adapter do Pedro existir;
-Conrado monta o grafo com tools falsas até a base da Beatriz existir.
+Conrado monta o grafo com tools falsas até a base da parte B existir.
 
 ---
 
@@ -186,11 +187,16 @@ até 12h (fechou / vai fechar / travado em).
 | Parte | Responsável | Entrega | Arquivos |
 |-------|-------------|---------|----------|
 | **A — Arquitetura, LangGraph, integração e app** | **Luis Conrado** | Contratos (`domain/`), fluxos LangGraph, aprovação humana, CLI, ADRs, `docs/arquitetura.md`, **CI, testes de integração, README e app Streamlit** | `domain/`, `flows/`, `docs/adr/`, `.github/`, `tests/integration/`, `README.md`, `app/` |
-| **B — Dados, prontuários e vídeo** | **Beatriz Honey** | Geração dos dados sintéticos, pipeline preprocess/anonymize/curate/split, base SQLite de prontuários e exames, fontes dos protocolos, **roteiro e edição do vídeo** | `data_pipeline/`, `data/`, `docs/roteiro-video.md` |
+| **B — Dados, prontuários e vídeo** | **Luis Conrado** (desde 12/12; era da Beatriz Honey) [PENDENTE — confirmação do grupo, pendência 7] | Geração dos dados sintéticos, pipeline preprocess/anonymize/curate/split, base SQLite de prontuários e exames, fontes dos protocolos, **roteiro e edição do vídeo** | `data_pipeline/`, `data/`, `docs/roteiro-video.md` |
 | **C — Fine-tuning, avaliação e relatório** | **Pedro Henrique Klein** | Notebook QLoRA, escolha do modelo base, export GGUF/Ollama, avaliação base × ajustado (PubMedQA + conjunto de teste interno), gráficos, **montagem do PDF final** | `finetune/`, `evaluation/`, `notebooks/`, `reports/` |
 | **D — LangChain, RAG e segurança** | **Rodrigo Edson Fernandes** | Integração da LLM, RAG com fontes, tools SQL, guardrails, audit log, rubrica determinística e suíte de red-team | `assistant/`, `safety/` |
 
-Todos: testes do próprio módulo, texto da própria seção do relatório, 3–4 min no vídeo.
+Todos: testes do próprio módulo, texto da própria seção do relatório, 4–5 min no vídeo.
+
+**Saída da Beatriz (12/12).** O plano continua com 4 partes; muda só o responsável da B. Ela saiu com a spec 01, o
+dataset v1 e a base SQLite atrasados (prazo 11/12), que são o caminho crítico do treino. O Conrado assumiu a parte B
+e faz primeiro o que está atrasado; a geração dos dados passou a ser determinística (emenda de 12/12 ao ADR 0002),
+sem depender da chave do Rodrigo. A edição do vídeo fica em aberto (pendência 7).
 
 As tarefas de integração e entregáveis (na Fase 2 eram do Alexandre) foram distribuídas entre as quatro partes conforme
 a afinidade e equilibrando a carga: CI/README e Streamlit com quem integra os módulos e já cuida do fluxo e da
@@ -219,7 +225,7 @@ os resultados (C). A parte D, que já concentra LangChain, RAG e toda a seguran�
 | **S3** | 04/01 – 08/01 | P1 | Streamlit; red-team; rubrica; 2º fluxo; avaliação final; **code freeze sexta** |
 | **S4** | 11/01 – 13/01 | Entrega | Relatório revisado por todos; vídeo ≤ 15 min; README final; tag `v1.0` |
 
-**Caminho crítico:** dados (Beatriz) → fine-tuning (Pedro) → avaliação. O 1º treino com dataset pequeno sai na S1
+**Caminho crítico:** dados (parte B, Conrado desde 12/12) → fine-tuning (Pedro) → avaliação. O 1º treino com dataset pequeno sai na S1
 justamente para descobrir cedo problemas de Colab/memória/formato. Plano B: se o modelo ajustado ficar ruim, o
 sistema continua funcionando com o modelo base no mesmo pipeline e o relatório mostra o comparativo com honestidade.
 
@@ -245,7 +251,7 @@ sistema continua funcionando com o modelo base no mesmo pipeline e o relatório 
 | Modelo pequeno ruim em português | Testar Qwen × Llama na S1; RAG compensa conhecimento; avaliação honesta |
 | Dados sintéticos "fáceis demais" | Curadoria com amostra revisada; teste com perguntas reformuladas |
 | Recesso de fim de ano | P0 fechado em 18/12; recesso sem entregas |
-| Equipe com 4 pessoas | Integração e entregáveis distribuídos entre as 4 partes; P2 só depois de P0+P1 |
+| Equipe com 3 pessoas (Beatriz saiu em 12/12) | Parte B com o Conrado; dados por gerador determinístico (sem dependência externa); edição do vídeo a redistribuir (pendência 7); P1 revisto se a S2 atrasar; P2 só depois de P0+P1 |
 | Conteúdo médico incorreto | Protocolos baseados em fontes públicas citadas; aviso de uso acadêmico no README e no app |
 
 ---
@@ -261,10 +267,11 @@ registrou as decisões).
 | 2 | Dados | PT-BR sintético como base do hospital; PubMedQA só na avaliação (ADR 0002) | [FECHADO] |
 | 3 | Vetor store: FAISS × Chroma | Nenhum dos dois no P0: **BM25 próprio** atrás de `BuscadorProtocolos`; embeddings (`InMemoryVectorStore` + `bge-m3`) no P1 como experimento A4 (ADR 0004) | [FECHADO] |
 | 4 | Nome do pacote | `medassist` | [FECHADO] |
-| 5 | Provedor para **gerar** os dados sintéticos | **OpenAI, com o crédito do Rodrigo**, só para criar o dataset, nunca na resposta do assistente; respostas em cache para a geração ser reproduzível e poupar crédito (ADR 0002) | [FECHADO] |
+| 5 | Provedor para **gerar** os dados sintéticos | Era OpenAI com o crédito do Rodrigo (08/12). **Trocado em 12/12 por gerador determinístico** sobre textos escritos à mão, sem LLM externa (emenda ao ADR 0002); paráfrase pela OpenAI vira P2 | [FECHADO] |
 | 6 | Fontes em `AssistantAnswer.sources` (spec 03) | Só as citadas com `[ref]` no texto; nenhuma citada → "sem evidência". A rubrica A1 mede o efeito; se for ruim, troca-se por todo o contexto | [FECHADO] |
+| 7 | Parte B após a saída da Beatriz (12/12) | Proposta do Conrado: ele assume dados, prontuários, fontes e roteiro do vídeo; a **edição** do vídeo vai para quem tiver mais folga na S4 (Pedro ou Rodrigo) | [PENDENTE — grupo confirma no PR] |
 
-**Specs dos módulos (handoff da S0, replanejado):** spec 03 aprovada (PR #2); specs 01 (Beatriz) e 02 (Pedro) e
+**Specs dos módulos (handoff da S0, replanejado):** spec 03 aprovada (PR #2); spec 01 (parte B; da Beatriz, assumida pelo Conrado em 12/12) e 02 (Pedro) e
 spec 04 §2 (fluxos, Conrado) em PR **até 10/12**; revisão cruzada e merge **até 11/12**. A spec 04 §1
 (contratos de `domain/`) congela com a aprovação de **uma pessoa de outra parte**, mesma regra das specs;
 mudanças depois disso seguem a regra de ADR.
@@ -290,7 +297,7 @@ quando o módulo dela começar, adaptada e com teste. Nada de copiar código sem
 
 | Fase 2 | Como entra na Fase 3 | Dono |
 |--------|----------------------|------|
-| `llm/client.py` (OpenAI/Groq com nova tentativa em erro de limite) + `llm/cache.py` | **Só para gerar os dados sintéticos** (pendência 5): poupa a cota e deixa a geração reproduzível. O assistente fala com o Ollama pelo LangChain, não por este cliente | Beatriz / Rodrigo |
+| `llm/client.py` (OpenAI/Groq com nova tentativa em erro de limite) + `llm/cache.py` | **Não será trazido** (12/12): os dados passaram a ser gerados de forma determinística (pendência 5). Só volta se a paráfrase P2 for feita | — |
 | `llm/prompts.py` + `prompts/*.md` (prompts versionados) | Prompts do assistente em arquivo, com a versão registrada no `AuditEvent.model_version` | Rodrigo |
 | `is_faithful` + texto padrão de reserva (`llm/instructions.py`) | Camada 2 do ADR 0003: conferir a resposta contra os dados; se falhar, devolver texto seguro | Rodrigo |
 | `llm/evaluation.py` (critérios determinísticos sobre a resposta crua) | Base da rubrica de qualidade (A1) e do red-team (A3) | Pedro / Rodrigo |
@@ -299,7 +306,7 @@ quando o módulo dela começar, adaptada e com teste. Nada de copiar código sem
 
 ### 12.3 Modelos de documento
 
-- `docs/roteiro-video.md`: estrutura do roteiro (Beatriz).
+- `docs/roteiro-video.md`: estrutura do roteiro (parte B — Conrado desde 12/12).
 - `docs/arquitetura.md`: formato do diagrama Mermaid, para o diagrama do fluxo LangChain exigido no R14 (Conrado).
 - ADR 0006 da Fase 2 (specs e contratos entre módulos): citar no relatório como continuidade do método.
 
