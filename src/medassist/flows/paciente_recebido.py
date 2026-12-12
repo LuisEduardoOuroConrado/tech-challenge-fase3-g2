@@ -204,7 +204,7 @@ def _buscar_protocolos(deps: DependenciasFluxo) -> NoFn:
 
 def _sugerir_conduta(deps: DependenciasFluxo) -> NoFn:
     def no(estado: EstadoPacienteRecebido, reg: _Registro) -> dict[str, Any]:
-        pergunta = _pergunta_conduta(estado["paciente"], estado.get("exames", []))
+        pergunta = pergunta_conduta(estado["paciente"], estado.get("exames", []))
         sugestao = deps.responder(
             pergunta, estado["patient_id"], modo="conduta", trace_id=estado["trace_id"]
         )
@@ -313,7 +313,8 @@ def _consulta(paciente: Patient | None) -> str:
     return " ".join([paciente.queixa_principal or "", *paciente.comorbidades]).strip()
 
 
-def _pergunta_conduta(paciente: Patient | None, exames: list[Exam]) -> str:
+def pergunta_conduta(paciente: Patient | None, exames: list[Exam]) -> str:
+    """Pergunta que o nó ``sugerir_conduta`` faz à LLM. O dataset SFT (spec 01) usa a mesma."""
     assert paciente is not None
     pendentes = [e.tipo for e in exames if e.status == "pendente"]
     criticos = [f"{e.tipo} ({e.resultado})" for e in exames if e.status == "critico"]

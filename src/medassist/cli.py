@@ -61,8 +61,9 @@ def info() -> None:
     console.print(tabela)
 
 
-# Até a base SQLite da parte B (data/hospital.db) existir, o fluxo lê os pacientes sintéticos das
-# fixtures dos testes.
+# O fluxo lê os pacientes das fixtures dos testes por padrão. Os 50 pacientes da parte B ficam em
+# data/processed/ (--pacientes data/processed/pacientes.json --exames data/processed/exames.json);
+# o RepositorioSQLite da parte D (data/hospital.db) entra depois.
 FIXTURES = Path("tests/fixtures")
 PACIENTES_PADRAO = FIXTURES / "pacientes.json"
 EXAMES_PADRAO = FIXTURES / "exames.json"
@@ -151,3 +152,40 @@ def _mostrar_alertas(alertas, titulo: str = "Alertas emitidos") -> None:
     for a in alertas:
         tabela.add_row(a.nivel, a.origem, escape(a.motivo))
     console.print(tabela)
+
+
+# ---------------------------------------------------------------- dados (parte B, spec 01)
+
+dados_app = typer.Typer(
+    help="Dados sintéticos: protocolos, prontuários, hospital.db e dataset SFT."
+)
+app.add_typer(dados_app, name="dados")
+
+
+@dados_app.command("gerar")
+def dados_gerar(
+    raiz: Annotated[Path, typer.Option(help="Raiz do repositório.")] = Path("."),
+) -> None:
+    """Roda o pipeline inteiro (preprocess → anonymize → curate → split) e recria a base."""
+    from medassist.data_pipeline.gerar import gerar_tudo
+
+    r = gerar_tudo(raiz)
+    tabela = Table("Item", "Quantidade", title="Dados gerados (seed fixa)")
+    tabela.add_row("seções de protocolo", str(r.secoes))
+    tabela.add_row("pacientes / exames", f"{r.pacientes} / {r.exames}")
+    for split in ("train", "val", "test"):
+        tabela.add_row(f"exemplos SFT · {split}", str(r.exemplos.get(split, 0)))
+    rejeitados = ", ".join(f"{m}: {n}" for m, n in sorted(r.curadoria.rejeitados.items()))
+    tabela.add_row("rejeitados na curadoria", rejeitados or "nenhum")
+    console.print(tabela)
+    console.print("Arquivos em data/processed/ e base em data/hospital.db.")
+
+
+@dados_app.command("base")
+def dados_base(
+    raiz: Annotated[Path, typer.Option(help="Raiz do repositório.")] = Path("."),
+) -> None:
+    """Recria só data/hospital.db a partir de data/processed/ (sem gerar dados novos)."""
+    from medassist.data_pipeline.gerar import recriar_base
+
+    console.print(f"Base recriada: {recriar_base(raiz)}")

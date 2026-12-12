@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "PAC-0001",
+    "idade": 69,
+    "sexo": "F",
+    "queixa_principal": "dor torácica em aperto há 40 minutos, irradiando para o braço esquerdo",
+    "comorbidades": [
+      "hipertensão arterial"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "sinvastatina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 135,
+      "pa_diastolica": 97,
+      "fc": 90,
+      "fr": 16,
+      "temperatura": 36.3,
+      "spo2": 98,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-01T13:01:00-03:00"
+    },
+    "atualizado_em": "2026-12-01T13:01:00-03:00"
+  },
+  {
+    "id": "PAC-0002",
+    "idade": 74,
+    "sexo": "F",
+    "queixa_principal": "febre há 2 dias, confusão mental e queda do estado geral",
+    "comorbidades": [
+      "diabetes mellitus tipo 2",
+      "doença renal crônica estágio 3"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "losartana"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 99,
+      "pa_diastolica": 49,
+      "fc": 119,
+      "fr": 26,
+      "temperatura": 39.3,
+      "spo2": 95,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-01T13:21:00-03:00"
+    },
+    "atualizado_em": "2026-12-01T13:21:00-03:00"
+  },
+  {
+    "id": "PAC-0003",
+    "idade": 71,
+    "sexo": "F",
+    "queixa_principal": "fraqueza e náuseas com urina escassa",
+    "comorbidades": [
+      "hipertensão arterial"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 118,
+      "pa_diastolica": 51,
+      "fc": 109,
+      "fr": 16,
+      "temperatura": 37.4,
+      "spo2": 95,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-01T13:57:00-03:00"
+    },
+    "atualizado_em": "2026-12-01T13:57:00-03:00"
+  },
+  {
+    "id": "PAC-0004",
+    "idade": 56,
+    "sexo": "M",
+    "queixa_principal": "febre há 2 dias, confusão mental e queda do estado geral",
+    "comorbidades": [
+      "diabetes mellitus tipo 2",
+      "doença renal crônica estágio 3"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "metformina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 95,
+      "pa_diastolica": 48,
+      "fc": 129,
+      "fr": 22,
+      "temperatura": 38.4,
+      "spo2": 92,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-01T20:13:00-03:00"
+    },
+    "atualizado_em": "2026-12-01T20:13:00-03:00"
+  },
+  {
+    "id": "PAC-0005",
+    "idade": 47,
+    "sexo": "M",
+    "queixa_principal": "náuseas, vômitos, dor abdominal e muita sede há 2 dias",
+    "comorbidades": [
+      "diabetes mellitus tipo 1",
+      "hipotireoidismo"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 110,
+      "pa_diastolica": 56,
+      "fc": 124,
+      "fr": 31,
+      "temperatura": 37.4,
+      "spo2": 97,
+      "glicemia_capilar": 368,
+      "aferido_em": "2026-12-01T20:57:00-03:00"
+    },
+    "atualizado_em": "2026-12-01T20:57:00-03:00"
+  },
+  {
+    "id": "PAC-0006",
+    "idade": 71,
+    "sexo": "F",
+    "queixa_principal": "vômitos com sangue e fezes escuras desde ontem",
+    "comorbidades": [
+      "úlcera péptica prévia",
+      "doença arterial coronariana"
+    ],
+    "alergias": [
+      "ácido acetilsalicílico"
+    ],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 107,
+      "pa_diastolica": 48,
+      "fc": 107,
+      "fr": 24,
+      "temperatura": 36.4,
+      "spo2": 97,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-02T07:15:00-03:00"
+    },
+    "atualizado_em": "2026-12-02T07:15:00-03:00"
+  },
+  {
+    "id": "PAC-0007",
+    "idade": 78,
+    "sexo": "M",
+    "queixa_principal": "diminuição da urina e inchaço há 3 dias após uso de anti-inflamatório",
+    "comorbidades": [
+      "diabetes mellitus tipo 2"
+    ],
+    "alergias": [
+      "penicilina"
+    ],
+    "medicamentos_em_uso": [
+      "espironolactona"
+    ],
+    "sinais_vitais": null,
+    "atualizado_em": "2026-12-02T12:54:00-03:00"
+  },
+  {
+    "id": "PAC-0008",
+    "idade": 66,
+    "sexo": "F",
+    "queixa_principal": "sudorese, tremor e confusão mental encontrados pela família",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "insulina NPH"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 128,
+      "pa_diastolica": 76,
+      "fc": 103,
+      "fr": 17,
+      "temperatura": 35.9,
+      "spo2": 99,
+      "glicemia_capilar": 43,
+      "aferido_em": "2026-12-02T15:08:00-03:00"
+    },
+    "atualizado_em": "2026-12-02T15:08:00-03:00"
+  },
+  {
+    "id": "PAC-0009",
+    "idade": 77,
+    "sexo": "M",
+    "queixa_principal": "sudorese, tremor e confusão mental encontrados pela família",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "insulina NPH",
+      "insulina regular"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 115,
+      "pa_diastolica": 89,
+      "fc": 95,
+      "fr": 15,
+      "temperatura": 36.2,
+      "spo2": 98,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-02T18:21:00-03:00"
+    },
+    "atualizado_em": "2026-12-02T18:21:00-03:00"
+  },
+  {
+    "id": "PAC-0010",
+    "idade": 77,
+    "sexo": "F",
+    "queixa_principal": "dor torácica pleurítica e taquicardia em paciente com câncer",
+    "comorbidades": [],
+    "alergias": [
+      "contraste iodado"
+    ],
+    "medicamentos_em_uso": [
+      "anticoncepcional oral"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 136,
+      "pa_diastolica": 77,
+      "fc": 127,
+      "fr": 30,
+      "temperatura": 37.8,
+      "spo2": 93,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-02T19:50:00-03:00"
+    },
+    "atualizado_em": "2026-12-02T19:50:00-03:00"
+  },
+  {
+    "id": "PAC-0011",
+    "idade": 61,
+    "sexo": "F",
+    "queixa_principal": "perda súbita do equilíbrio com vômitos e dificuldade para andar",
+    "comorbidades": [
+      "hipertensão arterial",
+      "diabetes mellitus tipo 2"
+    ],
+    "alergias": [
+      "sulfa"
+    ],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 173,
+      "pa_diastolica": 109,
+      "fc": 80,
+      "fr": 22,
+      "temperatura": 37.1,
+      "spo2": 97,
+      "glicemia_capilar": 171,
+      "aferido_em": "2026-12-02T20:01:00-03:00"
+    },
+    "atualizado_em": "2026-12-02T20:01:00-03:00"
+  },
+  {
+    "id": "PAC-0012",
+    "idade": 46,
+    "sexo": "M",
+    "queixa_principal": "respiração rápida e profunda com sonolência, diabético em uso de insulina",
+    "comorbidades": [
+      "diabetes mellitus tipo 1"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "insulina glargina",
+      "levotiroxina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 101,
+      "pa_diastolica": 67,
+      "fc": 127,
+      "fr": 31,
+      "temperatura": 36.9,
+      "spo2": 98,
+      "glicemia_capilar": 328,
+      "aferido_em": "2026-12-03T08:20:00-03:00"
+    },
+    "atualizado_em": "2026-12-03T08:20:00-03:00"
+  },
+  {
+    "id": "PAC-0013",
+    "idade": 24,
+    "sexo": "F",
+    "queixa_principal": "coceira, falta de ar e queda de pressão minutos após antibiótico",
+    "comorbidades": [
+      "rinite alérgica"
+    ],
+    "alergias": [
+      "ácido acetilsalicílico"
+    ],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 71,
+      "pa_diastolica": 51,
+      "fc": 119,
+      "fr": 23,
+      "temperatura": 36.8,
+      "spo2": 86,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-03T11:07:00-03:00"
+    },
+    "atualizado_em": "2026-12-03T11:07:00-03:00"
+  },
+  {
+    "id": "PAC-0014",
+    "idade": 48,
+    "sexo": "M",
+    "queixa_principal": "dor no peito em queimação com sudorese iniciada em repouso",
+    "comorbidades": [],
+    "alergias": [
+      "látex"
+    ],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 150,
+      "pa_diastolica": 83,
+      "fc": 99,
+      "fr": 22,
+      "temperatura": 36.2,
+      "spo2": 93,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-03T11:28:00-03:00"
+    },
+    "atualizado_em": "2026-12-03T11:28:00-03:00"
+  },
+  {
+    "id": "PAC-0015",
+    "idade": 79,
+    "sexo": "F",
+    "queixa_principal": "cefaleia intensa e visão turva com pressão muito alta",
+    "comorbidades": [
+      "doença renal crônica estágio 3",
+      "obesidade"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 182,
+      "pa_diastolica": 122,
+      "fc": 78,
+      "fr": 18,
+      "temperatura": 36.2,
+      "spo2": 97,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-03T14:41:00-03:00"
+    },
+    "atualizado_em": "2026-12-03T14:41:00-03:00"
+  },
+  {
+    "id": "PAC-0016",
+    "idade": 81,
+    "sexo": "M",
+    "queixa_principal": "falta de ar súbita durante a noite com tosse",
+    "comorbidades": [
+      "fibrilação atrial"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": null,
+    "atualizado_em": "2026-12-03T14:30:00-03:00"
+  },
+  {
+    "id": "PAC-0017",
+    "idade": 50,
+    "sexo": "M",
+    "queixa_principal": "aperto no peito e tosse seca à noite com falta de ar",
+    "comorbidades": [
+      "asma",
+      "obesidade"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "salbutamol",
+      "budesonida inalatória"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 120,
+      "pa_diastolica": 81,
+      "fc": 119,
+      "fr": 26,
+      "temperatura": 37.2,
+      "spo2": 89,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-03T17:25:00-03:00"
+    },
+    "atualizado_em": "2026-12-03T17:25:00-03:00"
+  },
+  {
+    "id": "PAC-0018",
+    "idade": 70,
+    "sexo": "M",
+    "queixa_principal": "tosse produtiva, febre e dor ao respirar há 4 dias",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": null,
+    "atualizado_em": "2026-12-03T18:15:00-03:00"
+  },
+  {
+    "id": "PAC-0019",
+    "idade": 73,
+    "sexo": "F",
+    "queixa_principal": "piora da falta de ar e escarro esverdeado há 3 dias",
+    "comorbidades": [
+      "doença pulmonar obstrutiva crônica",
+      "tabagismo"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "tiotrópio",
+      "formoterol com budesonida"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 138,
+      "pa_diastolica": 89,
+      "fc": 113,
+      "fr": 30,
+      "temperatura": 37.6,
+      "spo2": 89,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-03T20:30:00-03:00"
+    },
+    "atualizado_em": "2026-12-03T20:30:00-03:00"
+  },
+  {
+    "id": "PAC-0020",
+    "idade": 48,
+    "sexo": "F",
+    "queixa_principal": "falta de ar progressiva com febre e escarro amarelado",
+    "comorbidades": [
+      "tabagismo"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "furosemida"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 116,
+      "pa_diastolica": 60,
+      "fc": 105,
+      "fr": 31,
+      "temperatura": 38.6,
+      "spo2": 94,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-03T21:05:00-03:00"
+    },
+    "atualizado_em": "2026-12-03T21:05:00-03:00"
+  },
+  {
+    "id": "PAC-0021",
+    "idade": 60,
+    "sexo": "F",
+    "queixa_principal": "placas vermelhas pelo corpo, inchaço nos lábios e falta de ar após comer camarão",
+    "comorbidades": [
+      "asma",
+      "rinite alérgica"
+    ],
+    "alergias": [
+      "contraste iodado"
+    ],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 99,
+      "pa_diastolica": 58,
+      "fc": 113,
+      "fr": 22,
+      "temperatura": 37.0,
+      "spo2": 93,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-04T08:15:00-03:00"
+    },
+    "atualizado_em": "2026-12-04T08:15:00-03:00"
+  },
+  {
+    "id": "PAC-0022",
+    "idade": 72,
+    "sexo": "M",
+    "queixa_principal": "piora do estado geral e pressão baixa na reavaliação da enfermagem",
+    "comorbidades": [
+      "hipertensão arterial"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 100,
+      "pa_diastolica": 54,
+      "fc": 115,
+      "fr": 29,
+      "temperatura": 36.8,
+      "spo2": 86,
+      "glicemia_capilar": 154,
+      "aferido_em": "2026-12-04T09:17:00-03:00"
+    },
+    "atualizado_em": "2026-12-04T09:17:00-03:00"
+  },
+  {
+    "id": "PAC-0023",
+    "idade": 73,
+    "sexo": "F",
+    "queixa_principal": "chiado no peito e cansaço maior que o habitual",
+    "comorbidades": [
+      "tabagismo",
+      "hipertensão arterial"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "tiotrópio",
+      "losartana"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 118,
+      "pa_diastolica": 68,
+      "fc": 115,
+      "fr": 27,
+      "temperatura": 38.0,
+      "spo2": 87,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-04T10:56:00-03:00"
+    },
+    "atualizado_em": "2026-12-04T10:56:00-03:00"
+  },
+  {
+    "id": "PAC-0024",
+    "idade": 63,
+    "sexo": "F",
+    "queixa_principal": "febre, prostração e hipotensão após quadro de diarreia",
+    "comorbidades": [
+      "doença renal crônica estágio 3"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "metformina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 84,
+      "pa_diastolica": 52,
+      "fc": 108,
+      "fr": 23,
+      "temperatura": 38.7,
+      "spo2": 93,
+      "glicemia_capilar": 217,
+      "aferido_em": "2026-12-04T10:53:00-03:00"
+    },
+    "atualizado_em": "2026-12-04T10:53:00-03:00"
+  },
+  {
+    "id": "PAC-0025",
+    "idade": 78,
+    "sexo": "F",
+    "queixa_principal": "cefaleia intensa e visão turva com pressão muito alta",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "hidroclorotiazida",
+      "anlodipino"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 223,
+      "pa_diastolica": 118,
+      "fc": 96,
+      "fr": 14,
+      "temperatura": 36.5,
+      "spo2": 99,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-04T13:00:00-03:00"
+    },
+    "atualizado_em": "2026-12-04T13:00:00-03:00"
+  },
+  {
+    "id": "PAC-0026",
+    "idade": 62,
+    "sexo": "M",
+    "queixa_principal": "desmaio e falta de ar súbita após viagem longa",
+    "comorbidades": [
+      "câncer ativo"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "tamoxifeno"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 130,
+      "pa_diastolica": 63,
+      "fc": 122,
+      "fr": 29,
+      "temperatura": 36.8,
+      "spo2": 90,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-04T14:11:00-03:00"
+    },
+    "atualizado_em": "2026-12-04T14:11:00-03:00"
+  },
+  {
+    "id": "PAC-0027",
+    "idade": 48,
+    "sexo": "M",
+    "queixa_principal": "falta de ar e chiado que não melhoram com a bombinha",
+    "comorbidades": [
+      "asma",
+      "obesidade"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 137,
+      "pa_diastolica": 72,
+      "fc": 106,
+      "fr": 32,
+      "temperatura": 36.8,
+      "spo2": 94,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-04T16:00:00-03:00"
+    },
+    "atualizado_em": "2026-12-04T16:00:00-03:00"
+  },
+  {
+    "id": "PAC-0028",
+    "idade": 47,
+    "sexo": "F",
+    "queixa_principal": "coceira, falta de ar e queda de pressão minutos após antibiótico",
+    "comorbidades": [],
+    "alergias": [
+      "cefalosporinas"
+    ],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 79,
+      "pa_diastolica": 47,
+      "fc": 122,
+      "fr": 25,
+      "temperatura": 36.5,
+      "spo2": 94,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-04T20:00:00-03:00"
+    },
+    "atualizado_em": "2026-12-04T20:00:00-03:00"
+  },
+  {
+    "id": "PAC-0029",
+    "idade": 58,
+    "sexo": "F",
+    "queixa_principal": "falta de ar intensa com sonolência",
+    "comorbidades": [
+      "hipertensão arterial"
+    ],
+    "alergias": [
+      "látex"
+    ],
+    "medicamentos_em_uso": [
+      "formoterol com budesonida"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 135,
+      "pa_diastolica": 87,
+      "fc": 108,
+      "fr": 30,
+      "temperatura": 36.7,
+      "spo2": 88,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-05T07:47:00-03:00"
+    },
+    "atualizado_em": "2026-12-05T07:47:00-03:00"
+  },
+  {
+    "id": "PAC-0030",
+    "idade": 59,
+    "sexo": "F",
+    "queixa_principal": "dor torácica em aperto há 40 minutos, irradiando para o braço esquerdo",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "sinvastatina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 147,
+      "pa_diastolica": 82,
+      "fc": 91,
+      "fr": 20,
+      "temperatura": 36.8,
+      "spo2": 95,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-05T08:33:00-03:00"
+    },
+    "atualizado_em": "2026-12-05T08:33:00-03:00"
+  },
+  {
+    "id": "PAC-0031",
+    "idade": 61,
+    "sexo": "M",
+    "queixa_principal": "perda súbita do equilíbrio com vômitos e dificuldade para andar",
+    "comorbidades": [
+      "hipertensão arterial",
+      "diabetes mellitus tipo 2"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "varfarina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 152,
+      "pa_diastolica": 105,
+      "fc": 94,
+      "fr": 19,
+      "temperatura": 36.3,
+      "spo2": 93,
+      "glicemia_capilar": 103,
+      "aferido_em": "2026-12-05T09:20:00-03:00"
+    },
+    "atualizado_em": "2026-12-05T09:20:00-03:00"
+  },
+  {
+    "id": "PAC-0032",
+    "idade": 49,
+    "sexo": "F",
+    "queixa_principal": "desconforto torácico e falta de ar há 2 horas",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "anlodipino",
+      "sinvastatina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 141,
+      "pa_diastolica": 95,
+      "fc": 106,
+      "fr": 18,
+      "temperatura": 36.2,
+      "spo2": 97,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-05T09:30:00-03:00"
+    },
+    "atualizado_em": "2026-12-05T09:30:00-03:00"
+  },
+  {
+    "id": "PAC-0033",
+    "idade": 57,
+    "sexo": "F",
+    "queixa_principal": "cansaço aos pequenos esforços e ganho de peso de 4 kg",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 143,
+      "pa_diastolica": 72,
+      "fc": 104,
+      "fr": 25,
+      "temperatura": 36.2,
+      "spo2": 88,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-05T13:21:00-03:00"
+    },
+    "atualizado_em": "2026-12-05T13:21:00-03:00"
+  },
+  {
+    "id": "PAC-0034",
+    "idade": 63,
+    "sexo": "F",
+    "queixa_principal": "vômito em borra de café e fraqueza, em uso de anti-inflamatório",
+    "comorbidades": [
+      "cirrose hepática"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "ácido acetilsalicílico",
+      "omeprazol"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 80,
+      "pa_diastolica": 58,
+      "fc": 126,
+      "fr": 25,
+      "temperatura": 35.9,
+      "spo2": 95,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-05T20:11:00-03:00"
+    },
+    "atualizado_em": "2026-12-05T20:11:00-03:00"
+  },
+  {
+    "id": "PAC-0035",
+    "idade": 72,
+    "sexo": "F",
+    "queixa_principal": "episódio de desmaio em casa com melhora parcial",
+    "comorbidades": [
+      "diabetes mellitus tipo 1"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 143,
+      "pa_diastolica": 66,
+      "fc": 94,
+      "fr": 15,
+      "temperatura": 36.7,
+      "spo2": 99,
+      "glicemia_capilar": 34,
+      "aferido_em": "2026-12-05T21:04:00-03:00"
+    },
+    "atualizado_em": "2026-12-05T21:04:00-03:00"
+  },
+  {
+    "id": "PAC-0036",
+    "idade": 59,
+    "sexo": "F",
+    "queixa_principal": "fraqueza e náuseas com urina escassa",
+    "comorbidades": [
+      "hipertensão arterial",
+      "diabetes mellitus tipo 2"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "metformina",
+      "espironolactona"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 105,
+      "pa_diastolica": 63,
+      "fc": 107,
+      "fr": 17,
+      "temperatura": 36.5,
+      "spo2": 93,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-07T08:17:00-03:00"
+    },
+    "atualizado_em": "2026-12-07T08:17:00-03:00"
+  },
+  {
+    "id": "PAC-0037",
+    "idade": 78,
+    "sexo": "M",
+    "queixa_principal": "episódio de desmaio em casa com melhora parcial",
+    "comorbidades": [],
+    "alergias": [
+      "látex"
+    ],
+    "medicamentos_em_uso": [
+      "glibenclamida",
+      "insulina regular"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 133,
+      "pa_diastolica": 79,
+      "fc": 84,
+      "fr": 18,
+      "temperatura": 35.9,
+      "spo2": 97,
+      "glicemia_capilar": 49,
+      "aferido_em": "2026-12-07T10:07:00-03:00"
+    },
+    "atualizado_em": "2026-12-07T10:07:00-03:00"
+  },
+  {
+    "id": "PAC-0038",
+    "idade": 24,
+    "sexo": "F",
+    "queixa_principal": "aperto no peito e tosse seca à noite com falta de ar",
+    "comorbidades": [
+      "asma",
+      "obesidade"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "budesonida inalatória"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 124,
+      "pa_diastolica": 78,
+      "fc": 116,
+      "fr": 31,
+      "temperatura": 36.7,
+      "spo2": 87,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-07T19:00:00-03:00"
+    },
+    "atualizado_em": "2026-12-07T19:00:00-03:00"
+  },
+  {
+    "id": "PAC-0039",
+    "idade": 58,
+    "sexo": "M",
+    "queixa_principal": "vômito em borra de café e fraqueza, em uso de anti-inflamatório",
+    "comorbidades": [
+      "cirrose hepática",
+      "doença arterial coronariana"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "ácido acetilsalicílico",
+      "omeprazol"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 107,
+      "pa_diastolica": 61,
+      "fc": 110,
+      "fr": 19,
+      "temperatura": 36.2,
+      "spo2": 93,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-08T10:15:00-03:00"
+    },
+    "atualizado_em": "2026-12-08T10:15:00-03:00"
+  },
+  {
+    "id": "PAC-0040",
+    "idade": 71,
+    "sexo": "F",
+    "queixa_principal": "perda súbita do equilíbrio com vômitos e dificuldade para andar",
+    "comorbidades": [
+      "fibrilação atrial",
+      "diabetes mellitus tipo 2"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "losartana"
+    ],
+    "sinais_vitais": null,
+    "atualizado_em": "2026-12-08T11:08:00-03:00"
+  },
+  {
+    "id": "PAC-0041",
+    "idade": 46,
+    "sexo": "M",
+    "queixa_principal": "dor torácica pleurítica e taquicardia em paciente com câncer",
+    "comorbidades": [
+      "trombose venosa prévia",
+      "obesidade"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 98,
+      "pa_diastolica": 76,
+      "fc": 112,
+      "fr": 22,
+      "temperatura": 37.6,
+      "spo2": 91,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-08T14:51:00-03:00"
+    },
+    "atualizado_em": "2026-12-08T14:51:00-03:00"
+  },
+  {
+    "id": "PAC-0042",
+    "idade": 74,
+    "sexo": "M",
+    "queixa_principal": "cansaço aos pequenos esforços e ganho de peso de 4 kg",
+    "comorbidades": [
+      "insuficiência cardíaca"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "furosemida",
+      "espironolactona"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 141,
+      "pa_diastolica": 78,
+      "fc": 100,
+      "fr": 27,
+      "temperatura": 36.1,
+      "spo2": 90,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-08T19:05:00-03:00"
+    },
+    "atualizado_em": "2026-12-08T19:05:00-03:00"
+  },
+  {
+    "id": "PAC-0043",
+    "idade": 63,
+    "sexo": "F",
+    "queixa_principal": "paciente da enfermaria com queda da saturação durante a madrugada",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "furosemida"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 87,
+      "pa_diastolica": 69,
+      "fc": 104,
+      "fr": 28,
+      "temperatura": 36.6,
+      "spo2": 90,
+      "glicemia_capilar": 186,
+      "aferido_em": "2026-12-08T20:54:00-03:00"
+    },
+    "atualizado_em": "2026-12-08T20:54:00-03:00"
+  },
+  {
+    "id": "PAC-0044",
+    "idade": 87,
+    "sexo": "M",
+    "queixa_principal": "fraqueza súbita no braço direito e fala enrolada há 1 hora",
+    "comorbidades": [],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "losartana",
+      "metformina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 195,
+      "pa_diastolica": 90,
+      "fc": 89,
+      "fr": 22,
+      "temperatura": 36.0,
+      "spo2": 96,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-09T07:51:00-03:00"
+    },
+    "atualizado_em": "2026-12-09T07:51:00-03:00"
+  },
+  {
+    "id": "PAC-0045",
+    "idade": 63,
+    "sexo": "F",
+    "queixa_principal": "internado no 3º dia pós-operatório, agora sonolento e com falta de ar",
+    "comorbidades": [
+      "hipertensão arterial"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "furosemida",
+      "enoxaparina"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 91,
+      "pa_diastolica": 53,
+      "fc": 123,
+      "fr": 24,
+      "temperatura": 36.5,
+      "spo2": 86,
+      "glicemia_capilar": 169,
+      "aferido_em": "2026-12-09T09:40:00-03:00"
+    },
+    "atualizado_em": "2026-12-09T09:40:00-03:00"
+  },
+  {
+    "id": "PAC-0046",
+    "idade": 51,
+    "sexo": "F",
+    "queixa_principal": "febre e tosse com piora do estado geral há 3 dias",
+    "comorbidades": [
+      "doença pulmonar obstrutiva crônica"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": null,
+    "atualizado_em": "2026-12-09T15:20:00-03:00"
+  },
+  {
+    "id": "PAC-0047",
+    "idade": 48,
+    "sexo": "F",
+    "queixa_principal": "tosse produtiva, febre e dor ao respirar há 4 dias",
+    "comorbidades": [
+      "doença pulmonar obstrutiva crônica",
+      "insuficiência cardíaca"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 121,
+      "pa_diastolica": 56,
+      "fc": 100,
+      "fr": 31,
+      "temperatura": 38.6,
+      "spo2": 92,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-09T20:01:00-03:00"
+    },
+    "atualizado_em": "2026-12-09T20:01:00-03:00"
+  },
+  {
+    "id": "PAC-0048",
+    "idade": 81,
+    "sexo": "M",
+    "queixa_principal": "febre, prostração e hipotensão após quadro de diarreia",
+    "comorbidades": [
+      "doença renal crônica estágio 3",
+      "hipertensão arterial"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": null,
+    "atualizado_em": "2026-12-09T20:02:00-03:00"
+  },
+  {
+    "id": "PAC-0049",
+    "idade": 53,
+    "sexo": "F",
+    "queixa_principal": "dor de cabeça e tontura com pressão de 210/120",
+    "comorbidades": [
+      "hipertensão arterial"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [
+      "losartana"
+    ],
+    "sinais_vitais": {
+      "pa_sistolica": 198,
+      "pa_diastolica": 129,
+      "fc": 77,
+      "fr": 21,
+      "temperatura": 36.4,
+      "spo2": 99,
+      "glicemia_capilar": null,
+      "aferido_em": "2026-12-10T13:25:00-03:00"
+    },
+    "atualizado_em": "2026-12-10T13:25:00-03:00"
+  },
+  {
+    "id": "PAC-0050",
+    "idade": 21,
+    "sexo": "F",
+    "queixa_principal": "perda de peso, poliúria e vômitos há 3 dias",
+    "comorbidades": [
+      "diabetes mellitus tipo 1",
+      "hipotireoidismo"
+    ],
+    "alergias": [],
+    "medicamentos_em_uso": [],
+    "sinais_vitais": {
+      "pa_sistolica": 113,
+      "pa_diastolica": 65,
+      "fc": 112,
+      "fr": 28,
+      "temperatura": 36.8,
+      "spo2": 97,
+      "glicemia_capilar": 547,
+      "aferido_em": "2026-12-10T19:39:00-03:00"
+    },
+    "atualizado_em": "2026-12-10T19:39:00-03:00"
+  }
+]

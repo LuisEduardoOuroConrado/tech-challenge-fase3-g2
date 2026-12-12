@@ -37,8 +37,31 @@ medassist fluxo PAC-0001 --decisao aprovado --revisor "Dra. Demo"   # sem pergun
 
 `medassist fluxo` roda o grafo LangGraph de ponta a ponta: sugestão com fontes, aprovação humana no terminal e
 alertas. O LLM vem de `MEDASSIST_LLM` (`fake` por padrão; `ollama` usa o modelo ajustado) e cada passo vai para
-`logs/audit.jsonl` com o `trace_id` mostrado na tela. Até a base da parte B existir, os pacientes vêm de
-`tests/fixtures/`.
+`logs/audit.jsonl` com o `trace_id` mostrado na tela. Por padrão os pacientes vêm de `tests/fixtures/`; para
+usar os 50 pacientes sintéticos da parte B, passe `--pacientes data/processed/pacientes.json --exames
+data/processed/exames.json`.
+
+## Dados sintéticos (parte B · [spec 01](specs/01-dados-pipeline-prontuarios.md))
+
+```bash
+medassist dados gerar   # protocolos + prontuários → anonimização → curadoria → split; recria data/hospital.db
+medassist dados base    # só recria data/hospital.db a partir de data/processed/
+```
+
+Tudo é sintético e determinístico (seed fixa, sem LLM externa — emenda de 12/12 ao ADR 0002): rodar de novo gera
+os mesmos bytes, e um teste confere que os arquivos versionados batem com o gerador.
+
+| Caminho | Conteúdo |
+|---------|----------|
+| `data/protocolos/` | 15 protocolos internos em Markdown (fonte do RAG e do treino); fontes em [`docs/fontes-protocolos.md`](docs/fontes-protocolos.md) |
+| `data/synthetic/` | prontuários brutos com dados pessoais **falsos**, casos de segurança e modelos de laudo, receita e procedimento |
+| `data/processed/pacientes.json`, `exames.json` | prontuários anonimizados (contratos `Patient` e `Exam`) |
+| `data/processed/sft/{train,val,test}.jsonl` | dataset SFT v1 (`SFTExample`), split por seção, paciente e modelo |
+| `data/processed/curadoria.json`, `anonimizacao.md`, `amostra-revisao.md` | evidências de curadoria e anonimização (R3) |
+| `data/hospital.db` | SQLite de prontuários e exames (gerado, fora do git) |
+
+> Conteúdo médico **para uso acadêmico**: os protocolos resumem diretrizes públicas e não substituem um protocolo
+> institucional nem a avaliação médica.
 
 ## Piloto QLoRA da S1
 
@@ -86,7 +109,7 @@ src/medassist/
   assistant/       LLM, RAG, tools de prontuário                 D · Rodrigo
   safety/          guardrails, audit log                         D · Rodrigo
   cli.py
-data/  synthetic/ processed/
+data/  protocolos/ synthetic/ processed/ hospital.db
 notebooks/  reports/  specs/  docs/adr/  tests/unit/  tests/integration/
 ```
 

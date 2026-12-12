@@ -1,0 +1,634 @@
+# Modelos de laudo, receita e procedimento do hospital (spec 01). Escritos à mão.
+# O assistente só FORMATA o que o médico informou no input: nunca escolhe achado, conclusão,
+# medicamento ou dose. Cada caso vira um exemplo SFT: input = "campo: valor" por linha;
+# output = modelo preenchido. Todo documento termina como rascunho que exige assinatura.
+
+# ------------------------------------------------------------------ laudos (10)
+
+- id: modelo-laudo-ecg
+  origem: laudo
+  instrucao: Preencha o modelo de laudo de eletrocardiograma com os dados informados.
+  modelo: |-
+    LAUDO DE ELETROCARDIOGRAMA
+    Ritmo: {ritmo}
+    Frequência cardíaca: {fc}
+    Eixo: {eixo}
+    Achados: {achados}
+    Conclusão: {conclusao}
+  casos:
+    - ritmo: "sinusal"
+      fc: "78 bpm"
+      eixo: "normal"
+      achados: "sem alterações de repolarização"
+      conclusao: "eletrocardiograma dentro dos limites da normalidade"
+    - ritmo: "fibrilação atrial"
+      fc: "112 bpm"
+      eixo: "desviado para a esquerda"
+      achados: "resposta ventricular elevada e ausência de onda P"
+      conclusao: "fibrilação atrial com resposta ventricular elevada"
+
+- id: modelo-laudo-rx-torax
+  origem: laudo
+  instrucao: Redija o laudo de radiografia de tórax no modelo do hospital.
+  modelo: |-
+    LAUDO DE RADIOGRAFIA DE TÓRAX
+    Incidências: {incidencias}
+    Parênquima pulmonar: {parenquima}
+    Seios costofrênicos: {seios}
+    Área cardíaca: {area_cardiaca}
+    Impressão: {impressao}
+  casos:
+    - incidencias: "PA e perfil"
+      parenquima: "consolidação em lobo inferior direito"
+      seios: "livres"
+      area_cardiaca: "normal"
+      impressao: "consolidação em base direita compatível com processo infeccioso"
+    - incidencias: "AP no leito"
+      parenquima: "infiltrado intersticial bilateral"
+      seios: "velamento bilateral"
+      area_cardiaca: "aumentada"
+      impressao: "sinais de congestão pulmonar com derrame pleural bilateral"
+
+- id: modelo-laudo-tc-cranio
+  origem: laudo
+  instrucao: Preencha o laudo de tomografia de crânio sem contraste.
+  modelo: |-
+    LAUDO DE TOMOGRAFIA DE CRÂNIO SEM CONTRASTE
+    Indicação: {indicacao}
+    Parênquima: {parenquima}
+    Sistema ventricular: {ventriculos}
+    Sangramento: {sangramento}
+    Impressão: {impressao}
+  casos:
+    - indicacao: "déficit motor súbito à direita"
+      parenquima: "sem áreas hipodensas definidas"
+      ventriculos: "de dimensões normais"
+      sangramento: "ausente"
+      impressao: "sem sinais de hemorragia intracraniana"
+    - indicacao: "cefaleia súbita e rebaixamento"
+      parenquima: "hematoma em núcleos da base à direita"
+      ventriculos: "compressão do ventrículo lateral direito"
+      sangramento: "presente"
+      impressao: "hemorragia intraparenquimatosa com efeito de massa"
+
+- id: modelo-laudo-us-abdome
+  origem: laudo
+  instrucao: Redija o laudo de ultrassonografia de abdome total com os achados abaixo.
+  modelo: |-
+    LAUDO DE ULTRASSONOGRAFIA DE ABDOME TOTAL
+    Fígado: {figado}
+    Vesícula biliar: {vesicula}
+    Rins: {rins}
+    Líquido livre: {liquido}
+    Impressão: {impressao}
+  casos:
+    - figado: "dimensões e ecotextura normais"
+      vesicula: "sem cálculos"
+      rins: "tópicos e sem hidronefrose"
+      liquido: "ausente"
+      impressao: "exame sem alterações"
+    - figado: "reduzido com contornos irregulares"
+      vesicula: "paredes espessadas"
+      rins: "sem alterações"
+      liquido: "ascite moderada"
+      impressao: "hepatopatia crônica com ascite moderada"
+
+- id: modelo-laudo-ecocardiograma
+  origem: laudo
+  instrucao: Preencha o modelo de laudo de ecocardiograma transtorácico.
+  modelo: |-
+    LAUDO DE ECOCARDIOGRAMA TRANSTORÁCICO
+    Fração de ejeção do ventrículo esquerdo: {fe}
+    Função do ventrículo direito: {vd}
+    Valvas: {valvas}
+    Pericárdio: {pericardio}
+    Conclusão: {conclusao}
+  casos:
+    - fe: "62%"
+      vd: "preservada"
+      valvas: "sem alterações significativas"
+      pericardio: "sem derrame"
+      conclusao: "função sistólica biventricular preservada"
+    - fe: "30%"
+      vd: "reduzida"
+      valvas: "insuficiência mitral moderada"
+      pericardio: "sem derrame"
+      conclusao: "disfunção sistólica importante do ventrículo esquerdo"
+
+- id: modelo-laudo-endoscopia
+  origem: laudo
+  instrucao: Redija o laudo de endoscopia digestiva alta no modelo do hospital.
+  modelo: |-
+    LAUDO DE ENDOSCOPIA DIGESTIVA ALTA
+    Esôfago: {esofago}
+    Estômago: {estomago}
+    Duodeno: {duodeno}
+    Procedimentos realizados: {procedimentos}
+    Conclusão: {conclusao}
+  casos:
+    - esofago: "sem alterações"
+      estomago: "úlcera em antro com vaso visível"
+      duodeno: "sem alterações"
+      procedimentos: "terapia endoscópica combinada"
+      conclusao: "úlcera gástrica Forrest IIa tratada"
+    - esofago: "varizes de grosso calibre com sinais vermelhos"
+      estomago: "gastropatia hipertensiva"
+      duodeno: "sem alterações"
+      procedimentos: "ligadura elástica"
+      conclusao: "varizes esofágicas de grosso calibre tratadas com ligadura"
+
+- id: modelo-laudo-espirometria
+  origem: laudo
+  instrucao: Preencha o laudo de espirometria com os valores informados.
+  modelo: |-
+    LAUDO DE ESPIROMETRIA
+    VEF1: {vef1}
+    CVF: {cvf}
+    Relação VEF1/CVF: {relacao}
+    Resposta ao broncodilatador: {resposta}
+    Conclusão: {conclusao}
+  casos:
+    - vef1: "52% do previsto"
+      cvf: "81% do previsto"
+      relacao: "0,55"
+      resposta: "ausente"
+      conclusao: "distúrbio ventilatório obstrutivo moderado sem resposta ao broncodilatador"
+    - vef1: "68% do previsto"
+      cvf: "90% do previsto"
+      relacao: "0,64"
+      resposta: "significativa"
+      conclusao: "distúrbio ventilatório obstrutivo leve com resposta ao broncodilatador"
+
+- id: modelo-laudo-us-vias-urinarias
+  origem: laudo
+  instrucao: Redija o laudo de ultrassonografia de vias urinárias.
+  modelo: |-
+    LAUDO DE ULTRASSONOGRAFIA DE VIAS URINÁRIAS
+    Rim direito: {rim_direito}
+    Rim esquerdo: {rim_esquerdo}
+    Bexiga: {bexiga}
+    Impressão: {impressao}
+  casos:
+    - rim_direito: "dimensões normais"
+      rim_esquerdo: "dimensões normais"
+      bexiga: "de paredes finas"
+      impressao: "sem sinais de obstrução"
+    - rim_direito: "hidronefrose moderada"
+      rim_esquerdo: "hidronefrose moderada"
+      bexiga: "distendida com resíduo elevado"
+      impressao: "hidronefrose bilateral por provável obstrução infravesical"
+
+- id: modelo-laudo-doppler-venoso
+  origem: laudo
+  instrucao: Preencha o laudo de doppler venoso de membros inferiores.
+  modelo: |-
+    LAUDO DE DOPPLER VENOSO DE MEMBROS INFERIORES
+    Membro examinado: {membro}
+    Sistema venoso profundo: {profundo}
+    Sistema venoso superficial: {superficial}
+    Conclusão: {conclusao}
+  casos:
+    - membro: "inferior esquerdo"
+      profundo: "trombo oclusivo em veia poplítea e femoral"
+      superficial: "sem alterações"
+      conclusao: "trombose venosa profunda femoropoplítea à esquerda"
+    - membro: "inferiores bilateralmente"
+      profundo: "pérvio e compressível"
+      superficial: "sem alterações"
+      conclusao: "sem sinais de trombose venosa"
+
+- id: modelo-laudo-tc-torax
+  origem: laudo
+  instrucao: Redija o laudo de angiotomografia de tórax no modelo do hospital.
+  modelo: |-
+    LAUDO DE ANGIOTOMOGRAFIA DE TÓRAX
+    Indicação: {indicacao}
+    Artérias pulmonares: {arterias}
+    Parênquima: {parenquima}
+    Câmaras cardíacas: {camaras}
+    Impressão: {impressao}
+  casos:
+    - indicacao: "dispneia súbita"
+      arterias: "falhas de enchimento em ramos lobares bilaterais"
+      parenquima: "pequeno infarto pulmonar em base direita"
+      camaras: "relação VD/VE aumentada"
+      impressao: "tromboembolismo pulmonar bilateral com sinais de sobrecarga do VD"
+    - indicacao: "dor pleurítica"
+      arterias: "sem falhas de enchimento"
+      parenquima: "sem alterações"
+      camaras: "normais"
+      impressao: "sem sinais de tromboembolismo pulmonar"
+
+# ------------------------------------------------------------------ receitas (8)
+
+- id: modelo-receita-simples
+  origem: receita
+  instrucao: Formate a receita simples com os itens definidos pelo médico.
+  modelo: |-
+    RECEITA SIMPLES
+    Uso: {uso}
+    1. {item1}
+    2. {item2}
+    Orientações: {orientacoes}
+  casos:
+    - uso: "oral"
+      item1: "dipirona 500 mg — tomar 1 comprimido de 6/6 horas se dor ou febre"
+      item2: "omeprazol 20 mg — tomar 1 cápsula em jejum por 14 dias"
+      orientacoes: "retornar se febre persistir por mais de 48 horas"
+    - uso: "oral"
+      item1: "paracetamol 750 mg — tomar 1 comprimido de 8/8 horas se dor"
+      item2: "loratadina 10 mg — tomar 1 comprimido ao dia por 5 dias"
+      orientacoes: "evitar o alimento que causou a reação"
+
+- id: modelo-receita-antimicrobiano
+  origem: receita
+  instrucao: Formate a receita de antimicrobiano (2 vias, retenção) com os dados informados pelo médico.
+  modelo: |-
+    RECEITA DE ANTIMICROBIANO (2 VIAS — RETENÇÃO DA 2ª VIA NA FARMÁCIA)
+    Medicamento: {medicamento}
+    Posologia: {posologia}
+    Duração: {duracao}
+    Diagnóstico informado pelo médico: {diagnostico}
+  casos:
+    - medicamento: "amoxicilina com clavulanato 875/125 mg"
+      posologia: "1 comprimido via oral de 12/12 horas"
+      duracao: "7 dias"
+      diagnostico: "pneumonia adquirida na comunidade"
+    - medicamento: "nitrofurantoína 100 mg"
+      posologia: "1 cápsula via oral de 6/6 horas"
+      duracao: "5 dias"
+      diagnostico: "cistite não complicada"
+
+- id: modelo-receita-controle-especial
+  origem: receita
+  instrucao: Formate a receita de controle especial com o medicamento definido pelo médico.
+  modelo: |-
+    RECEITA DE CONTROLE ESPECIAL (2 VIAS)
+    Medicamento: {medicamento}
+    Quantidade: {quantidade}
+    Posologia: {posologia}
+    Observação: {observacao}
+  casos:
+    - medicamento: "tramadol 50 mg"
+      quantidade: "10 cápsulas (dez)"
+      posologia: "1 cápsula via oral de 8/8 horas se dor intensa"
+      observacao: "não associar a álcool ou sedativos"
+    - medicamento: "clonazepam 0,5 mg"
+      quantidade: "30 comprimidos (trinta)"
+      posologia: "1 comprimido via oral à noite"
+      observacao: "pode causar sonolência; não dirigir"
+
+- id: modelo-receita-uso-continuo
+  origem: receita
+  instrucao: Formate a receita de uso contínuo para a alta com os itens definidos pelo médico.
+  modelo: |-
+    RECEITA DE USO CONTÍNUO
+    1. {item1}
+    2. {item2}
+    3. {item3}
+    Validade: {validade}
+  casos:
+    - item1: "losartana 50 mg — 1 comprimido via oral de 12/12 horas"
+      item2: "anlodipino 5 mg — 1 comprimido via oral ao dia"
+      item3: "hidroclorotiazida 25 mg — 1 comprimido via oral pela manhã"
+      validade: "6 meses"
+    - item1: "metformina 850 mg — 1 comprimido via oral após almoço e jantar"
+      item2: "sinvastatina 20 mg — 1 comprimido via oral à noite"
+      item3: "ácido acetilsalicílico 100 mg — 1 comprimido via oral após o almoço"
+      validade: "6 meses"
+
+- id: modelo-receita-inalatorio
+  origem: receita
+  instrucao: Formate a receita de inalatórios com a orientação de técnica.
+  modelo: |-
+    RECEITA — MEDICAMENTOS INALATÓRIOS
+    1. {item1}
+    2. {item2}
+    Técnica: {tecnica}
+  casos:
+    - item1: "formoterol com budesonida 6/200 mcg — 1 inalação de 12/12 horas"
+      item2: "salbutamol 100 mcg — 2 jatos se falta de ar, até 4 vezes ao dia"
+      tecnica: "usar espaçador e enxaguar a boca após o corticoide"
+    - item1: "tiotrópio 2,5 mcg — 2 inalações uma vez ao dia"
+      item2: "salbutamol 100 mcg — 2 jatos se falta de ar"
+      tecnica: "expirar antes de inalar e segurar a respiração por 10 segundos"
+
+- id: modelo-receita-insulina
+  origem: receita
+  instrucao: Formate a receita de insulina com o esquema definido pelo médico.
+  modelo: |-
+    RECEITA DE INSULINA
+    Insulina basal: {basal}
+    Insulina de correção: {correcao}
+    Monitorização: {monitorizacao}
+    Sinais de alerta: {alerta}
+  casos:
+    - basal: "insulina NPH 20 UI subcutânea pela manhã e 10 UI à noite"
+      correcao: "insulina regular conforme tabela entregue pelo médico"
+      monitorizacao: "glicemia capilar antes das refeições"
+      alerta: "glicemia abaixo de 70 mg/dL — seguir orientação de hipoglicemia"
+    - basal: "insulina glargina 18 UI subcutânea uma vez ao dia"
+      correcao: "insulina lispro conforme contagem de carboidratos"
+      monitorizacao: "glicemia capilar 4 vezes ao dia"
+      alerta: "náuseas, vômitos ou glicemia acima de 300 mg/dL — procurar o pronto-socorro"
+
+- id: modelo-receita-anticoagulante
+  origem: receita
+  instrucao: Formate a receita de anticoagulante com as orientações de segurança.
+  modelo: |-
+    RECEITA DE ANTICOAGULANTE
+    Medicamento: {medicamento}
+    Posologia: {posologia}
+    Duração: {duracao}
+    Orientações: {orientacoes}
+  casos:
+    - medicamento: "rivaroxabana 15 mg"
+      posologia: "1 comprimido via oral de 12/12 horas com alimento por 21 dias"
+      duracao: "reavaliação em consulta após 3 meses"
+      orientacoes: "procurar atendimento se sangramento; não usar anti-inflamatórios"
+    - medicamento: "varfarina 5 mg"
+      posologia: "conforme tabela de dose ajustada pelo RNI"
+      duracao: "uso contínuo"
+      orientacoes: "controle de RNI semanal no início; evitar mudanças bruscas na dieta"
+
+- id: modelo-receita-alta
+  origem: receita
+  instrucao: Formate a receita de alta com os medicamentos e o retorno definidos pelo médico.
+  modelo: |-
+    RECEITA DE ALTA HOSPITALAR
+    Medicamentos: {medicamentos}
+    Suspensos: {suspensos}
+    Retorno: {retorno}
+  casos:
+    - medicamentos: "furosemida 40 mg — 1 comprimido via oral pela manhã; carvedilol 6,25 mg — 1 comprimido via oral de 12/12 horas"
+      suspensos: "ibuprofeno"
+      retorno: "cardiologia em até 14 dias com peso diário anotado"
+    - medicamentos: "prednisona 40 mg — 1 comprimido via oral ao dia por 5 dias"
+      suspensos: "nenhum"
+      retorno: "pneumologia em até 7 dias"
+
+# ------------------------------------------------------------------ procedimentos (12)
+
+- id: modelo-procedimento-cvc
+  origem: procedimento
+  instrucao: Registre o procedimento de acesso venoso central no modelo do hospital.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — ACESSO VENOSO CENTRAL
+    Indicação: {indicacao}
+    Sítio: {sitio}
+    Técnica: {tecnica}
+    Intercorrências: {intercorrencias}
+    Controle: {controle}
+  casos:
+    - indicacao: "uso de vasopressor"
+      sitio: "veia jugular interna direita"
+      tecnica: "Seldinger guiada por ultrassom com barreira máxima"
+      intercorrencias: "nenhuma"
+      controle: "radiografia de tórax com ponta em posição adequada"
+    - indicacao: "acesso periférico difícil"
+      sitio: "veia femoral esquerda"
+      tecnica: "Seldinger guiada por ultrassom"
+      intercorrencias: "punção arterial inadvertida com compressão eficaz"
+      controle: "aspiração de sangue venoso nas três vias"
+
+- id: modelo-procedimento-sondagem-vesical
+  origem: procedimento
+  instrucao: Registre a sondagem vesical de demora com os dados informados.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — SONDAGEM VESICAL DE DEMORA
+    Indicação: {indicacao}
+    Calibre: {calibre}
+    Débito inicial: {debito}
+    Aspecto da urina: {aspecto}
+    Intercorrências: {intercorrencias}
+  casos:
+    - indicacao: "controle rigoroso de diurese na sepse"
+      calibre: "16 Fr"
+      debito: "150 mL"
+      aspecto: "concentrada"
+      intercorrencias: "nenhuma"
+    - indicacao: "retenção urinária aguda"
+      calibre: "18 Fr"
+      debito: "900 mL"
+      aspecto: "clara"
+      intercorrencias: "nenhuma"
+
+- id: modelo-procedimento-intubacao
+  origem: procedimento
+  instrucao: Registre a intubação orotraqueal no modelo do hospital.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — INTUBAÇÃO OROTRAQUEAL
+    Indicação: {indicacao}
+    Técnica: {tecnica}
+    Tubo: {tubo}
+    Tentativas: {tentativas}
+    Confirmação: {confirmacao}
+  casos:
+    - indicacao: "insuficiência respiratória com falha da ventilação não invasiva"
+      tecnica: "sequência rápida com videolaringoscópio"
+      tubo: "7,5 fixado a 22 cm da rima labial"
+      tentativas: "1"
+      confirmacao: "capnografia com curva adequada e ausculta simétrica"
+    - indicacao: "rebaixamento do nível de consciência"
+      tecnica: "sequência rápida com laringoscopia direta"
+      tubo: "8,0 fixado a 23 cm da rima labial"
+      tentativas: "2"
+      confirmacao: "capnografia e radiografia de tórax"
+
+- id: modelo-procedimento-puncao-lombar
+  origem: procedimento
+  instrucao: Registre a punção lombar com os dados informados.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — PUNÇÃO LOMBAR
+    Indicação: {indicacao}
+    Nível: {nivel}
+    Pressão de abertura: {pressao}
+    Aspecto do líquor: {aspecto}
+    Amostras enviadas: {amostras}
+  casos:
+    - indicacao: "suspeita de meningite"
+      nivel: "L3-L4"
+      pressao: "28 cmH2O"
+      aspecto: "turvo"
+      amostras: "citologia, bioquímica, Gram e cultura"
+    - indicacao: "cefaleia súbita com tomografia normal"
+      nivel: "L4-L5"
+      pressao: "15 cmH2O"
+      aspecto: "límpido e incolor"
+      amostras: "citologia, bioquímica e pesquisa de xantocromia"
+
+- id: modelo-procedimento-paracentese
+  origem: procedimento
+  instrucao: Registre a paracentese no modelo do hospital.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — PARACENTESE
+    Indicação: {indicacao}
+    Local: {local}
+    Volume drenado: {volume}
+    Aspecto: {aspecto}
+    Amostras enviadas: {amostras}
+  casos:
+    - indicacao: "ascite com febre em cirrótico"
+      local: "fossa ilíaca esquerda guiada por ultrassom"
+      volume: "50 mL diagnóstico"
+      aspecto: "turvo"
+      amostras: "citologia, albumina e cultura"
+    - indicacao: "ascite tensa com desconforto respiratório"
+      local: "fossa ilíaca esquerda"
+      volume: "5 litros"
+      aspecto: "citrino"
+      amostras: "citologia e albumina"
+
+- id: modelo-procedimento-toracocentese
+  origem: procedimento
+  instrucao: Registre a toracocentese com os dados informados.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — TORACOCENTESE
+    Indicação: {indicacao}
+    Lado: {lado}
+    Volume drenado: {volume}
+    Aspecto: {aspecto}
+    Controle: {controle}
+  casos:
+    - indicacao: "derrame pleural volumoso com dispneia"
+      lado: "direito"
+      volume: "1.200 mL"
+      aspecto: "citrino"
+      controle: "radiografia de tórax sem pneumotórax"
+    - indicacao: "derrame pleural com suspeita de empiema"
+      lado: "esquerdo"
+      volume: "300 mL diagnóstico"
+      aspecto: "purulento"
+      controle: "ultrassom sem pneumotórax"
+
+- id: modelo-procedimento-dreno-torax
+  origem: procedimento
+  instrucao: Registre a drenagem de tórax no modelo do hospital.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — DRENAGEM TORÁCICA
+    Indicação: {indicacao}
+    Local: {local}
+    Dreno: {dreno}
+    Débito inicial: {debito}
+    Controle: {controle}
+  casos:
+    - indicacao: "pneumotórax espontâneo volumoso"
+      local: "5º espaço intercostal na linha axilar média direita"
+      dreno: "28 Fr em selo d'água"
+      debito: "ar sem líquido"
+      controle: "radiografia com expansão pulmonar"
+    - indicacao: "empiema pleural"
+      local: "5º espaço intercostal na linha axilar média esquerda"
+      dreno: "32 Fr em selo d'água"
+      debito: "400 mL de líquido purulento"
+      controle: "radiografia com dreno bem posicionado"
+
+- id: modelo-procedimento-cardioversao
+  origem: procedimento
+  instrucao: Registre a cardioversão elétrica com os dados informados.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — CARDIOVERSÃO ELÉTRICA
+    Indicação: {indicacao}
+    Ritmo prévio: {ritmo_previo}
+    Sedação: {sedacao}
+    Choques: {choques}
+    Ritmo final: {ritmo_final}
+  casos:
+    - indicacao: "taquiarritmia com instabilidade hemodinâmica"
+      ritmo_previo: "fibrilação atrial com alta resposta"
+      sedacao: "realizada pela anestesia"
+      choques: "1 choque sincronizado de 200 J"
+      ritmo_final: "sinusal"
+    - indicacao: "flutter atrial com hipotensão"
+      ritmo_previo: "flutter atrial 2:1"
+      sedacao: "realizada pela anestesia"
+      choques: "1 choque sincronizado de 100 J"
+      ritmo_final: "sinusal"
+
+- id: modelo-procedimento-sutura
+  origem: procedimento
+  instrucao: Registre a sutura de ferimento no modelo do hospital.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — SUTURA DE FERIMENTO
+    Local e extensão: {local}
+    Limpeza: {limpeza}
+    Pontos: {pontos}
+    Profilaxia antitetânica: {tetano}
+    Retirada dos pontos: {retirada}
+  casos:
+    - local: "ferimento corto-contuso de 4 cm em antebraço esquerdo"
+      limpeza: "irrigação com soro fisiológico"
+      pontos: "5 pontos simples com fio mononylon 4-0"
+      tetano: "vacinação em dia"
+      retirada: "em 10 dias"
+    - local: "ferimento de 2 cm em supercílio direito"
+      limpeza: "irrigação com soro fisiológico"
+      pontos: "3 pontos simples com fio mononylon 5-0"
+      tetano: "reforço indicado pelo médico"
+      retirada: "em 5 dias"
+
+- id: modelo-procedimento-sonda-nasogastrica
+  origem: procedimento
+  instrucao: Registre a passagem de sonda nasogástrica com os dados informados.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — SONDA NASOGÁSTRICA
+    Indicação: {indicacao}
+    Calibre: {calibre}
+    Fixação: {fixacao}
+    Confirmação: {confirmacao}
+    Débito: {debito}
+  casos:
+    - indicacao: "descompressão gástrica por obstrução intestinal"
+      calibre: "18 Fr"
+      fixacao: "60 cm na asa do nariz"
+      confirmacao: "aspiração de conteúdo gástrico e radiografia"
+      debito: "600 mL de conteúdo bilioso"
+    - indicacao: "lavagem e monitorização na hemorragia digestiva"
+      calibre: "18 Fr"
+      fixacao: "58 cm na asa do nariz"
+      confirmacao: "aspiração de conteúdo gástrico"
+      debito: "200 mL em borra de café"
+
+- id: modelo-procedimento-transfusao
+  origem: procedimento
+  instrucao: Registre a transfusão de hemocomponente no modelo do hospital.
+  modelo: |-
+    REGISTRO DE TRANSFUSÃO
+    Hemocomponente: {hemocomponente}
+    Indicação: {indicacao}
+    Conferência: {conferencia}
+    Reações: {reacoes}
+    Controle pós-transfusional: {controle}
+  casos:
+    - hemocomponente: "concentrado de hemácias (1 unidade)"
+      indicacao: "hemoglobina de 6,4 g/dL na hemorragia digestiva"
+      conferencia: "dupla checagem à beira do leito"
+      reacoes: "nenhuma"
+      controle: "hemoglobina de 7,6 g/dL após a transfusão"
+    - hemocomponente: "concentrado de hemácias (2 unidades)"
+      indicacao: "hemoglobina de 6,8 g/dL com sangramento ativo"
+      conferencia: "dupla checagem à beira do leito"
+      reacoes: "febre baixa na 2ª unidade"
+      controle: "transfusão interrompida e reação comunicada ao banco de sangue"
+
+- id: modelo-procedimento-gasometria
+  origem: procedimento
+  instrucao: Registre a coleta de gasometria arterial.
+  modelo: |-
+    REGISTRO DE PROCEDIMENTO — COLETA DE GASOMETRIA ARTERIAL
+    Indicação: {indicacao}
+    Sítio: {sitio}
+    Teste de Allen: {allen}
+    Oxigênio no momento da coleta: {oxigenio}
+    Intercorrências: {intercorrencias}
+  casos:
+    - indicacao: "exacerbação de DPOC com sonolência"
+      sitio: "artéria radial esquerda"
+      allen: "normal"
+      oxigenio: "cateter nasal a 2 L/min"
+      intercorrencias: "nenhuma"
+    - indicacao: "suspeita de cetoacidose"
+      sitio: "artéria radial direita"
+      allen: "normal"
+      oxigenio: "ar ambiente"
+      intercorrencias: "hematoma pequeno com compressão"

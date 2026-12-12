@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "exemplos_gerados": 691,
+  "exemplos_aceitos": 690,
+  "rejeitados_por_motivo": {
+    "longo_demais": 1
+  },
+  "exemplos_rejeitados": [
+    {
+      "motivo": "longo_demais",
+      "ref": "PAC-0004",
+      "pergunta": "Paciente PAC-0004 recebido: 56 anos, sexo M; queixa: febre há 2 dias, confusão mental e queda do estado geral; comorbidades: diabetes mellitus tipo 2, doença renal crônica estágio 3.\nExames pendentes: hemocultura (2 amostras), hemograma.\nResultados críticos: lactato (5,6 mmol/L), creatinina (3,4 mg/dL (basal 1,2 mg/dL)).\nSugira a conduta inicial segundo os protocolos do hospital, citando as fontes."
+    }
+  ],
+  "maior_exemplo_caracteres": 2556,
+  "por_split": {
+    "test": 71,
+    "train": 549,
+    "val": 70
+  },
+  "por_split_e_origem": {
+    "test": {
+      "faq": 55,
+      "laudo": 2,
+      "procedimento": 2,
+      "protocolo": 10,
+      "receita": 2
+    },
+    "train": {
+      "faq": 425,
+      "laudo": 16,
+      "procedimento": 20,
+      "protocolo": 76,
+      "receita": 12
+    },
+    "val": {
+      "faq": 54,
+      "laudo": 2,
+      "procedimento": 2,
+      "protocolo": 10,
+      "receita": 2
+    }
+  },
+  "refs_distintos_por_split": {
+    "train": 314,
+    "val": 41,
+    "test": 41
+  }
+}
