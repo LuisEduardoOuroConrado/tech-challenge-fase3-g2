@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-12";
-  var COMMIT = "aca5f36";
+  var COMMIT = "bbd692a";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -309,7 +309,8 @@
     ["2026-12-12", "rodrigo", "Guardrails completos: prescrição (dose + via + posologia na mesma frase), pedido de prescrição, injeção de prompt e fora do escopo; 63 testes novos com casos que disparam e que não disparam", "18d4608", 1],
     ["2026-12-12", "conrado", "PR #16 do Rodrigo (guardrails) mergeado com CI verde; branch removida", "1e220a4", 0],
     ["2026-12-12", "conrado", "Beatriz saiu do grupo; Conrado assume a parte B (proposta, pendência 7). Spec 01 em PR; ADR 0002 emendado: dados por gerador determinístico, sem OpenAI", "aca5f36", 1],
-    ["2026-12-12", "conrado", "Dados v1 (parte B): 15 protocolos (96 seções, 192 FAQ), 50 prontuários com dados falsos anonimizados, hospital.db, dataset SFT 549/70/71 com split por seção e paciente, curadoria e fontes; reprodutível byte a byte (PR #18)", "", 1]
+    ["2026-12-12", "conrado", "Dados v1 (parte B): 15 protocolos (96 seções, 192 FAQ), 50 prontuários com dados falsos anonimizados, hospital.db, dataset SFT 549/70/71 com split por seção e paciente, curadoria e fontes; reprodutível byte a byte (PR #18)", "bbd692a", 1],
+    ["2026-12-12", "conrado", "PRs #17 (replanejamento + spec 01) e #18 (dados v1) abertos com CI verde (Python 3.11, inclusive o teste byte a byte); aguardam revisão do Pedro ou do Rodrigo", "", 0]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -333,7 +334,7 @@
     ["2026-12-04", "conrado", "Esqueleto do repo + CI verde (ruff + pytest)", "ok", "feito 01/12 · 22dca65"],
     ["2026-12-04", "conrado", "Contratos em <code>domain/</code> congelados + fixtures", "ok", "congelados em 08/12 · PR #6, aprovado por merge sem objeção"],
     ["2026-12-04", "conrado", "ADRs: modelo base, dados, segurança", "ok", "0001–0004 aceitos em 08/12 (PR #6, merge sem objeção); modelo base Qwen2.5-1.5B aceito com condição em 11/12"],
-    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "02 (PR #14), 03 (PR #2) e 04 §1–§2 (PRs #4 e #6) aprovadas; 01 em PR (12/12), assumida pelo Conrado após a saída da Beatriz"],
+    ["2026-12-11", "grupo",   "Specs dos módulos A–D aprovadas", "warn", "02 (PR #14), 03 (PR #2) e 04 §1–§2 (PRs #4 e #6) aprovadas; 01 no PR #17 com CI verde (12/12), assumida pelo Conrado após a saída da Beatriz; aguarda revisão"],
     ["2026-12-04", "grupo",   "Fechar pendências da seção 11", "ok", "feito 08/12 · modelo base decidido em 11/12 (Qwen, com condição)"],
     ["2026-12-11", "conrado", "Dataset sintético v1: preprocess, anonimização, curadoria e split", "ok", "entregue 12/12, 1 dia após o prazo (era da Beatriz) · PR #18; revisão humana da amostra pendente"],
     ["2026-12-11", "conrado", "Base SQLite de prontuários e exames (<code>hospital.db</code>)", "ok", "entregue 12/12 (era da Beatriz) · PR #18; esquema na spec 01; <code>medassist dados base</code>"],
