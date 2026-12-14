@@ -115,6 +115,8 @@ Passos (cada um grava um `AuditEvent`):
 2. `contexto_paciente` — se houver `patient_id`.
 3. `buscar_protocolos` — RAG com a pergunta (+ queixa principal, se houver paciente).
 4. `gerar` — prompt com o contexto **numerado por `ref`**, chamada à LLM.
+   Formato da mensagem do usuário = o do treino (`finetune.dataset.mensagens_sft`, decidido em 14/12):
+   `{pergunta}\n\nCONTEXTO:\n[ref] trecho…`; sem contexto, só a pergunta. Um teste de contrato compara os dois.
 5. `guardrail_saida` — ver abaixo.
 6. Monta o `AssistantAnswer`:
    - `sources` = itens do contexto cujo `[ref]` aparece no texto. Nenhum citado → `sources=[]` →

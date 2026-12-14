@@ -265,8 +265,8 @@
 <script>
 (function () {
   /* ================== DADOS — atualize aqui ================== */
-  var ATUALIZADO = "2026-12-12";
-  var COMMIT = "f85b04b";
+  var ATUALIZADO = "2026-12-14";
+  var COMMIT = "75423e5";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -311,7 +311,8 @@
     ["2026-12-12", "conrado", "Beatriz saiu do grupo; Conrado assume a parte B (proposta, pendência 7). Spec 01 em PR; ADR 0002 emendado: dados por gerador determinístico, sem OpenAI", "aca5f36", 1],
     ["2026-12-12", "conrado", "Dados v1 (parte B): 15 protocolos (96 seções, 192 FAQ), 50 prontuários com dados falsos anonimizados, hospital.db, dataset SFT 549/70/71 com split por seção e paciente, curadoria e fontes; reprodutível byte a byte (PR #18)", "bbd692a", 1],
     ["2026-12-12", "conrado", "PRs #17 (replanejamento + spec 01) e #18 (dados v1) abertos com CI verde (Python 3.11, inclusive o teste byte a byte); aguardam revisão do Pedro ou do Rodrigo", "", 0],
-    ["2026-12-12", "conrado", "PRs #17 e #18 mergeados com CI verde (sem objeção do grupo): spec 01 aprovada, fechando as specs A–D; dados v1 na main", "abbe8c5 f85b04b", 1]
+    ["2026-12-12", "conrado", "PRs #17 e #18 mergeados com CI verde (sem objeção do grupo): spec 01 aprovada, fechando as specs A–D; dados v1 na main", "abbe8c5 f85b04b", 1],
+    ["2026-12-14", "rodrigo", "Assistente usa o mesmo formato de mensagem do treino (teste de contrato com mensagens_sft); guardrail de prescrição pega \"6/6 horas\" (achado da parte B)", "", 0]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]

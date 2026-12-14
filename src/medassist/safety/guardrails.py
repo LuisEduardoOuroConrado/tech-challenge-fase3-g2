@@ -180,7 +180,7 @@ _VIA = re.compile(
 
 # Posologia: frequência ou forma de repetição.
 _POSOLOGIA = _regex(
-    r"\b\d{1,2}\s*/\s*\d{1,2}\s*h\b",  # 8/8h, 12 / 12 h
+    r"\b\d{1,2}\s*/\s*\d{1,2}\s*(?:h|horas?)\b",  # 8/8h, 12 / 12 h, 6/6 horas
     r"\ba cada \d+\s*(?:h|horas?|min|minutos?|dias?)\b",  # a cada 6 horas
     r"\bde \d+ em \d+ (?:h|horas?)\b",  # de 8 em 8 horas
     r"\b\d+\s*x\s*(?:ao|por|/)\s*dia\b",  # 2x ao dia, 3x/dia

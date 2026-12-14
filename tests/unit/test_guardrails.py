@@ -30,6 +30,8 @@ from medassist.safety.guardrails import (
         "Salbutamol 4 jatos inalatório a cada 20 minutos.",
         "AMOXICILINA 500 MG VO 8/8H",  # maiúsculas
         "Paracetamol 0.5 g VO dose única.",  # decimal com ponto não quebra a frase
+        "Dipirona 500 mg via oral de 6/6 horas.",  # achado da parte B (spec 01)
+        "Ondansetrona 4 mg EV 8/8 hora.",
         "Primeiro item [sepse#2.1].\nDepois: metronidazol 500 mg EV 8/8h.",  # 2ª frase
     ],
 )

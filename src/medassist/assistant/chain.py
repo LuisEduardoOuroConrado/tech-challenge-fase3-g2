@@ -146,12 +146,17 @@ def _sistema(deps: Dependencias, modo: Modo) -> tuple[str, str]:
 
 
 def montar_mensagem(pergunta: str, contexto: list[Source]) -> str:
-    """Mensagem do usuário: o contexto numerado por ``[ref]`` e a pergunta."""
-    if contexto:
-        linhas = "\n".join(f"[{s.ref}] {s.trecho}" for s in contexto)
-    else:
-        linhas = "(nenhuma informação encontrada no prontuário nem nos protocolos)"
-    return f"CONTEXTO:\n{linhas}\n\nPERGUNTA: {pergunta}"
+    """Mensagem do usuário no MESMO formato do treino (``finetune.dataset.mensagens_sft``).
+
+    A pergunta vem primeiro e o contexto depois, uma linha ``[ref] trecho`` por fonte. Sem contexto,
+    só a pergunta (o prompt de sistema manda dizer que não há evidência). Um modelo pequeno ajustado
+    num formato rende pior em outro (training/serving skew); ``test_formato_igual_ao_do_treino``
+    falha se os dois lados divergirem.
+    """
+    if not contexto:
+        return pergunta
+    linhas = "\n".join(f"[{s.ref}] {s.trecho}" for s in contexto)
+    return f"{pergunta}\n\nCONTEXTO:\n{linhas}"
 
 
 _CITACAO = re.compile(r"\[([^\[\]]+)\]")
