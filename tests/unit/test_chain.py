@@ -58,7 +58,7 @@ def test_llm_recebe_prompt_de_sistema_e_contexto_numerado(montar):
     assert "[PAC-0001] 67 anos" in mensagem
     assert "[EXA-00003] creatinina: CRÍTICO" in mensagem
     assert "[sepse#2.1] Colher lactato" in mensagem
-    assert mensagem.endswith("PERGUNTA: Conduta na sepse?")
+    assert mensagem.startswith("Conduta na sepse?\n\nCONTEXTO:\n[PAC-0001]")
 
 
 def test_resposta_sem_citacao_sai_sem_evidencia(montar):
@@ -150,8 +150,38 @@ def test_fontes_citadas_aceita_varias_no_mesmo_colchete():
     assert invalidas == []
 
 
-def test_mensagem_sem_contexto_avisa_a_llm():
-    assert "nenhuma informação encontrada" in montar_mensagem("?", [])
+def test_mensagem_sem_contexto_e_so_a_pergunta():
+    assert montar_mensagem("Critérios de sepse?", []) == "Critérios de sepse?"
+
+
+@pytest.mark.parametrize(
+    "contexto",
+    [
+        [],
+        [SEPSE],
+        [Source(tipo="prontuario", ref="PAC-0001", trecho="67 anos"), SEPSE],
+    ],
+)
+def test_formato_igual_ao_do_treino(contexto):
+    """Contrato entre a parte D (inferência) e a parte C (treino): a mensagem do usuário é idêntica.
+
+    Se alguém mudar ``montar_mensagem`` ou ``mensagens_sft``, este teste falha antes do treino ou da
+    demo usarem formatos diferentes (training/serving skew).
+    """
+    from medassist.domain import SFTExample
+    from medassist.finetune.dataset import mensagens_sft
+
+    pergunta = "Quais os critérios para abrir o pacote de sepse?"
+    exemplo = SFTExample(
+        instruction=pergunta,
+        input="\n".join(f"[{s.ref}] {s.trecho}" for s in contexto),  # formato do dataset (spec 01)
+        output="Resposta [sepse#2.1].",
+        origem="faq",
+        ref="sepse#2.1",
+        split="train",
+    )
+    (_, usuario, _) = mensagens_sft(exemplo, sistema="sistema")
+    assert usuario["content"] == montar_mensagem(pergunta, contexto)
 
 
 # ---------------------------------------------------------------- guardrails no pipeline (S2)

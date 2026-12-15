@@ -38,7 +38,7 @@ def test_fake_responde_por_chave_e_registra_chamadas():
 
 
 def test_fake_sem_padrao_cita_o_contexto():
-    mensagem = "CONTEXTO:\n[PAC-0001] 67 anos\n[EXA-00003] creatinina\n[sepse#2.1] x\n\nPERGUNTA: ?"
+    mensagem = "Pergunta?\n\nCONTEXTO:\n[PAC-0001] 67 anos\n[EXA-00003] creatinina\n[sepse#2.1] x"
     texto = FakeLLM().invoke([HumanMessage(mensagem)]).content
     assert "[PAC-0001]" in texto and "[EXA-00003]" in texto
     assert "[sepse#2.1]" not in texto  # só as duas primeiras
