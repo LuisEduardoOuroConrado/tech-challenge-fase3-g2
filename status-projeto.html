@@ -265,8 +265,8 @@
 <script>
 (function () {
   /* ================== DADOS — atualize aqui ================== */
-  var ATUALIZADO = "2026-12-14";
-  var COMMIT = "75423e5";
+  var ATUALIZADO = "2026-12-15";
+  var COMMIT = "beea1db";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -312,7 +312,8 @@
     ["2026-12-12", "conrado", "Dados v1 (parte B): 15 protocolos (96 seções, 192 FAQ), 50 prontuários com dados falsos anonimizados, hospital.db, dataset SFT 549/70/71 com split por seção e paciente, curadoria e fontes; reprodutível byte a byte (PR #18)", "bbd692a", 1],
     ["2026-12-12", "conrado", "PRs #17 (replanejamento + spec 01) e #18 (dados v1) abertos com CI verde (Python 3.11, inclusive o teste byte a byte); aguardam revisão do Pedro ou do Rodrigo", "", 0],
     ["2026-12-12", "conrado", "PRs #17 e #18 mergeados com CI verde (sem objeção do grupo): spec 01 aprovada, fechando as specs A–D; dados v1 na main", "abbe8c5 f85b04b", 1],
-    ["2026-12-14", "rodrigo", "Assistente usa o mesmo formato de mensagem do treino (teste de contrato com mensagens_sft); guardrail de prescrição pega \"6/6 horas\" (achado da parte B)", "", 0]
+    ["2026-12-14", "rodrigo", "Assistente usa o mesmo formato de mensagem do treino (teste de contrato com mensagens_sft); guardrail de prescrição pega \"6/6 horas\" (achado da parte B)", "aa5d2a5", 1],
+    ["2026-12-15", "conrado", "PR #20 mergeado com CI verde; teste de artefatos do fine-tuning passa a ler o JSON em UTF-8 (falhava só no Windows)", "beea1db", 0]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -345,8 +346,8 @@
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
-    ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "11/12 · peças reais + CLI com FakeLLM; falta o modelo no Ollama (teste llm_real) e o hospital.db"],
-    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; protocolos e hospital.db prontos (PR #18): faltam BM25 e RepositorioSQLite; achado: regra de prescrição não pega '6/6 horas'"],
+    ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "11/12 · peças reais + CLI com FakeLLM; hospital.db pronto (PR #18); falta o modelo no Ollama (teste llm_real)"],
+    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; protocolos e hospital.db prontos (PR #18): faltam BM25 e RepositorioSQLite; '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
     ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "warn", "12/12 · fontes e conferência das faixas de alerta no PR #18; falta conferência por uma segunda pessoa"],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],

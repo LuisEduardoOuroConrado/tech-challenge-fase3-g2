@@ -30,7 +30,7 @@ def test_json_persiste_utf8_e_nao_destroi_anterior_com_nan(tmp_path):
     salvar_json(caminho, {"status": "não executado"})
     with pytest.raises(ValueError):
         salvar_json(caminho, {"loss": float("nan")})
-    assert json.loads(caminho.read_text()) == {"status": "não executado"}
+    assert json.loads(caminho.read_text(encoding="utf-8")) == {"status": "não executado"}
     assert not caminho.with_suffix(".json.tmp").exists()
 
 
