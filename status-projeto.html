@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-16";
-  var COMMIT = "18089bb";
+  var COMMIT = "9bf83f0";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -317,7 +317,8 @@
     ["2026-12-15", "rodrigo", "Busca BM25 nos 15 protocolos (ADR 0004): recall@4 = 0,99 nas 192 perguntas de FAQ, perguntas fora do domínio sem resultado e ranking reprodutível; regra de escopo passa a usar a busca real", "b8f637d", 1],
     ["2026-12-16", "conrado", "PR #22 (busca BM25) mergeado com CI verde; 279 testes na main; ADR 0004 registra a calibração do limiar", "4fbde69", 0],
     ["2026-12-16", "conrado", "Fluxo P0 nos dados reais: <code>medassist fluxo</code> lê os 50 pacientes da parte B e busca nos protocolos com BM25 (44 de 50 com protocolo); <code>--agora</code> fixa o relógio da demo; <code>requirements.lock</code> para Python 3.11, conferido por um job novo do CI", "9a854eb", 1],
-    ["2026-12-16", "conrado", "Amostra de 40 exemplos do dataset revisada (pré-revisão por IA + revisão do Conrado): 32 ok, 8 com problema; achados A–D (resumos sem sinais vitais, corte na 1ª frase, palavra fora do contexto, exames pouco variados) → v1.1; pré-conferência das fontes aponta 4 pontos para a segunda pessoa", "", 1],
+    ["2026-12-16", "conrado", "Amostra de 40 exemplos do dataset revisada (pré-revisão por IA + revisão do Conrado): 32 ok, 8 com problema; achados A–D (resumos sem sinais vitais, corte na 1ª frase, palavra fora do contexto, exames pouco variados) → v1.1; pré-conferência das fontes aponta 4 pontos para a segunda pessoa", "8cc7a99", 1],
+    ["2026-12-16", "conrado", "Documentos com a situação atualizada: planejamento sai de rascunho (pendências 1 e 7 fechadas, resta quem edita o vídeo), spec 01 aprovada no cabeçalho e no índice, README no status da S2", "", 0],
     ["2026-12-16", "conrado", "Dataset v1.1 em PR (aguarda o Pedro): resumos citam sinais vitais fora da faixa, conduta com a seção inteira do protocolo, 2 FAQs sem palavra fora do contexto; mesmas contagens 549/70/71", "", 1]
   ];
 
@@ -370,7 +371,7 @@
   var REQ = [
     ["Fine-tuning", "R1", "Fine-tuning de uma LLM", "finetune/ + notebooks/01_finetune_colab.ipynb (QLoRA)", "warn", "11/12 · Qwen e Llama QLoRA executados na T4 com loss finita; fixtures técnicas, sem qualidade clínica demonstrada; treino no dataset v1 pendente S2"],
     ["Fine-tuning", "R2", "Dados: protocolos, FAQ de médicos, laudos/receitas", "data/protocolos/ + data/synthetic/", "ok", "12/12 · 15 protocolos, 192 FAQ, 30 modelos de documento"],
-    ["Fine-tuning", "R3", "Preprocessing, anonimização e curadoria", "data_pipeline/", "warn", "16/12 · pipeline pronto; amostra revisada (32/40 ok) e correções A–C planejadas como v1.1"],
+    ["Fine-tuning", "R3", "Preprocessing, anonimização e curadoria", "data_pipeline/", "warn", "16/12 · pipeline pronto; amostra revisada (32/40 ok); correções A–C no PR #26 (v1.1)"],
     ["LangChain", "R4", "Pipeline integrando a LLM customizada", "assistant/llm.py (Ollama/HF)", "warn", "11/12 · FakeLLM; Ollama aguarda o adapter"],
     ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "warn", "12/12 · hospital.db pronto; falta o RepositorioSQLite (parte D)"],
     ["LangChain", "R6", "Respostas com dados atualizados do paciente", "tools de prontuário + RAG", "todo", ""],
@@ -386,7 +387,7 @@
   ];
 
   var PEND = [
-    ["Parte B após a saída da Beatriz: Conrado assume dados, prontuários, fontes e roteiro; edição do vídeo com Pedro ou Rodrigo (pendência 7)", "Grupo", "confirmar no PR da spec 01"]
+    ["Quem edita o vídeo (pendência 7): Pedro ou Rodrigo, quem tiver mais folga na S4; a parte B com o Conrado foi confirmada pelo merge do PR #17", "Grupo", "decidir até 11/01"]
   ];
 
   var RISCOS = [
