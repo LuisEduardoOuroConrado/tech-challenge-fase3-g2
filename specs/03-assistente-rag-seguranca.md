@@ -93,6 +93,11 @@ def indexar_protocolos(pasta: Path) -> BuscadorProtocolos
 - Cada protocolo é um Markdown dividido por seção (`##`/`###`); o pedaço indexado é a seção, e o `ref` é
   `"<protocolo>#<número da seção>"`, para o médico achar o trecho exato.
 - Só devolve seções com pontuação acima de um limiar; nada relevante → lista vazia (vira "sem evidência").
+  Implementado em 15/12: uma seção é relevante se casa **2+ termos** da pergunta, ou **1 termo que nomeia o
+  protocolo** ("sepse", "asma"), e tem score ≥ 2,0. Motivo medido: perguntas fora do domínio casam 1 palavra
+  genérica ("tempo", "time") com score igual ao de perguntas clínicas, então só o limiar de score não separa
+  os dois casos. Nas 192 perguntas de FAQ dos protocolos: recall@1 = 0,86 e recall@4 = 0,99 (otimista: as
+  perguntas saem do texto da seção; sinônimos como "falta de ar" × "dispneia" não casam — experimento A4).
 - **Implementação: BM25 próprio no P0** (pendência 3, decidida em 08/12 — [ADR 0004](../docs/adr/0004-busca-bm25-protocolos.md)).
 
 ### `assistant/chain.py` — pipeline do chat (R4, R6)
@@ -221,7 +226,7 @@ S2 (18/12):
 - [x] Resposta bloqueada → texto de reserva, `bloqueado_por_guardrail` preenchido e `decision` no log.
 - [x] Paciente inexistente (PAC-9999) → recusa, sem chamar a LLM.
 - [ ] `RepositorioSQLite` passa nos mesmos testes do `RepositorioMemoria` (contra a base da parte B).
-- [ ] `indexar_protocolos` devolve a seção certa para perguntas de exemplo (ex.: "critérios de sepse" →
+- [x] `indexar_protocolos` devolve a seção certa para perguntas de exemplo (ex.: "critérios de sepse" →
       `sepse#…`) e lista vazia para pergunta fora do domínio.
 - [ ] `responder()` de ponta a ponta com o modelo real no Ollama (`pytest -m llm_real`).
 - [ ] Nenhum teste fora de `llm_real` depende de rede, Ollama ou GPU.
