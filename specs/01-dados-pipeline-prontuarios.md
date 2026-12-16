@@ -164,8 +164,11 @@ O `RepositorioSQLite` da parte D lê este esquema com SQL parametrizado.
 - [x] Nenhum grupo de origem aparece em dois splits; `test` tem exemplos de todas as origens.
 - [x] Rodar o pipeline duas vezes gera os mesmos bytes, e os arquivos versionados batem com o gerador; o teste
       roda no CI, sem rede nem modelo.
-- [ ] Amostra de 40 exemplos (`amostra-revisao.md`) revisada por uma pessoa, com o resultado registrado.
-- [ ] Conferência das referências de `docs/fontes-protocolos.md` por uma segunda pessoa.
+- [x] Amostra de 40 exemplos (`amostra-revisao.md`) revisada por uma pessoa, com o resultado registrado:
+      [`docs/revisao-dados-v1.md`](../docs/revisao-dados-v1.md) (16/12, Luis Conrado, sobre pré-revisão por IA) —
+      32 ok, 8 com problema; achados sistemáticos A–D, correção A–C como v1.1.
+- [ ] Conferência das referências de `docs/fontes-protocolos.md` por uma segunda pessoa. Pré-conferência por IA
+      em [`docs/revisao-dados-v1.md`](../docs/revisao-dados-v1.md) §2: 4 pontos a confirmar.
 
 ## Resultado da v1 (12/12)
 

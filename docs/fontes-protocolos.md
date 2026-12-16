@@ -7,7 +7,8 @@ um protocolo institucional revisado por especialistas.
 
 **Situação da conferência:** as referências abaixo são as diretrizes que embasaram cada protocolo. A conferência
 item a item do texto contra a fonte ainda **não foi feita por uma segunda pessoa**; ela fica registrada aqui
-quando for feita.
+quando for feita. Uma pré-conferência por IA (16/12) apontou 4 pontos a confirmar na fonte original
+(cetoacidose, dor torácica §2.1 e §3.1, hipercalemia): [`revisao-dados-v1.md`](revisao-dados-v1.md) §2.
 
 | Protocolo | Diretrizes de referência |
 |-----------|--------------------------|
