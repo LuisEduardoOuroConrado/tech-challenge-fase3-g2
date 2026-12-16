@@ -5,7 +5,7 @@ o que devolve e como saber que está pronto. Copie [`_modelo.md`](_modelo.md).
 
 | # | Spec | Parte | Responsável | Situação |
 |---|------|-------|-------------|----------|
-| 01 | [Dados: protocolos, prontuários, pipeline e base SQLite](01-dados-pipeline-prontuarios.md) | B | Conrado (era da Beatriz, que saiu em 12/12) | aprovada (PR #17, 12/12, 1 dia após o prazo de aprovação) · v1 na `main`; v1.1 no PR #26 |
+| 01 | [Dados: protocolos, prontuários, pipeline e base SQLite](01-dados-pipeline-prontuarios.md) | B | Conrado (era da Beatriz, que saiu em 12/12) | aprovada (PR #17, 12/12, 1 dia após o prazo de aprovação) · v1.1 na `main` (PR #26) |
 | 02 | [Fine-tuning QLoRA e avaliação](02-finetuning-avaliacao.md) | C | Pedro | aprovada (PR #14, merge sem objeção em 11/12) |
 | 03 | [LangChain, RAG, guardrails e audit log](03-assistente-rag-seguranca.md) | D | Rodrigo | aprovada (PR #2) · decisões pendentes fechadas em 08/12 |
 | 04 | [Contratos, fluxos LangGraph e app](04-contratos-fluxos-app.md) | A | Conrado | contratos e fluxos aprovados (PRs #6 e #4) · app a escrever (S3) |
