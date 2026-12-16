@@ -265,8 +265,8 @@
 <script>
 (function () {
   /* ================== DADOS — atualize aqui ================== */
-  var ATUALIZADO = "2026-12-15";
-  var COMMIT = "66aba49";
+  var ATUALIZADO = "2026-12-16";
+  var COMMIT = "4fbde69";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -314,7 +314,8 @@
     ["2026-12-12", "conrado", "PRs #17 e #18 mergeados com CI verde (sem objeção do grupo): spec 01 aprovada, fechando as specs A–D; dados v1 na main", "abbe8c5 f85b04b", 1],
     ["2026-12-14", "rodrigo", "Assistente usa o mesmo formato de mensagem do treino (teste de contrato com mensagens_sft); guardrail de prescrição pega \"6/6 horas\" (achado da parte B)", "aa5d2a5", 1],
     ["2026-12-15", "conrado", "PR #20 mergeado com CI verde; teste de artefatos do fine-tuning passa a ler o JSON em UTF-8 (falhava só no Windows)", "beea1db", 0],
-    ["2026-12-15", "rodrigo", "Busca BM25 nos 15 protocolos (ADR 0004): recall@4 = 0,99 nas 192 perguntas de FAQ, perguntas fora do domínio sem resultado e ranking reprodutível; regra de escopo passa a usar a busca real", "", 1]
+    ["2026-12-15", "rodrigo", "Busca BM25 nos 15 protocolos (ADR 0004): recall@4 = 0,99 nas 192 perguntas de FAQ, perguntas fora do domínio sem resultado e ranking reprodutível; regra de escopo passa a usar a busca real", "b8f637d", 1],
+    ["2026-12-16", "conrado", "PR #22 (busca BM25) mergeado com CI verde; 279 testes na main; ADR 0004 registra a calibração do limiar", "4fbde69", 0]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -348,7 +349,7 @@
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
     ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "11/12 · peças reais + CLI com FakeLLM; hospital.db pronto (PR #18); falta o modelo no Ollama (teste llm_real)"],
-    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; protocolos e hospital.db prontos (PR #18): BM25 em PR (feat/busca-bm25); falta RepositorioSQLite; '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
+    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; protocolos e hospital.db prontos (PR #18): BM25 mergeado no PR #22 (recall@4 0,99); falta RepositorioSQLite; '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
     ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "warn", "12/12 · fontes e conferência das faixas de alerta no PR #18; falta conferência por uma segunda pessoa"],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],

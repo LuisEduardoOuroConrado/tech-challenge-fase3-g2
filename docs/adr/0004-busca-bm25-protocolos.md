@@ -36,3 +36,6 @@ entra pela mesma interface e vira o experimento A4 (léxico × semântico). FAIS
     protocolos com termos de busca na seção, o experimento A4 mede a diferença, e embeddings entram no P1 pela
     mesma interface.
   - O limiar de pontuação precisa de calibração com as perguntas de exemplo da spec 03.
+    **Calibrado em 15/12 (PR #22):** seção relevante = 2+ termos casados, ou 1 termo que nomeia o protocolo,
+    com score ≥ 2,0 (só o limiar de score não separava perguntas fora do domínio). Nas 192 perguntas de FAQ:
+    recall@1 = 0,86 e recall@4 = 0,99 — número otimista, detalhes na spec 03.
