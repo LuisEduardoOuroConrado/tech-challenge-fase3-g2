@@ -1,7 +1,7 @@
 # Spec 01 — Dados: protocolos, prontuários, pipeline e base SQLite
 
 **Parte:** B · **Responsável:** Luis Conrado (assumiu a parte B em 12/12, com a saída da Beatriz) ·
-**Revisor:** uma pessoa de outra parte (Pedro ou Rodrigo) · **Situação:** aprovada (PR #17, merge sem objeção em 12/12) · v1 na `main` (PR #18) · amostra revisada em 16/12 · v1.1 no PR #26
+**Revisor:** uma pessoa de outra parte (Pedro ou Rodrigo) · **Situação:** aprovada (PR #17, merge sem objeção em 12/12) · v1 na `main` (PR #18) · amostra revisada em 16/12 · v1.1 na `main` (PR #26)
 
 ## Objetivo
 
@@ -197,7 +197,8 @@ Correções dos achados A–C de [`docs/revisao-dados-v1.md`](../docs/revisao-da
 - **C.** Duas respostas de FAQ (`tep#2.2`, `dor-toracica#3.2`) diziam "hemodinâmica", palavra que não está na seção.
 - D (pouca variedade dos exames sintéticos) não muda: fica como limitação no relatório.
 
-**Entrada na `main`:** só depois de a parte C confirmar que o treino da S2 ainda não foi fechado no v1.
+**Entrada na `main`:** mergeada em 16/12 (PR #26) por decisão do Conrado, sem esperar a confirmação da parte C.
+O treino da S2 deve usar a v1.1; se o Pedro já tiver treinado no v1, o relatório diz qual versão foi usada.
 
 ## Dependências
 

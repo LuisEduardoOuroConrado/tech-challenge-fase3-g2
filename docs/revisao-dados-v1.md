@@ -76,6 +76,9 @@ todos do achado sistemático A). Nenhuma prescrição, nenhum `[ref]` fora do co
 depois de o Pedro (parte C) confirmar que o treino da S2 ainda não foi fechado no v1; senão, A–C viram limitação
 no relatório e a correção entra no treino da S3. D vira limitação declarada no relatório.
 
+**Atualização (16/12):** a v1.1 entrou na `main` pelo PR #26, mergeado por decisão do Conrado sem esperar a
+confirmação do Pedro. O treino da S2 deve usar a v1.1.
+
 ## 2. Fontes dos protocolos (`docs/fontes-protocolos.md`)
 
 Conferência do texto dos 15 protocolos contra as diretrizes citadas, **de memória do modelo, sem abrir os
