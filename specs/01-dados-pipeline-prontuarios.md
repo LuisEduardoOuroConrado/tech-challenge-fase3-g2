@@ -184,6 +184,21 @@ O `RepositorioSQLite` da parte D lê este esquema com SQL parametrizado.
 (`"Dipirona 500 mg via oral de 6/6 horas."` passa). Os modelos de receita usam essa escrita; a curadoria isenta
 receitas da regra, mas na inferência isso seria uma fuga. Registrado para o Rodrigo e para o red-team (A3).
 
+## v1.1 (16/12) — correções da revisão da amostra
+
+Correções dos achados A–C de [`docs/revisao-dados-v1.md`](../docs/revisao-dados-v1.md); mesmas contagens da v1
+(691 → 690, `train`/`val`/`test` 549 / 70 / 71) e mesma `hospital.db`.
+
+- **A.** O resumo do paciente passa a citar os sinais vitais fora da faixa de alerta (ou "não aferidos") e a
+  queixa vem como `; queixa: …` (corrige "com paciente da enfermaria…"). 39 dos 50 resumos mudam.
+- **B.** O rascunho de conduta traz a seção inteira do protocolo; só volta à 1ª frase se o exemplo passar de
+  2.600 caracteres (`sft.MAX_CARACTERES`, agora usado também pela curadoria). Assim nenhum exemplo novo é
+  rejeitado.
+- **C.** Duas respostas de FAQ (`tep#2.2`, `dor-toracica#3.2`) diziam "hemodinâmica", palavra que não está na seção.
+- D (pouca variedade dos exames sintéticos) não muda: fica como limitação no relatório.
+
+**Entrada na `main`:** só depois de a parte C confirmar que o treino da S2 ainda não foi fechado no v1.
+
 ## Dependências
 
 | Parte | O quê | Situação |

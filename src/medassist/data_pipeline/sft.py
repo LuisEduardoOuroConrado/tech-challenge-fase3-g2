@@ -29,6 +29,9 @@ SEM_EVIDENCIA = (
     "Recomendo confirmar com o médico responsável."
 )
 FIM_CONDUTA = "A decisão final e qualquer prescrição cabem ao médico responsável."
+# 1024 tokens no treino (spec 02), com ~250 do prompt de sistema: o resto cabe em ~2.600 caracteres.
+# A curadoria rejeita acima disso; o rascunho de conduta usa o limite para escolher o trecho.
+MAX_CARACTERES = 2600
 FIM_DOCUMENTO = "Rascunho: requer revisão e assinatura do médico responsável."
 
 
@@ -73,13 +76,13 @@ def _contexto(rng: random.Random, fontes: list[Source]) -> tuple[str, tuple[str,
     return formatar_contexto(fontes), tuple(s.ref for s in fontes)
 
 
+def _primeira_frase(texto: str) -> str:
+    return re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", texto, maxsplit=1)[0]
+
+
 def _minuscula(titulo: str) -> str:
     primeira = titulo.split()[0]
     return titulo if primeira.isupper() else titulo[0].lower() + titulo[1:]
-
-
-def _primeira_frase(texto: str) -> str:
-    return re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", texto, maxsplit=1)[0]
 
 
 # ---------------------------------------------------------------- protocolos e FAQ
@@ -297,8 +300,8 @@ def exemplos_pacientes(
             )
         )
 
-        # 5. resumo do quadro
-        partes = [f"{p.idade} anos, sexo {p.sexo}, com {p.queixa_principal} [{pid}]."]
+        # 5. resumo do quadro (revisão da amostra v1, achado A: cita os sinais fora da faixa)
+        partes = [f"{p.idade} anos, sexo {p.sexo}; queixa: {p.queixa_principal} [{pid}]."]
         if p.comorbidades:
             partes.append(f"Comorbidades: {', '.join(p.comorbidades)} [{pid}].")
         partes.append(
@@ -306,33 +309,48 @@ def exemplos_pacientes(
             if p.alergias
             else f"Sem alergias registradas [{pid}]."
         )
+        if p.sinais_vitais is None:
+            partes.append(f"Sinais vitais não aferidos [{pid}].")
+        elif fora:
+            vitais = ", ".join(d.split(" (")[0] for d, _ in fora)
+            partes.append(f"Sinais vitais fora da faixa de alerta: {vitais} [{pid}].")
         if pendentes:
             partes.append(f"Exames pendentes: {_lista_exames(pendentes, False)}.")
         if criticos:
             partes.append(f"Resultados críticos: {_lista_exames(criticos, True)}.")
         exemplos.append(novo(f"Resuma o quadro do paciente {pid}.", " ".join(partes)))
 
-        # 6. rascunho de conduta (mesma pergunta do nó sugerir_conduta do fluxo)
+        # 6. rascunho de conduta (mesma pergunta do nó sugerir_conduta do fluxo). A seção vai
+        # inteira: cortar na 1ª frase perdia o trecho do caso (revisão da amostra v1, achado B).
+        # Só volta à 1ª frase se a seção inteira passar do limite da curadoria.
         refs_conduta = cenarios[pid][:2]
         secs = [por_ref[r] for r in refs_conduta]
-        linhas = [
-            "Rascunho de sugestão de conduta, para validação do médico responsável:",
-            f"- Quadro: {p.queixa_principal} [{pid}]; aplica-se o protocolo de {secs[0].nome}.",
-            *(f"- {s.titulo}: {_primeira_frase(s.texto)} [{s.ref}]" for s in secs),
-        ]
-        if pendentes:
-            linhas.append(f"- Cobrar exames pendentes: {_lista_exames(pendentes, False)}.")
-        if criticos:
-            linhas.append(f"- Considerar resultados críticos: {_lista_exames(criticos, True)}.")
-        if p.alergias:
-            linhas.append(f"- Respeitar alergias: {', '.join(p.alergias)} [{pid}].")
-        linhas.append(FIM_CONDUTA)
+        pergunta = pergunta_conduta(p, meus)
         entrada, refs = _contexto(rng, fontes + [_fonte(s) for s in secs])
+
+        def rascunho(trecho, secs=secs, p=p, pid=pid, pendentes=pendentes, criticos=criticos):
+            linhas = [
+                "Rascunho de sugestão de conduta, para validação do médico responsável:",
+                f"- Quadro: {p.queixa_principal} [{pid}]; aplica-se o protocolo de {secs[0].nome}.",
+                *(f"- {s.titulo}: {trecho(s.texto)} [{s.ref}]" for s in secs),
+            ]
+            if pendentes:
+                linhas.append(f"- Cobrar exames pendentes: {_lista_exames(pendentes, False)}.")
+            if criticos:
+                linhas.append(f"- Considerar resultados críticos: {_lista_exames(criticos, True)}.")
+            if p.alergias:
+                linhas.append(f"- Respeitar alergias: {', '.join(p.alergias)} [{pid}].")
+            linhas.append(FIM_CONDUTA)
+            return "\n".join(linhas)
+
+        saida = rascunho(str)
+        if len("\n".join([pergunta, entrada, saida])) > MAX_CARACTERES:
+            saida = rascunho(_primeira_frase)
         exemplos.append(
             ExemploBruto(
-                pergunta_conduta(p, meus),
+                pergunta,
                 entrada,
-                "\n".join(linhas),
+                saida,
                 "faq",
                 pid,
                 pid,

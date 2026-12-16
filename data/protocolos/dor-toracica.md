@@ -41,7 +41,7 @@ Meta de reperfusão: angioplastia primária com tempo porta-balão de até 90 mi
 ### 3.2 Síndrome coronariana sem supra de ST
 Estratificar o risco com escore validado, manter monitorização cardíaca contínua e discutir com a cardiologia a terapia antitrombótica e o momento do cateterismo. Pacientes de muito alto risco (instabilidade, arritmia grave, dor refratária) vão para estratégia invasiva imediata.
 <!-- faq: Como conduzir a síndrome coronariana sem supra de ST? => Estratificar o risco com escore validado, manter monitorização contínua e discutir com a cardiologia a terapia antitrombótica e o momento do cateterismo. -->
-<!-- faq: Quem tem indicação de estratégia invasiva imediata sem supra de ST? => Pacientes de muito alto risco: instabilidade hemodinâmica, arritmia grave ou dor refratária. -->
+<!-- faq: Quem tem indicação de estratégia invasiva imediata sem supra de ST? => Pacientes de muito alto risco: instabilidade, arritmia grave ou dor refratária. -->
 
 ### 3.3 Alta da emergência
 Alta só com ECG seriado sem alterações isquêmicas, troponinas seriadas normais, ausência de dor e baixo risco no escore, com retorno ambulatorial orientado.

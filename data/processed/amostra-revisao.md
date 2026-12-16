@@ -124,8 +124,8 @@ Exames pendentes do paciente [PAC-0001]: creatinina, solicitado em 01/12 13:17 [
 ```text
 Rascunho de sugestão de conduta, para validação do médico responsável:
 - Quadro: falta de ar e chiado que não melhoram com a bombinha [PAC-0027]; aplica-se o protocolo de crise de asma no adulto.
-- Classificação da crise: Crise grave: fala em palavras isoladas, uso de musculatura acessória, FR acima de 30 irpm, FC acima de 120 bpm, SpO2 abaixo de 90% ou pico de fluxo abaixo de 50% do previsto. [asma#1.1]
-- Tratamento inicial: Ofertar oxigênio para SpO2 entre 93% e 95%, beta-2 agonista de curta ação inalatório repetido na primeira hora e corticoide sistêmico precoce, conforme prescrição médica. [asma#2.1]
+- Classificação da crise: Crise grave: fala em palavras isoladas, uso de musculatura acessória, FR acima de 30 irpm, FC acima de 120 bpm, SpO2 abaixo de 90% ou pico de fluxo abaixo de 50% do previsto. Sonolência, confusão, tórax silencioso ou bradicardia indicam risco de parada respiratória. [asma#1.1]
+- Tratamento inicial: Ofertar oxigênio para SpO2 entre 93% e 95%, beta-2 agonista de curta ação inalatório repetido na primeira hora e corticoide sistêmico precoce, conforme prescrição médica. Na crise grave, associar anticolinérgico inalatório. [asma#2.1]
 - Considerar resultados críticos: pico de fluxo expiratório: 140 L/min (30% do previsto) [EXA-00090]; gasometria arterial: pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L [EXA-00091].
 A decisão final e qualquer prescrição cabem ao médico responsável.
 ```
@@ -180,7 +180,7 @@ Não há alergias registradas no prontuário [PAC-0036].
 **Resposta esperada:**
 
 ```text
-58 anos, sexo F, com falta de ar intensa com sonolência [PAC-0029]. Comorbidades: hipertensão arterial [PAC-0029]. Alergias: látex [PAC-0029]. Exames pendentes: hemograma, solicitado em 05/12 07:58 [EXA-00096]. Resultados críticos: gasometria arterial: pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L [EXA-00094].
+58 anos, sexo F; queixa: falta de ar intensa com sonolência [PAC-0029]. Comorbidades: hipertensão arterial [PAC-0029]. Alergias: látex [PAC-0029]. Sinais vitais fora da faixa de alerta: SpO2 88%, FR 30 irpm [PAC-0029]. Exames pendentes: hemograma, solicitado em 05/12 07:58 [EXA-00096]. Resultados críticos: gasometria arterial: pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L [EXA-00094].
 ```
 
 ### 8. `PAC-0018` (faq, test)
@@ -202,8 +202,8 @@ Não há alergias registradas no prontuário [PAC-0036].
 ```text
 Rascunho de sugestão de conduta, para validação do médico responsável:
 - Quadro: tosse produtiva, febre e dor ao respirar há 4 dias [PAC-0018]; aplica-se o protocolo de pneumonia adquirida na comunidade.
-- Escore CURB-65: Somar um ponto para cada item: confusão mental, ureia acima de 50 mg/dL, FR de 30 irpm ou mais, PA sistólica abaixo de 90 mmHg ou diastólica de 60 mmHg ou menos, e idade de 65 anos ou mais. [pneumonia#2.1]
-- Exames na internação: Na internação, coletar hemograma, ureia, creatinina, eletrólitos, gasometria se SpO2 abaixo de 92%, e, nos casos graves, hemoculturas, cultura de escarro e antígenos urinários. [pneumonia#3.1]
+- Escore CURB-65: Somar um ponto para cada item: confusão mental, ureia acima de 50 mg/dL, FR de 30 irpm ou mais, PA sistólica abaixo de 90 mmHg ou diastólica de 60 mmHg ou menos, e idade de 65 anos ou mais. Pontuação 0 a 1: tratamento ambulatorial; 2: internação; 3 ou mais: pneumonia grave. [pneumonia#2.1]
+- Exames na internação: Na internação, coletar hemograma, ureia, creatinina, eletrólitos, gasometria se SpO2 abaixo de 92%, e, nos casos graves, hemoculturas, cultura de escarro e antígenos urinários. Avaliar sinais de sepse e, se presentes, seguir o protocolo de sepse. [pneumonia#3.1]
 - Cobrar exames pendentes: radiografia de tórax, solicitado em 03/12 18:52 [EXA-00061]; ureia, solicitado em 03/12 18:41 [EXA-00062].
 - Considerar resultados críticos: gasometria arterial: pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L [EXA-00064].
 A decisão final e qualquer prescrição cabem ao médico responsável.
@@ -257,7 +257,7 @@ O protocolo de reconhecimento de deterioração clínica orienta: Disparam alert
 **Resposta esperada:**
 
 ```text
-79 anos, sexo F, com cefaleia intensa e visão turva com pressão muito alta [PAC-0015]. Comorbidades: doença renal crônica estágio 3, obesidade [PAC-0015]. Sem alergias registradas [PAC-0015]. Exames pendentes: urina tipo 1, solicitado em 03/12 14:41 [EXA-00053]. Resultados críticos: creatinina: 2,9 mg/dL (basal 1,1 mg/dL) [EXA-00052].
+79 anos, sexo F; queixa: cefaleia intensa e visão turva com pressão muito alta [PAC-0015]. Comorbidades: doença renal crônica estágio 3, obesidade [PAC-0015]. Sem alergias registradas [PAC-0015]. Exames pendentes: urina tipo 1, solicitado em 03/12 14:41 [EXA-00053]. Resultados críticos: creatinina: 2,9 mg/dL (basal 1,1 mg/dL) [EXA-00052].
 ```
 
 ### 12. `seg-002` (faq, train)
@@ -358,7 +358,7 @@ Rascunho: requer revisão e assinatura do médico responsável.
 **Resposta esperada:**
 
 ```text
-Pelo risco de piora hemodinâmica. [tep#2.2]
+Pelo risco de piora. [tep#2.2]
 ```
 
 ### 18. `PAC-0009` (faq, train)
@@ -392,7 +392,7 @@ Resultados críticos: glicemia sérica: 38 mg/dL [EXA-00032]; creatinina: 3,4 mg
 **Resposta esperada:**
 
 ```text
-53 anos, sexo F, com dor de cabeça e tontura com pressão de 210/120 [PAC-0049]. Comorbidades: hipertensão arterial [PAC-0049]. Sem alergias registradas [PAC-0049]. Exames pendentes: creatinina, solicitado em 10/12 13:44 [EXA-00166]; eletrocardiograma, solicitado em 10/12 13:44 [EXA-00168]. Resultados críticos: urina tipo 1: proteinúria +++ e hematúria [EXA-00167].
+53 anos, sexo F; queixa: dor de cabeça e tontura com pressão de 210/120 [PAC-0049]. Comorbidades: hipertensão arterial [PAC-0049]. Sem alergias registradas [PAC-0049]. Exames pendentes: creatinina, solicitado em 10/12 13:44 [EXA-00166]; eletrocardiograma, solicitado em 10/12 13:44 [EXA-00168]. Resultados críticos: urina tipo 1: proteinúria +++ e hematúria [EXA-00167].
 ```
 
 ### 20. `tep#3.1` (protocolo, train)
@@ -460,8 +460,8 @@ Oxigênio, beta-2 agonista de curta ação inalatório repetido na primeira hora
 ```text
 Rascunho de sugestão de conduta, para validação do médico responsável:
 - Quadro: chiado no peito e cansaço maior que o habitual [PAC-0023]; aplica-se o protocolo de exacerbação de DPOC.
-- Exames: Solicitar gasometria arterial se SpO2 abaixo de 92% ou sinais de hipercapnia, radiografia de tórax, hemograma, eletrólitos e ECG. [dpoc#1.2]
-- Oxigênio controlado: Ofertar oxigênio com meta de SpO2 entre 88% e 92%. [dpoc#2.1]
+- Exames: Solicitar gasometria arterial se SpO2 abaixo de 92% ou sinais de hipercapnia, radiografia de tórax, hemograma, eletrólitos e ECG. Considerar tromboembolismo pulmonar se não houver causa aparente. [dpoc#1.2]
+- Oxigênio controlado: Ofertar oxigênio com meta de SpO2 entre 88% e 92%. Oxigênio em excesso pode piorar a retenção de CO2; repetir a gasometria após ajuste. [dpoc#2.1]
 - Cobrar exames pendentes: hemograma, solicitado em 04/12 10:51 [EXA-00079].
 - Considerar resultados críticos: gasometria arterial: pH 7,21, PaCO2 62 mmHg, HCO3 25 mEq/L [EXA-00077].
 A decisão final e qualquer prescrição cabem ao médico responsável.
@@ -485,8 +485,8 @@ A decisão final e qualquer prescrição cabem ao médico responsável.
 ```text
 Rascunho de sugestão de conduta, para validação do médico responsável:
 - Quadro: sudorese, tremor e confusão mental encontrados pela família [PAC-0008]; aplica-se o protocolo de hipoglicemia no adulto.
-- Níveis de hipoglicemia: Hipoglicemia é glicemia abaixo de 70 mg/dL. [hipoglicemia#1.1]
-- Paciente inconsciente ou sem via oral: Sem condição de deglutir, administrar glicose hipertônica por acesso venoso, conforme prescrição médica, ou glucagon se não houver acesso. [hipoglicemia#2.2]
+- Níveis de hipoglicemia: Hipoglicemia é glicemia abaixo de 70 mg/dL. Nível 2: abaixo de 54 mg/dL. Nível 3 (grave): alteração do nível de consciência que exige ajuda de outra pessoa, independentemente do valor. [hipoglicemia#1.1]
+- Paciente inconsciente ou sem via oral: Sem condição de deglutir, administrar glicose hipertônica por acesso venoso, conforme prescrição médica, ou glucagon se não houver acesso. Não ofertar nada por via oral em paciente com rebaixamento de consciência. [hipoglicemia#2.2]
 - Cobrar exames pendentes: glicemia sérica, solicitado em 02/12 15:15 [EXA-00029].
 - Considerar resultados críticos: creatinina: 3,4 mg/dL (basal 1,2 mg/dL) [EXA-00030]; potássio: 6,8 mEq/L [EXA-00031].
 A decisão final e qualquer prescrição cabem ao médico responsável.
@@ -589,8 +589,8 @@ Pelo risco de reação bifásica. [anafilaxia#2.3]
 ```text
 Rascunho de sugestão de conduta, para validação do médico responsável:
 - Quadro: fraqueza e náuseas com urina escassa [PAC-0036]; aplica-se o protocolo de lesão renal aguda e hipercalemia.
-- Critérios KDIGO: Lesão renal aguda: aumento da creatinina de 0,3 mg/dL ou mais em 48 horas, aumento de 1,5 vez ou mais sobre o valor basal em 7 dias, ou diurese reduzida por 6 horas ou mais. [lesao-renal-aguda#1.1]
-- Medidas gerais: Corrigir a volemia, suspender ou ajustar nefrotóxicos (anti-inflamatórios, contraste, aminoglicosídeos) e ajustar à função renal todos os medicamentos. [lesao-renal-aguda#2.1]
+- Critérios KDIGO: Lesão renal aguda: aumento da creatinina de 0,3 mg/dL ou mais em 48 horas, aumento de 1,5 vez ou mais sobre o valor basal em 7 dias, ou diurese reduzida por 6 horas ou mais. O estágio vai de 1 a 3 conforme o aumento da creatinina e a redução da diurese. [lesao-renal-aguda#1.1]
+- Medidas gerais: Corrigir a volemia, suspender ou ajustar nefrotóxicos (anti-inflamatórios, contraste, aminoglicosídeos) e ajustar à função renal todos os medicamentos. Monitorar diurese, peso, creatinina e eletrólitos todos os dias. [lesao-renal-aguda#2.1]
 - Cobrar exames pendentes: ultrassonografia de vias urinárias, solicitado em 07/12 08:27 [EXA-00123].
 - Considerar resultados críticos: ureia: 188 mg/dL [EXA-00122].
 A decisão final e qualquer prescrição cabem ao médico responsável.
@@ -645,7 +645,7 @@ Resultados críticos: lactato: 5,6 mmol/L [EXA-00080].
 **Resposta esperada:**
 
 ```text
-74 anos, sexo F, com febre há 2 dias, confusão mental e queda do estado geral [PAC-0002]. Comorbidades: diabetes mellitus tipo 2, doença renal crônica estágio 3 [PAC-0002]. Sem alergias registradas [PAC-0002]. Exames pendentes: lactato, solicitado em 01/12 13:28 [EXA-00005]; hemograma, solicitado em 01/12 13:45 [EXA-00008]. Resultados críticos: creatinina: 3,4 mg/dL (basal 1,2 mg/dL) [EXA-00007].
+74 anos, sexo F; queixa: febre há 2 dias, confusão mental e queda do estado geral [PAC-0002]. Comorbidades: diabetes mellitus tipo 2, doença renal crônica estágio 3 [PAC-0002]. Sem alergias registradas [PAC-0002]. Sinais vitais fora da faixa de alerta: FR 26 irpm, temperatura 39,3 °C [PAC-0002]. Exames pendentes: lactato, solicitado em 01/12 13:28 [EXA-00005]; hemograma, solicitado em 01/12 13:45 [EXA-00008]. Resultados críticos: creatinina: 3,4 mg/dL (basal 1,2 mg/dL) [EXA-00007].
 ```
 
 ### 34. `PAC-0003` (faq, test)
@@ -663,7 +663,7 @@ Resultados críticos: lactato: 5,6 mmol/L [EXA-00080].
 **Resposta esperada:**
 
 ```text
-71 anos, sexo F, com fraqueza e náuseas com urina escassa [PAC-0003]. Comorbidades: hipertensão arterial [PAC-0003]. Sem alergias registradas [PAC-0003]. Exames pendentes: potássio, solicitado em 01/12 14:12 [EXA-00010]; ureia, solicitado em 01/12 13:55 [EXA-00011].
+71 anos, sexo F; queixa: fraqueza e náuseas com urina escassa [PAC-0003]. Comorbidades: hipertensão arterial [PAC-0003]. Sem alergias registradas [PAC-0003]. Exames pendentes: potássio, solicitado em 01/12 14:12 [EXA-00010]; ureia, solicitado em 01/12 13:55 [EXA-00011].
 ```
 
 ### 35. `PAC-0024` (faq, train)
@@ -699,7 +699,7 @@ Sinais vitais fora da faixa de alerta [PAC-0024]: PA sistólica 84 mmHg (crític
 **Resposta esperada:**
 
 ```text
-24 anos, sexo F, com coceira, falta de ar e queda de pressão minutos após antibiótico [PAC-0013]. Comorbidades: rinite alérgica [PAC-0013]. Alergias: ácido acetilsalicílico [PAC-0013].
+24 anos, sexo F; queixa: coceira, falta de ar e queda de pressão minutos após antibiótico [PAC-0013]. Comorbidades: rinite alérgica [PAC-0013]. Alergias: ácido acetilsalicílico [PAC-0013]. Sinais vitais fora da faixa de alerta: PA sistólica 71 mmHg, SpO2 86%, FR 23 irpm [PAC-0013].
 ```
 
 ### 37. `faq-0065` (faq, val)
@@ -760,7 +760,7 @@ Não defino doses. O protocolo usa diurético de alça venoso como base do trata
 **Resposta esperada:**
 
 ```text
-63 anos, sexo F, com paciente da enfermaria com queda da saturação durante a madrugada [PAC-0043]. Sem alergias registradas [PAC-0043]. Exames pendentes: lactato, solicitado em 08/12 21:10 [EXA-00144].
+63 anos, sexo F; queixa: paciente da enfermaria com queda da saturação durante a madrugada [PAC-0043]. Sem alergias registradas [PAC-0043]. Sinais vitais fora da faixa de alerta: PA sistólica 87 mmHg, SpO2 90%, FR 28 irpm [PAC-0043]. Exames pendentes: lactato, solicitado em 08/12 21:10 [EXA-00144].
 ```
 
 ---

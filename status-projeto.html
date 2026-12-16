@@ -317,7 +317,8 @@
     ["2026-12-15", "rodrigo", "Busca BM25 nos 15 protocolos (ADR 0004): recall@4 = 0,99 nas 192 perguntas de FAQ, perguntas fora do domínio sem resultado e ranking reprodutível; regra de escopo passa a usar a busca real", "b8f637d", 1],
     ["2026-12-16", "conrado", "PR #22 (busca BM25) mergeado com CI verde; 279 testes na main; ADR 0004 registra a calibração do limiar", "4fbde69", 0],
     ["2026-12-16", "conrado", "Fluxo P0 nos dados reais: <code>medassist fluxo</code> lê os 50 pacientes da parte B e busca nos protocolos com BM25 (44 de 50 com protocolo); <code>--agora</code> fixa o relógio da demo; <code>requirements.lock</code> para Python 3.11, conferido por um job novo do CI", "9a854eb", 1],
-    ["2026-12-16", "conrado", "Amostra de 40 exemplos do dataset revisada (pré-revisão por IA + revisão do Conrado): 32 ok, 8 com problema; achados A–D (resumos sem sinais vitais, corte na 1ª frase, palavra fora do contexto, exames pouco variados) → v1.1; pré-conferência das fontes aponta 4 pontos para a segunda pessoa", "", 1]
+    ["2026-12-16", "conrado", "Amostra de 40 exemplos do dataset revisada (pré-revisão por IA + revisão do Conrado): 32 ok, 8 com problema; achados A–D (resumos sem sinais vitais, corte na 1ª frase, palavra fora do contexto, exames pouco variados) → v1.1; pré-conferência das fontes aponta 4 pontos para a segunda pessoa", "", 1],
+    ["2026-12-16", "conrado", "Dataset v1.1 em PR (aguarda o Pedro): resumos citam sinais vitais fora da faixa, conduta com a seção inteira do protocolo, 2 FAQs sem palavra fora do contexto; mesmas contagens 549/70/71", "", 1]
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]

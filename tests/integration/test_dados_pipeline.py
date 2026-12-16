@@ -98,6 +98,31 @@ def test_toda_citacao_existe_no_contexto(gerado):
                 assert ref in contexto, (e["ref"], ref)
 
 
+def _exemplos(raiz: Path) -> list[dict]:
+    return [json.loads(linha) for p in _sft(raiz) for linha in p.read_text("utf-8").splitlines()]
+
+
+def test_resumo_cita_sinais_fora_da_faixa(gerado):
+    """Revisão da amostra v1, achado A: o resumo não pode omitir sinal vital crítico."""
+    (resumo,) = [
+        e["output"]
+        for e in _exemplos(gerado)
+        if e["instruction"] == "Resuma o quadro do paciente PAC-0013."
+    ]
+    assert "PA sistólica 71 mmHg" in resumo
+    assert "SpO2 86%" in resumo
+
+
+def test_conduta_traz_a_secao_inteira_quando_cabe(gerado):
+    """Revisão da amostra v1, achado B: na crise grave de asma, o anticolinérgico não pode sumir."""
+    (conduta,) = [
+        e["output"]
+        for e in _exemplos(gerado)
+        if e["instruction"].startswith("Paciente PAC-0027 recebido")
+    ]
+    assert "Na crise grave, associar anticolinérgico inalatório. [asma#2.1]" in conduta
+
+
 def test_curadoria_registra_rejeicoes(gerado):
     rel = json.loads((gerado / "data" / "processed" / "curadoria.json").read_text("utf-8"))
     assert rel["exemplos_aceitos"] == sum(rel["por_split"].values())
