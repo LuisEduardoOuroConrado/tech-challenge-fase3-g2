@@ -26,6 +26,10 @@ cp .env.example .env   # só se for usar Ollama ou gerar dados
 
 Extras opcionais: `.[ollama]` (modelo ajustado servido localmente) e `.[app]` (Streamlit).
 
+Para reproduzir exatamente o ambiente do relatório e do vídeo (Python 3.11), use as versões travadas:
+`python -m pip install -r requirements.lock` e depois `python -m pip install -e . --no-deps`. O CI confere
+esse caminho a cada push.
+
 ## Uso
 
 ```bash
@@ -33,13 +37,15 @@ medassist --version
 medassist info        # módulos e responsáveis
 medassist fluxo PAC-0001                                     # fluxo paciente_recebido; pede a decisão
 medassist fluxo PAC-0001 --decisao aprovado --revisor "Dra. Demo"   # sem perguntar
+medassist fluxo PAC-0001 --agora 2026-12-01T15:00-03:00      # relógio fixo, para a demonstração
 ```
 
 `medassist fluxo` roda o grafo LangGraph de ponta a ponta: sugestão com fontes, aprovação humana no terminal e
 alertas. O LLM vem de `MEDASSIST_LLM` (`fake` por padrão; `ollama` usa o modelo ajustado) e cada passo vai para
-`logs/audit.jsonl` com o `trace_id` mostrado na tela. Por padrão os pacientes vêm de `tests/fixtures/`; para
-usar os 50 pacientes sintéticos da parte B, passe `--pacientes data/processed/pacientes.json --exames
-data/processed/exames.json`.
+`logs/audit.jsonl` com o `trace_id` mostrado na tela. Por padrão o fluxo lê os 50 pacientes sintéticos da
+parte B (`data/processed/`) e busca nos protocolos de `data/protocolos/` com BM25 (ADR 0004); `--pacientes`,
+`--exames` e `--protocolos` trocam essas fontes. Os dados são de dezembro/2026: sem `--agora`, os alertas de
+exame pendente contam o atraso até o relógio atual.
 
 ## Dados sintéticos (parte B · [spec 01](specs/01-dados-pipeline-prontuarios.md))
 

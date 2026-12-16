@@ -38,3 +38,29 @@ jobs:
       - name: Executar testes
         # Nunca usa modelo real nem GPU: testes marcados com llm_real ficam de fora.
         run: python -m pytest
+
+  lock:
+    # Confere que requirements.lock instala e passa nos testes: é o ambiente do relatório e do vídeo.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Instalar pelo lock
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock
+          python -m pip install -e . --no-deps
+          python -m pip check
+
+      - name: Executar testes
+        run: python -m pytest
