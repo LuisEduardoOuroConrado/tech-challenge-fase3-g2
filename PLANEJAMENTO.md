@@ -10,7 +10,7 @@ Beatriz Honey saiu em 12/12; a parte B passou para o Conrado — seção 7 e pen
 **Nome do pacote Python:** `medassist` [FECHADO — 08/12]
 **Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md)
 
-> Status: **v0.1 — rascunho para o grupo.** [FECHADO] = decidido; [PENDENTE] = depende do grupo (seção 11).
+> Status: **v1 — em execução (S2, 16/12).** Pendências da seção 11 fechadas; resta só quem edita o vídeo (pendência 7, S4). [FECHADO] = decidido; [PENDENTE] = depende do grupo.
 
 ---
 
@@ -46,8 +46,8 @@ Mesmo princípio da Fase 2: **P0** = obrigatório para a nota; **P1** = diferenc
 
 ### 2.1 Modelo e onde treinar → **QLoRA em modelo pequeno no Colab/Kaggle (T4 16 GB)** [FECHADO]
 
-- Modelo base: **Qwen2.5-1.5B-Instruct** ou **Llama-3.2-3B-Instruct** [PENDENTE — Pedro testa os dois e decide até 11/12;
-  Qwen costuma ir melhor em português, Llama é o exemplo citado no enunciado].
+- Modelo base: **Qwen2.5-1.5B-Instruct** [FECHADO — 11/12, aceito com condição no ADR 0001: confirmar com GGUF/Ollama
+  e amostra do dataset v1]. Llama-3.2-3B-Instruct foi o outro candidato testado na T4.
 - Técnica: QLoRA (4 bits, `peft` + `trl` SFTTrainer). Adapter LoRA salvo no repositório (ou no Hugging Face Hub).
 - Treino em notebook reproduzível (seed fixa, versões travadas, métricas de loss salvas em `reports/`).
 - Inferência para o assistente: merge do adapter → **GGUF → Ollama** na máquina de cada um (1,5–3B roda em CPU).
@@ -187,7 +187,7 @@ até 12h (fechou / vai fechar / travado em).
 | Parte | Responsável | Entrega | Arquivos |
 |-------|-------------|---------|----------|
 | **A — Arquitetura, LangGraph, integração e app** | **Luis Conrado** | Contratos (`domain/`), fluxos LangGraph, aprovação humana, CLI, ADRs, `docs/arquitetura.md`, **CI, testes de integração, README e app Streamlit** | `domain/`, `flows/`, `docs/adr/`, `.github/`, `tests/integration/`, `README.md`, `app/` |
-| **B — Dados, prontuários e vídeo** | **Luis Conrado** (desde 12/12; era da Beatriz Honey) [PENDENTE — confirmação do grupo, pendência 7] | Geração dos dados sintéticos, pipeline preprocess/anonymize/curate/split, base SQLite de prontuários e exames, fontes dos protocolos, **roteiro e edição do vídeo** | `data_pipeline/`, `data/`, `docs/roteiro-video.md` |
+| **B — Dados, prontuários e vídeo** | **Luis Conrado** (desde 12/12; era da Beatriz Honey) [FECHADO — PR #17 mergeado sem objeção em 12/12, pendência 7] | Geração dos dados sintéticos, pipeline preprocess/anonymize/curate/split, base SQLite de prontuários e exames, fontes dos protocolos, **roteiro e edição do vídeo** | `data_pipeline/`, `data/`, `docs/roteiro-video.md` |
 | **C — Fine-tuning, avaliação e relatório** | **Pedro Henrique Klein** | Notebook QLoRA, escolha do modelo base, export GGUF/Ollama, avaliação base × ajustado (PubMedQA + conjunto de teste interno), gráficos, **montagem do PDF final** | `finetune/`, `evaluation/`, `notebooks/`, `reports/` |
 | **D — LangChain, RAG e segurança** | **Rodrigo Edson Fernandes** | Integração da LLM, RAG com fontes, tools SQL, guardrails, audit log, rubrica determinística e suíte de red-team | `assistant/`, `safety/` |
 
@@ -263,18 +263,18 @@ registrou as decisões).
 
 | # | Pendência | Decisão | Situação |
 |---|-----------|---------|----------|
-| 1 | Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B | Pedro decide **até 11/12** com teste rápido no Colab (PT-BR, memória na T4, formato de chat) e registra no ADR 0001 | [PENDENTE — Pedro, 11/12] |
+| 1 | Modelo base: Qwen2.5-1.5B/3B × Llama-3.2-3B | **Qwen2.5-1.5B-Instruct**, aceito com condição em 11/12 (confirmar com GGUF/Ollama e amostra do dataset v1) — ADR 0001, PR #14 | [FECHADO] |
 | 2 | Dados | PT-BR sintético como base do hospital; PubMedQA só na avaliação (ADR 0002) | [FECHADO] |
 | 3 | Vetor store: FAISS × Chroma | Nenhum dos dois no P0: **BM25 próprio** atrás de `BuscadorProtocolos`; embeddings (`InMemoryVectorStore` + `bge-m3`) no P1 como experimento A4 (ADR 0004) | [FECHADO] |
 | 4 | Nome do pacote | `medassist` | [FECHADO] |
 | 5 | Provedor para **gerar** os dados sintéticos | Era OpenAI com o crédito do Rodrigo (08/12). **Trocado em 12/12 por gerador determinístico** sobre textos escritos à mão, sem LLM externa (emenda ao ADR 0002); paráfrase pela OpenAI vira P2 | [FECHADO] |
 | 6 | Fontes em `AssistantAnswer.sources` (spec 03) | Só as citadas com `[ref]` no texto; nenhuma citada → "sem evidência". A rubrica A1 mede o efeito; se for ruim, troca-se por todo o contexto | [FECHADO] |
-| 7 | Parte B após a saída da Beatriz (12/12) | Proposta do Conrado: ele assume dados, prontuários, fontes e roteiro do vídeo; a **edição** do vídeo vai para quem tiver mais folga na S4 (Pedro ou Rodrigo) | [PENDENTE — grupo confirma no PR] |
+| 7 | Parte B após a saída da Beatriz (12/12) | Conrado assume dados, prontuários, fontes e roteiro do vídeo (PR #17 mergeado sem objeção em 12/12). A **edição** do vídeo vai para quem tiver mais folga na S4 (Pedro ou Rodrigo) | [FECHADO] parte B · [PENDENTE — edição do vídeo, S4] |
 
-**Specs dos módulos (handoff da S0, replanejado):** spec 03 aprovada (PR #2); spec 01 (parte B; da Beatriz, assumida pelo Conrado em 12/12) e 02 (Pedro) e
-spec 04 §2 (fluxos, Conrado) em PR **até 10/12**; revisão cruzada e merge **até 11/12**. A spec 04 §1
-(contratos de `domain/`) congela com a aprovação de **uma pessoa de outra parte**, mesma regra das specs;
-mudanças depois disso seguem a regra de ADR.
+**Specs dos módulos (handoff da S0, replanejado):** todas aprovadas — 03 (PR #2), 04 §1 contratos congelados
+(PR #6) e §2 fluxos (PR #4), 02 (PR #14, 11/12) e 01 (PR #17, 12/12, 1 dia após o prazo; parte B assumida pelo
+Conrado). A spec 04 §3 (app) é escrita na S3. Mudar um contrato de `domain/` depois do congelamento segue a regra
+de ADR.
 
 ---
 
