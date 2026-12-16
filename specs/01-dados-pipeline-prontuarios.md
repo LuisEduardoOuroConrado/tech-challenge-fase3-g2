@@ -1,7 +1,7 @@
 # Spec 01 — Dados: protocolos, prontuários, pipeline e base SQLite
 
 **Parte:** B · **Responsável:** Luis Conrado (assumiu a parte B em 12/12, com a saída da Beatriz) ·
-**Revisor:** uma pessoa de outra parte (Pedro ou Rodrigo) · **Situação:** em revisão (PR #17); implementada na v1
+**Revisor:** uma pessoa de outra parte (Pedro ou Rodrigo) · **Situação:** aprovada (PR #17, merge sem objeção em 12/12) · v1 na `main` (PR #18) · amostra revisada em 16/12 · v1.1 no PR #26
 
 ## Objetivo
 

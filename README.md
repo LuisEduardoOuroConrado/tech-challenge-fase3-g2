@@ -11,7 +11,7 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 **Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
 (painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
 
-> Status: **S1 — fluxo com FakeLLM e piloto QLoRA técnico na T4.** Os dois pilotos estão documentados; a proposta Qwen e a spec 02 aguardam revisão cruzada; a versão final sai na S4.
+> Status: **S2 — P0 em fechamento (16/12).** Specs A–D aprovadas; dados v1 e amostra revisada; fluxo `paciente_recebido` nos dados reais com BM25 e `FakeLLM`. Falta o modelo ajustado no Ollama (parte C) e o `RepositorioSQLite` (parte D). A versão final sai na S4.
 
 ## Instalação
 
