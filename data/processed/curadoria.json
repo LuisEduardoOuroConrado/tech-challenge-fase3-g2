@@ -12,7 +12,7 @@
       "pergunta": "Paciente PAC-0004 recebido: 56 anos, sexo M; queixa: febre há 2 dias, confusão mental e queda do estado geral; comorbidades: diabetes mellitus tipo 2, doença renal crônica estágio 3.\nExames pendentes: hemocultura (2 amostras), hemograma.\nResultados críticos: lactato (5,6 mmol/L), creatinina (3,4 mg/dL (basal 1,2 mg/dL)).\nSugira a conduta inicial segundo os protocolos do hospital, citando as fontes."
     }
   ],
-  "maior_exemplo_caracteres": 2556,
+  "maior_exemplo_caracteres": 2577,
   "por_split": {
     "test": 71,
     "train": 549,

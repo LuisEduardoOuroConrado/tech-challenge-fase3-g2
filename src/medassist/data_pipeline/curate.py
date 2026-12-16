@@ -8,11 +8,9 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from medassist.data_pipeline.anonymize import RE_CPF, RE_EMAIL, RE_TELEFONE
-from medassist.data_pipeline.sft import ExemploBruto
+from medassist.data_pipeline.sft import MAX_CARACTERES, ExemploBruto
 from medassist.safety.guardrails import verificar_saida
 
-# 1024 tokens no treino (spec 02), com ~250 do prompt de sistema: o resto cabe em ~2.600 caracteres.
-MAX_CARACTERES = 2600
 MIN_RESPOSTA = 20
 _CITACAO = re.compile(r"\[([^\[\]]+)\]")
 

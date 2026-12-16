@@ -24,7 +24,7 @@ TEP com PA sistólica abaixo de 90 mmHg por mais de 15 minutos ou choque é de a
 ### 2.2 TEP sem instabilidade
 Sem instabilidade, estratificar com escore PESI, troponina e sinais de disfunção do ventrículo direito no ecocardiograma ou na tomografia. Risco intermediário-alto exige monitorização pelo risco de piora.
 <!-- faq: Como estratificar o TEP sem instabilidade? => Com o escore PESI, troponina e sinais de disfunção do ventrículo direito no ecocardiograma ou na tomografia. -->
-<!-- faq: Por que monitorar o TEP de risco intermediário-alto? => Pelo risco de piora hemodinâmica. -->
+<!-- faq: Por que monitorar o TEP de risco intermediário-alto? => Pelo risco de piora. -->
 
 ## 3. Conduta
 
