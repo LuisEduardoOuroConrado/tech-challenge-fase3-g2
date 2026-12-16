@@ -2,6 +2,7 @@
 
 import importlib
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Annotated
 
@@ -61,12 +62,13 @@ def info() -> None:
     console.print(tabela)
 
 
-# O fluxo lê os pacientes das fixtures dos testes por padrão. Os 50 pacientes da parte B ficam em
-# data/processed/ (--pacientes data/processed/pacientes.json --exames data/processed/exames.json);
-# o RepositorioSQLite da parte D (data/hospital.db) entra depois.
-FIXTURES = Path("tests/fixtures")
-PACIENTES_PADRAO = FIXTURES / "pacientes.json"
-EXAMES_PADRAO = FIXTURES / "exames.json"
+# O fluxo lê os 50 pacientes sintéticos da parte B (data/processed/) e busca nos protocolos com
+# o BM25 da parte D (ADR 0004). O RepositorioSQLite da parte D (data/hospital.db) entra depois;
+# os testes passam as fixtures por --pacientes e --exames.
+PROCESSADOS = Path("data/processed")
+PACIENTES_PADRAO = PROCESSADOS / "pacientes.json"
+EXAMES_PADRAO = PROCESSADOS / "exames.json"
+PROTOCOLOS_PADRAO = Path("data/protocolos")
 DECISOES = ("aprovado", "editado", "rejeitado")
 AUDIT_PADRAO = Path("logs/audit.jsonl")
 
@@ -76,18 +78,27 @@ def fluxo(
     patient_id: str = typer.Argument(..., help="Código do paciente, ex.: PAC-0001."),
     pacientes: Annotated[Path, typer.Option(help="JSON de pacientes.")] = PACIENTES_PADRAO,
     exames: Annotated[Path, typer.Option(help="JSON de exames.")] = EXAMES_PADRAO,
+    protocolos: Annotated[
+        Path, typer.Option(help="Pasta dos protocolos em Markdown, indexados com BM25.")
+    ] = PROTOCOLOS_PADRAO,
     audit: Annotated[Path, typer.Option(help="Arquivo do audit log (JSONL).")] = AUDIT_PADRAO,
     decisao: str | None = typer.Option(
         None, help="aprovado, editado ou rejeitado; sem ela, a decisão é perguntada."
     ),
     revisor: str | None = typer.Option(None, help="Quem revisa (fictício na demo)."),
+    agora_em: str | None = typer.Option(
+        None,
+        "--agora",
+        help="Instante de referência dos alertas, ISO com fuso (ex.: 2026-12-01T15:00-03:00). "
+        "Sem ele, o relógio atual: os dados sintéticos são de dez/2026.",
+    ),
     texto_final: str | None = typer.Option(None, help="Conduta reescrita, se 'editado'."),
 ) -> None:
     """Roda o fluxo paciente_recebido de ponta a ponta, com a aprovação humana no terminal.
 
     O LLM vem de MEDASSIST_LLM (fake por padrão; ollama usa o modelo ajustado).
     """
-    from medassist.assistant.rag import BuscadorFixo
+    from medassist.assistant.rag import indexar_protocolos
     from medassist.assistant.tools.prontuario import RepositorioMemoria
     from medassist.domain import HumanReview, agora
     from medassist.flows import construir_grafo, iniciar, montar_dependencias, retomar
@@ -95,12 +106,26 @@ def fluxo(
 
     if decisao is not None and decisao not in DECISOES:
         raise typer.BadParameter(f"use um de {DECISOES}", param_hint="--decisao")
+    for caminho, opcao in ((pacientes, "--pacientes"), (exames, "--exames")):
+        if not caminho.is_file():
+            raise typer.BadParameter(f"arquivo não encontrado: {caminho}", param_hint=opcao)
+    if not protocolos.is_dir():
+        raise typer.BadParameter(f"pasta não encontrada: {protocolos}", param_hint="--protocolos")
+    relogio = agora
+    if agora_em is not None:
+        try:
+            instante = datetime.fromisoformat(agora_em)
+        except ValueError as erro:
+            raise typer.BadParameter(str(erro), param_hint="--agora") from erro
+        if instante.tzinfo is None:
+            raise typer.BadParameter("informe o fuso, ex.: -03:00", param_hint="--agora")
+        relogio = lambda: instante  # noqa: E731
 
     deps = montar_dependencias(
         repo=RepositorioMemoria.de_json(pacientes, exames),
-        # Sem protocolos indexados até o BM25 da parte D (ADR 0004): a sugestão cita o prontuário.
-        buscador=BuscadorFixo(),
+        buscador=indexar_protocolos(protocolos),
         audit=AuditLogger(audit),
+        relogio=relogio,
     )
     grafo = construir_grafo(deps)
     r = iniciar(grafo, patient_id)

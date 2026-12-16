@@ -9,7 +9,9 @@ from typer.testing import CliRunner
 from medassist.cli import app
 from medassist.safety.audit import AuditLogger
 
-FIXTURES = Path(__file__).parents[1] / "fixtures"
+RAIZ = Path(__file__).parents[2]
+FIXTURES = RAIZ / "tests" / "fixtures"
+PROTOCOLOS = RAIZ / "data" / "protocolos"
 runner = CliRunner()
 
 
@@ -26,6 +28,8 @@ def rodar(tmp_path, monkeypatch):
             str(FIXTURES / "pacientes.json"),
             "--exames",
             str(FIXTURES / "exames.json"),
+            "--protocolos",
+            str(PROTOCOLOS),
             "--audit",
             str(audit),
         ]
@@ -77,6 +81,54 @@ def test_paciente_inexistente_sai_com_erro(rodar):
 def test_decisao_invalida_na_opcao(rodar):
     resultado, _ = rodar("PAC-0001", "--decisao", "talvez")
     assert resultado.exit_code != 0
+
+
+def test_padrao_usa_dados_da_parte_b_e_busca_bm25(tmp_path, monkeypatch):
+    """Sem opções, o fluxo lê data/processed/ e indexa data/protocolos/ (spec 04, S2)."""
+    monkeypatch.setenv("MEDASSIST_LLM", "fake")
+    monkeypatch.chdir(RAIZ)
+    audit = tmp_path / "audit.jsonl"
+    args = ["fluxo", "PAC-0001", "--decisao", "rejeitado", "--revisor", "Dra. Demo"]
+    resultado = runner.invoke(app, [*args, "--audit", str(audit)])
+
+    assert resultado.exit_code == 0, resultado.output
+    trace = re.search(r"trace_id (\w{32})", resultado.output).group(1)
+    eventos = AuditLogger(audit).eventos(trace)
+    (busca,) = [e for e in eventos if e.node == "paciente_recebido.buscar_protocolos"]
+    refs = [s.ref for s in busca.sources]
+    assert refs and all(r.startswith("dor-toracica#") for r in refs)
+
+
+def test_pasta_de_protocolos_inexistente(tmp_path, monkeypatch):
+    monkeypatch.setenv("MEDASSIST_LLM", "fake")
+    monkeypatch.chdir(RAIZ)
+    resultado = runner.invoke(
+        app, ["fluxo", "PAC-0001", "--decisao", "rejeitado", "--protocolos", str(tmp_path / "nada")]
+    )
+    assert resultado.exit_code == 2
+    assert "pasta não encontrada" in resultado.output
+
+
+def test_agora_fixa_o_relogio_dos_alertas(rodar):
+    """Com --agora, o atraso dos pendentes é contado a partir dele, não do relógio da máquina."""
+    resultado, _ = rodar(
+        "PAC-0001",
+        "--decisao",
+        "rejeitado",
+        "--revisor",
+        "Dra. Demo",
+        "--agora",
+        "2026-12-01T15:00-03:00",
+    )
+    assert resultado.exit_code == 0, resultado.output
+    atrasos = [float(h) for h in re.findall(r"pendente há ([\d.]+) h", resultado.output)]
+    assert atrasos and max(atrasos) < 24
+
+
+def test_agora_sem_fuso_e_recusado(rodar):
+    resultado, _ = rodar("PAC-0001", "--decisao", "rejeitado", "--agora", "2026-12-01T15:00")
+    assert resultado.exit_code == 2
+    assert "fuso" in resultado.output
 
 
 @pytest.mark.llm_real

@@ -291,7 +291,7 @@ quando o módulo dela começar, adaptada e com teste. Nada de copiar código sem
 | `scripts/build_relatorio.py` + `reports/relatorio/estilo.css` | PDF a partir das seções em Markdown, com Mermaid, via Chrome headless; trocar repo, integrantes (sem o Alexandre) e capítulos | Pedro | S3/S4 |
 | `reports/secoes/<pessoa>-<tema>.md` | Cada um escreve a própria seção; o script junta | todos | S3 |
 | `.editorconfig` | Mesma codificação e mesmo final de linha para o grupo | Conrado | ✅ S0 |
-| `requirements.lock` | Versões travadas para o relatório e o vídeo serem reproduzíveis | Conrado | S2 |
+| `requirements.lock` | Versões travadas para o relatório e o vídeo serem reproduzíveis; job `lock` do CI instala por ele e roda os testes | Conrado | ✅ S2 |
 
 ### 12.2 Trazer adaptando
 

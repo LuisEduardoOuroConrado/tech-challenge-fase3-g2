@@ -249,8 +249,17 @@ checagem do nó `guardrails` até a regra `prescricao` real existir. Descobertas
 
 - O assistente grava os passos `assistente.*` no mesmo log e com o mesmo `trace_id`; eles fecham antes do
   evento `paciente_recebido.sugerir_conduta` que os chamou. O log reconstrói o grafo e o assistente juntos.
-- Até a base da parte B existir, `medassist fluxo` lê os pacientes de `tests/fixtures/` (`--pacientes`,
-  `--exames`) e roda sem protocolos indexados (`BuscadorFixo` vazio): a sugestão cita o prontuário.
+- ~~Até a base da parte B existir, `medassist fluxo` lê os pacientes de `tests/fixtures/` e roda sem protocolos
+  indexados (`BuscadorFixo` vazio).~~ Desde 16/12, `medassist fluxo` lê por padrão os 50 pacientes de
+  `data/processed/` e indexa `data/protocolos/` com o BM25 do PR #22 (`--protocolos` troca a pasta); os testes
+  continuam passando as fixtures. `--agora` fixa o relógio dos alertas: os dados são de 01/12/2026 e, com o
+  relógio real, todo pendente aparece com centenas de horas de atraso.
+- Com o BM25, a busca do nó `buscar_protocolos` (queixa + comorbidades) acha protocolo para **44 de 50**
+  pacientes; PAC-0001 → `dor-toracica#…`. Os 6 sem resultado (ex.: "vômitos com sangue e fezes escuras",
+  "falta de ar progressiva com febre") e PAC-0002/0004 (febre + confusão → `pneumonia#1.1`, não `sepse`) são
+  limitação léxica do BM25, medida no experimento A4 (spec 02/03). O `FakeLLM` cita as duas primeiras fontes do
+  contexto (prontuário e exame), então a demonstração com ele não mostra protocolo citado; com o modelo real,
+  as seções entram no contexto da mensagem.
 - A busca de protocolos continua em dobro (decisão pendente 1 acima).
 
 ### Dependências
