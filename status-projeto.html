@@ -265,8 +265,8 @@
 <script>
 (function () {
   /* ================== DADOS — atualize aqui ================== */
-  var ATUALIZADO = "2026-12-16";
-  var COMMIT = "266b9c1";
+  var ATUALIZADO = "2026-12-18";
+  var COMMIT = "1224478";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -277,6 +277,7 @@
 
   // Entregas realizadas: [data, pessoa, título, PR/commit, destaque]
   var EV = [
+    ["2026-12-18", "pedro", "S2 iniciada na main 1224478: receita e hashes da v1.1 (549/70/71), uma época Qwen e contrato A1/A2 definidos antes do teste; execução real e Ollama em andamento", "1224478", 1],
     ["2026-11-27", "conrado", "Enunciado transcrito e planejamento spec-driven v0.1", "aeab3e9", 1],
     ["2026-12-01", "conrado", "Plano dividido em 4 partes (A–D) após a saída do Alexandre; merge na main", "7c94f9a", 1],
     ["2026-12-01", "conrado", "Painel de status/evolução, AGENTS.md e CLAUDE.md", "04e534a ba2bf42", 0],
@@ -351,7 +352,7 @@
     ["2026-12-11", "rodrigo", "LangChain com <code>FakeLLM</code> respondendo com <code>sources[]</code>", "ok", "mergeado 11/12 · PR #11 (2e0fcfb)"],
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
-    ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
+    ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "warn", "Treino v1.1 e preparação da rodada em andamento"],
     ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "16/12 · CLI nos 50 pacientes da parte B + BM25 nos protocolos, com FakeLLM; falta o modelo no Ollama (teste llm_real, parte C)"],
     ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; protocolos e hospital.db prontos (PR #18): BM25 mergeado no PR #22 (recall@4 0,99); falta RepositorioSQLite; '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
     ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "warn", "12/12 · fontes e faixas de alerta no PR #18; 16/12 · pré-conferência por IA com 4 pontos; falta a segunda pessoa"],
