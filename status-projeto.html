@@ -265,8 +265,8 @@
 <script>
 (function () {
   /* ================== DADOS — atualize aqui ================== */
-  var ATUALIZADO = "2026-12-16";
-  var COMMIT = "266b9c1";
+  var ATUALIZADO = "2026-12-18";
+  var COMMIT = "1224478";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -320,6 +320,7 @@
     ["2026-12-16", "conrado", "Amostra de 40 exemplos do dataset revisada (pré-revisão por IA + revisão do Conrado): 32 ok, 8 com problema; achados A–D (resumos sem sinais vitais, corte na 1ª frase, palavra fora do contexto, exames pouco variados) → v1.1; pré-conferência das fontes aponta 4 pontos para a segunda pessoa", "8cc7a99", 1],
     ["2026-12-16", "conrado", "Documentos com a situação atualizada: planejamento sai de rascunho (pendências 1 e 7 fechadas, resta quem edita o vídeo), spec 01 aprovada no cabeçalho e no índice, README no status da S2", "", 0],
     ["2026-12-16", "conrado", "Dataset v1.1 na main (PR #26, mergeado por decisão do Conrado antes da confirmação do Pedro; o treino da S2 deve usar a v1.1): resumos citam sinais vitais fora da faixa, conduta com a seção inteira do protocolo, 2 FAQs sem palavra fora do contexto; mesmas contagens 549/70/71", "266b9c1", 1]
+    ["2026-12-18", "rodrigo", "RepositorioSQLite: o assistente lê o prontuário de <code>data/hospital.db</code> com conexão só leitura e SQL parametrizado; os testes do prontuário rodam nos dois repositórios e, nos 50 pacientes da parte B, o fluxo dá o mesmo resultado que com o JSON", "", 1],
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -353,7 +354,7 @@
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "todo", ""],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "todo", ""],
     ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "16/12 · CLI nos 50 pacientes da parte B + BM25 nos protocolos, com FakeLLM; falta o modelo no Ollama (teste llm_real, parte C)"],
-    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "warn", "audit log no PR #11; guardrails no PR #16; protocolos e hospital.db prontos (PR #18): BM25 mergeado no PR #22 (recall@4 0,99); falta RepositorioSQLite; '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
+    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "ok", "audit log no PR #11; guardrails no PR #16; BM25 no PR #22 (recall@4 0,99); RepositorioSQLite lê data/hospital.db (só leitura, SQL parametrizado) — falta só trocar o RepositorioMemoria no <code>medassist fluxo</code> (parte A); '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
     ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "warn", "12/12 · fontes e faixas de alerta no PR #18; 16/12 · pré-conferência por IA com 4 pontos; falta a segunda pessoa"],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],
