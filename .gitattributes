@@ -10,3 +10,7 @@ reports/finetune-s1/**/loss.csv -text -eol whitespace=cr-at-eol
 
 # Capturas brutas de terminal contêm CR e espaços de barras de progresso.
 reports/finetune-s1/*.log -text -eol -whitespace
+
+# Evidências S2 preservadas byte a byte para os hashes dos manifestos.
+reports/finetune-s2/**/loss.csv -text -eol whitespace=cr-at-eol
+reports/finetune-s2/*.log -text -eol -whitespace

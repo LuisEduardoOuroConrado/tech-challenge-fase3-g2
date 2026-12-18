@@ -35,3 +35,6 @@ Thumbs.db
 
 # Base SQLite gerada por `medassist dados gerar` (spec 01)
 data/hospital.db
+
+# Entrada pública externa da avaliação: URL, revisão e hash ficam no manifesto.
+data/external/

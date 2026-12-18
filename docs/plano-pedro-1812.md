@@ -36,3 +36,19 @@ mesclados; isso não implica suporte de ADAPTER Safetensors Qwen pelo servidor.
 
 Treino depende da T4 gratuita do Colab. A execução real, downloads, conversão e
 métricas só serão marcados como concluídos com evidência produzida nesta rodada.
+
+## Revisão técnica durante a execução
+
+- `main` inicial: 286 testes passaram (3 skips por stack opcional, 2 testes reais
+  excluídos). Os novos testes de avaliação cobrem rótulo fora do formato, fonte
+  inventada, receita bloqueável, ausência de evidência, falha de serviço,
+  truncamento, vazamento de gabarito e retomada com pedido diferente.
+- Exportação da base funcionou (GGUF Q4_K_M ≈ 940 MiB). A importação automática
+  do Ollama resultou em `TEMPLATE {{ .Prompt }}`: achado de formato corrigido
+  **antes de qualquer avaliação**. Fixado o template oficial do Qwen2.5 no
+  registro Ollama, blob `eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175`.
+  A avaliação exige ChatML nos papéis sistema/usuário/assistente e templates iguais.
+- PubMedQA oficial: revisão `1cbae8e92f72f20c8d3747cbb3bf5bc53554d997`,
+  1.000 itens; SHA-256 do JSON
+  `8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d`.
+  `LONG_ANSWER`, rótulo e previsões de raciocínio não são enviados ao modelo.
