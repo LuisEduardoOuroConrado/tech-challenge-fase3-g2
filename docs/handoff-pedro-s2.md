@@ -59,7 +59,7 @@ na retomada. O Ollama é acessado somente em localhost. Sem serviço ou modelo, 
 falhar: um resultado fake/skip não comprova este aceite.
 
 ```sh
-MEDASSIST_MODEL=medassist-ft python -m pytest -m llm_real -v
+MEDASSIST_LLM=ollama MEDASSIST_MODEL=medassist-ft python -m pytest -m llm_real -v
 MEDASSIST_LLM=ollama MEDASSIST_MODEL=medassist-ft medassist fluxo PAC-0001
 ```
 
