@@ -232,6 +232,7 @@ def main():
         Path("src/medassist/finetune/dataset.py"),
         Path("src/medassist/finetune/artefatos.py"),
         Path("notebooks/ollama-qwen2.5.tmpl"),
+        Path("notebooks/ollama-s2.json"),
     ]
     if subprocess.check_output(["git", "status", "--porcelain"], text=True).strip():
         raise ValueError("árvore modificada; congele o código antes da avaliação")
@@ -241,6 +242,7 @@ def main():
         "dataset_versao": "v1.1" if args.tarefa == "A1" else "PQA-L",
         "pubmedqa_revisao": PUBMEDQA_REVISAO if args.tarefa == "A2" else None,
         "exportacao_sha256": sha256_arquivo(args.exportacao),
+        "servidor_config": json.loads(Path("notebooks/ollama-s2.json").read_text()),
         "opcoes": opcoes,
         "identidades": identidades,
         "prompts_sha256": assinatura_receita([c["mensagens"] for c in casos]),

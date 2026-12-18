@@ -47,8 +47,15 @@ ambos são registrados no manifesto.
 
 ## Fluxo P0 com o modelo real
 
-Instale o app com `pip install -e '.[dev,ollama]'` e inicie `ollama serve`.
-O Ollama é acessado somente em localhost. Sem serviço ou modelo, o comando deve
+Instale o app com `pip install -e '.[dev,ollama]'` e inicie o servidor com a configuração registrada em `notebooks/ollama-s2.json`:
+
+```sh
+OLLAMA_HOST=127.0.0.1:11434 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve
+```
+
+O cache KV usa Q8_0 para ambos os modelos; isso é separado da quantização Q4_K_M
+dos pesos. A configuração entra na assinatura da avaliação e deve ser preservada
+na retomada. O Ollama é acessado somente em localhost. Sem serviço ou modelo, o comando deve
 falhar: um resultado fake/skip não comprova este aceite.
 
 ```sh
