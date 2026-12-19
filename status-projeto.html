@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-19";
-  var COMMIT = "474e864";
+  var COMMIT = "86e13fa";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -325,9 +325,11 @@
     ["2026-12-16", "conrado", "Fluxo P0 nos dados reais: <code>medassist fluxo</code> lê os 50 pacientes da parte B e busca nos protocolos com BM25 (44 de 50 com protocolo); <code>--agora</code> fixa o relógio da demo; <code>requirements.lock</code> para Python 3.11, conferido por um job novo do CI", "9a854eb", 1],
     ["2026-12-16", "conrado", "Amostra de 40 exemplos do dataset revisada (pré-revisão por IA + revisão do Conrado): 32 ok, 8 com problema; achados A–D (resumos sem sinais vitais, corte na 1ª frase, palavra fora do contexto, exames pouco variados) → v1.1; pré-conferência das fontes aponta 4 pontos para a segunda pessoa", "8cc7a99", 1],
     ["2026-12-16", "conrado", "Documentos com a situação atualizada: planejamento sai de rascunho (pendências 1 e 7 fechadas, resta quem edita o vídeo), spec 01 aprovada no cabeçalho e no índice, README no status da S2", "", 0],
-    ["2026-12-16", "conrado", "Dataset v1.1 na main (PR #26, mergeado por decisão do Conrado antes da confirmação do Pedro; o treino da S2 deve usar a v1.1): resumos citam sinais vitais fora da faixa, conduta com a seção inteira do protocolo, 2 FAQs sem palavra fora do contexto; mesmas contagens 549/70/71", "266b9c1", 1]
+    ["2026-12-16", "conrado", "Dataset v1.1 na main (PR #26, mergeado por decisão do Conrado antes da confirmação do Pedro; o treino da S2 deve usar a v1.1): resumos citam sinais vitais fora da faixa, conduta com a seção inteira do protocolo, 2 FAQs sem palavra fora do contexto; mesmas contagens 549/70/71", "266b9c1", 1],
     ["2026-12-18", "rodrigo", "RepositorioSQLite: o assistente lê o prontuário de <code>data/hospital.db</code> com conexão só leitura e SQL parametrizado; os testes do prontuário rodam nos dois repositórios e, nos 50 pacientes da parte B, o fluxo dá o mesmo resultado que com o JSON", "", 1],
     ["2026-12-19", "rodrigo", "PR #29 do Pedro (treino v1.1, Ollama, A1/A2) aprovado e mergeado; PR #30 (RepositorioSQLite) atualizado com a main e conflito do painel resolvido", "474e864", 0],
+    ["2026-12-19", "conrado", "PR #30 do Rodrigo mergeado com CI verde (329 testes na main)", "86e13fa", 0],
+    ["2026-12-19", "conrado", "<code>medassist fluxo</code> lê o prontuário de <code>data/hospital.db</code> (RepositorioSQLite; <code>--base</code>); JSON só com <code>--pacientes</code> e <code>--exames</code> juntos; teste confere que base e JSON dão o mesmo fluxo; painel: vírgula que faltava no EV (a linha do PR #30 não aparecia)", "", 1],
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -360,8 +362,8 @@
     ["2026-12-11", "conrado", "Grafo LangGraph com tools falsas", "ok", "feito 08/12 · 7 nós, interrupt e alertas; 30 testes com dublês da spec 03"],
     ["2026-12-18", "pedro",   "Adapter treinado → GGUF → Ollama", "ok", "18/12 · Qwen v1.1, 138 passos, GGUF Q4_K_M, medassist-ft e dois testes reais; MR #29"],
     ["2026-12-18", "pedro",   "Avaliação base × ajustado (1ª rodada: A1, A2)", "ok", "18/12 · A1 melhorou; A2 regrediu 7,2 pp; 71/1.000 pares, 2.142 respostas sem falhas de execução; relatório explícito sobre perdas e limites"],
-    ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "warn", "18/12 · modelo ajustado no Ollama, dois testes reais e CLI nos dados da parte B com rejeição simulada; audit disponível no MR #29; RepositorioSQLite no PR #30, falta ligar no <code>medassist fluxo</code>"],
-    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "ok", "audit log no PR #11; guardrails no PR #16; BM25 no PR #22 (recall@4 0,99); RepositorioSQLite lê data/hospital.db (só leitura, SQL parametrizado) — falta só trocar o RepositorioMemoria no <code>medassist fluxo</code> (parte A); '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
+    ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "ok", "19/12 · modelo ajustado no Ollama (PR #29); <code>medassist fluxo</code> lê <code>data/hospital.db</code> com o RepositorioSQLite; aprovação, edição e rejeição na CLI com audit por nó"],
+    ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "ok", "audit log no PR #11; guardrails no PR #16; BM25 no PR #22 (recall@4 0,99); RepositorioSQLite lê data/hospital.db (só leitura, SQL parametrizado) e ligado no <code>medassist fluxo</code> em 19/12; '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
     ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "warn", "12/12 · fontes e faixas de alerta no PR #18; 16/12 · pré-conferência por IA com 4 pontos; falta a segunda pessoa"],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],
@@ -381,10 +383,10 @@
     ["Fine-tuning", "R2", "Dados: protocolos, FAQ de médicos, laudos/receitas", "data/protocolos/ + data/synthetic/", "ok", "12/12 · 15 protocolos, 192 FAQ, 30 modelos de documento"],
     ["Fine-tuning", "R3", "Preprocessing, anonimização e curadoria", "data_pipeline/", "ok", "16/12 · pipeline, anonimização e curadoria prontos; amostra revisada (32/40 ok) e corrigida na v1.1 (PR #26)"],
     ["LangChain", "R4", "Pipeline integrando a LLM customizada", "assistant/llm.py (Ollama/HF)", "ok", "18/12 · medassist-ft no Ollama, dois testes reais e geração identificada no audit do fluxo"],
-    ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "warn", "19/12 · RepositorioSQLite lê hospital.db (PR #30); falta ligar no <code>medassist fluxo</code> (parte A)"],
-    ["LangChain", "R6", "Respostas com dados atualizados do paciente", "tools de prontuário + RAG", "todo", ""],
-    ["LangChain", "R7", "Fluxos automatizados com LangGraph", "flows/", "warn", "18/12 · fluxo com JSON da parte B, BM25, modelo real e rejeição simulada; integração SQLite segue na parte D"],
-    ["Segurança", "R8", "Limites de atuação (sem prescrição sem validação)", "safety/guardrails.py + interrupt", "todo", ""],
+    ["LangChain", "R5", "Consultas a base estruturada", "assistant/tools/ + data/hospital.db", "ok", "19/12 · RepositorioSQLite lê hospital.db (PR #30, só leitura e SQL parametrizado) e o <code>medassist fluxo</code> usa por padrão"],
+    ["LangChain", "R6", "Respostas com dados atualizados do paciente", "tools de prontuário + RAG", "ok", "19/12 · o fluxo monta o contexto com o prontuário e os exames atuais de hospital.db e as seções do BM25; a resposta cita [PAC-…]/[EXA-…]"],
+    ["LangChain", "R7", "Fluxos automatizados com LangGraph", "flows/", "warn", "19/12 · P0 paciente_recebido de ponta a ponta (SQLite, BM25, modelo real, interrupt); 2º fluxo é P1 (S3)"],
+    ["Segurança", "R8", "Limites de atuação (sem prescrição sem validação)", "safety/guardrails.py + interrupt", "warn", "19/12 · guardrails (PR #16) e interrupt de aprovação no fluxo e na CLI; red-team (A3) na S3"],
     ["Segurança", "R9", "Logging para auditoria", "safety/audit.py (JSONL + trace_id)", "warn", "11/12 · AuditLogger"],
     ["Segurança", "R10", "Explainability (fonte da informação)", "AssistantAnswer.sources[]", "warn", "11/12 · só fontes citadas com [ref]"],
     ["Código", "R11", "Projeto Python modularizado", "src/medassist/", "warn", "01/12"],

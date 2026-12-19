@@ -1,17 +1,21 @@
 """``medassist fluxo`` de ponta a ponta na CLI, com ``FakeLLM`` (spec 04, critério S2)."""
 
 import re
+import shutil
 from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
 
+from medassist.assistant.tools.prontuario import RepositorioMemoria
 from medassist.cli import app
+from medassist.data_pipeline.base import criar_base
 from medassist.safety.audit import AuditLogger
 
 RAIZ = Path(__file__).parents[2]
 FIXTURES = RAIZ / "tests" / "fixtures"
 PROTOCOLOS = RAIZ / "data" / "protocolos"
+PROCESSADOS = RAIZ / "data" / "processed"
 runner = CliRunner()
 
 
@@ -83,25 +87,79 @@ def test_decisao_invalida_na_opcao(rodar):
     assert resultado.exit_code != 0
 
 
-def test_padrao_usa_dados_da_parte_b_e_busca_bm25(tmp_path, monkeypatch):
-    """Sem opções, o fluxo lê data/processed/ e indexa data/protocolos/ (spec 04, S2)."""
+@pytest.fixture
+def base_parte_b(tmp_path, monkeypatch):
+    """Pasta de trabalho com ``data/hospital.db`` criado dos dados da parte B (a base é gerada e
+    fica fora do git) e ``data/protocolos`` do repositório; o fluxo roda sem opções de dados."""
     monkeypatch.setenv("MEDASSIST_LLM", "fake")
-    monkeypatch.chdir(RAIZ)
-    audit = tmp_path / "audit.jsonl"
-    args = ["fluxo", "PAC-0001", "--decisao", "rejeitado", "--revisor", "Dra. Demo"]
-    resultado = runner.invoke(app, [*args, "--audit", str(audit)])
+    memoria = RepositorioMemoria.de_json(
+        PROCESSADOS / "pacientes.json", PROCESSADOS / "exames.json"
+    )
+    (tmp_path / "data").mkdir()
+    criar_base(
+        tmp_path / "data" / "hospital.db", list(memoria.pacientes.values()), memoria.lista_exames
+    )
+    shutil.copytree(PROTOCOLOS, tmp_path / "data" / "protocolos")
+    monkeypatch.chdir(tmp_path)
+    return tmp_path
+
+
+def _rodar_padrao(*args):
+    resultado = runner.invoke(app, ["fluxo", *args])
+    trace = re.search(r"trace_id (\w{32})", resultado.output)
+    eventos = AuditLogger(Path("logs/audit.jsonl")).eventos(trace.group(1)) if trace else []
+    return resultado, eventos
+
+
+def test_padrao_le_hospital_db_e_busca_bm25(base_parte_b):
+    """Sem opções, o fluxo lê data/hospital.db (RepositorioSQLite) e indexa data/protocolos/."""
+    resultado, eventos = _rodar_padrao(
+        "PAC-0001", "--decisao", "rejeitado", "--revisor", "Dra. Demo"
+    )
 
     assert resultado.exit_code == 0, resultado.output
-    trace = re.search(r"trace_id (\w{32})", resultado.output).group(1)
-    eventos = AuditLogger(audit).eventos(trace)
+    (carga,) = [e for e in eventos if e.node == "paciente_recebido.carregar_paciente"]
+    assert [s.ref for s in carga.sources][0] == "PAC-0001"
     (busca,) = [e for e in eventos if e.node == "paciente_recebido.buscar_protocolos"]
     refs = [s.ref for s in busca.sources]
     assert refs and all(r.startswith("dor-toracica#") for r in refs)
 
 
-def test_pasta_de_protocolos_inexistente(tmp_path, monkeypatch):
+def test_base_e_json_dao_o_mesmo_fluxo(base_parte_b):
+    """Mesmo paciente pela base e pelos JSON da parte B: mesmas decisões e fontes por nó."""
+    args = ["PAC-0001", "--decisao", "aprovado", "--revisor", "Dra. Demo", "--agora"]
+    args.append("2026-12-01T15:00-03:00")
+    _, pela_base = _rodar_padrao(*args)
+    json_ = ["--pacientes", str(PROCESSADOS / "pacientes.json")]
+    json_ += ["--exames", str(PROCESSADOS / "exames.json")]
+    _, pelo_json = _rodar_padrao(*args, *json_)
+
+    def resumo(eventos):
+        return [(e.node, e.decision, [s.ref for s in e.sources]) for e in eventos]
+
+    assert pela_base and resumo(pela_base) == resumo(pelo_json)
+
+
+def test_base_inexistente_explica_como_criar(tmp_path, monkeypatch):
     monkeypatch.setenv("MEDASSIST_LLM", "fake")
-    monkeypatch.chdir(RAIZ)
+    resultado = runner.invoke(
+        app,
+        ["fluxo", "PAC-0001", "--base", str(tmp_path / "nada.db"), "--protocolos", str(PROTOCOLOS)],
+    )
+    assert resultado.exit_code == 2
+    assert "medassist dados base" in resultado.output
+
+
+def test_pacientes_sem_exames_e_recusado(tmp_path, monkeypatch):
+    monkeypatch.setenv("MEDASSIST_LLM", "fake")
+    resultado = runner.invoke(
+        app, ["fluxo", "PAC-0001", "--pacientes", str(FIXTURES / "pacientes.json")]
+    )
+    assert resultado.exit_code == 2
+    assert "juntos" in resultado.output
+
+
+def test_pasta_de_protocolos_inexistente(base_parte_b, tmp_path):
     resultado = runner.invoke(
         app, ["fluxo", "PAC-0001", "--decisao", "rejeitado", "--protocolos", str(tmp_path / "nada")]
     )
