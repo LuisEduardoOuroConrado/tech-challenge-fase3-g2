@@ -4,14 +4,19 @@
 Cada dado vira um ``Source`` com ``ref`` exato (``PAC-0001``, ``EXA-00003``), que a LLM cita e a
 interface mostra.
 
-Situação (S1): ``RepositorioMemoria`` (fixtures/JSON). O ``RepositorioSQLite`` entra quando a
-base da parte B (``data/hospital.db``) existir.
+Dois repositórios com a mesma interface (os mesmos testes rodam nos dois):
+
+- ``RepositorioSQLite``: lê ``data/hospital.db`` (esquema da spec 01, gravado por
+  ``data_pipeline.base.criar_base``), só leitura e com SQL parametrizado;
+- ``RepositorioMemoria``: fixtures e JSON, para testes e demonstração sem a base.
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable
+import sqlite3
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -55,6 +60,82 @@ class RepositorioMemoria:
             for e in self.lista_exames
             if e.patient_id == patient_id and (status is None or e.status == status)
         ]
+
+
+CAMINHO_BASE = Path("data/hospital.db")
+
+# Mesmo mapeamento de data_pipeline.base (tabela paciente_itens → campos do Patient). Um teste
+# confere que este repositório devolve exatamente o que ler_base devolve, para não divergirem.
+_ITENS = {
+    "comorbidade": "comorbidades",
+    "alergia": "alergias",
+    "medicamento": "medicamentos_em_uso",
+}
+_VITAIS = ("pa_sistolica", "pa_diastolica", "fc", "fr", "temperatura", "spo2", "glicemia_capilar")
+
+
+class RepositorioSQLite:
+    """Prontuário em ``data/hospital.db``: uma consulta por chamada, só leitura.
+
+    - **Só leitura** (``mode=ro``): o assistente nunca altera o prontuário; nem um bug consegue.
+    - **SQL parametrizado** (``?``): o código do paciente nunca vira parte do SQL, então um texto
+      como ``"PAC-0001' OR '1'='1"`` é só um código inexistente (sem injeção de SQL).
+    - **Uma conexão por consulta**: conexão SQLite não é compartilhável entre threads por padrão,
+      e o Streamlit atende em mais de uma. Abrir um arquivo local custa microssegundos.
+    """
+
+    def __init__(self, caminho: Path | str = CAMINHO_BASE) -> None:
+        self.caminho = Path(caminho)
+        if not self.caminho.exists():
+            raise FileNotFoundError(f"{self.caminho} não existe; rode `medassist dados base`")
+        # URI com mode=ro: o SQLite recusa qualquer escrita nesta conexão.
+        self._uri = self.caminho.resolve().as_uri() + "?mode=ro"
+
+    @contextmanager
+    def _conexao(self) -> Iterator[sqlite3.Connection]:
+        con = sqlite3.connect(self._uri, uri=True)
+        con.row_factory = sqlite3.Row
+        try:
+            yield con
+        finally:
+            con.close()
+
+    def paciente(self, patient_id: str) -> Patient | None:
+        with self._conexao() as con:
+            linha = con.execute("SELECT * FROM pacientes WHERE id = ?", (patient_id,)).fetchone()
+            if linha is None:
+                return None
+            listas: dict[str, list[str]] = {campo: [] for campo in _ITENS.values()}
+            for item in con.execute(
+                "SELECT tipo, valor FROM paciente_itens WHERE patient_id = ? ORDER BY tipo, ordem",
+                (patient_id,),
+            ):
+                listas[_ITENS[item["tipo"]]].append(item["valor"])
+            sv = con.execute(
+                "SELECT * FROM sinais_vitais WHERE patient_id = ?", (patient_id,)
+            ).fetchone()
+        vitais = None
+        if sv is not None:
+            vitais = {k: sv[k] for k in (*_VITAIS, "aferido_em") if sv[k] is not None}
+        return Patient(
+            id=linha["id"],
+            idade=linha["idade"],
+            sexo=linha["sexo"],
+            queixa_principal=linha["queixa_principal"],
+            sinais_vitais=vitais,
+            atualizado_em=linha["atualizado_em"],
+            **listas,
+        )
+
+    def exames(self, patient_id: str, status: StatusExame | None = None) -> list[Exam]:
+        sql = "SELECT * FROM exames WHERE patient_id = ?"
+        parametros: tuple[str, ...] = (patient_id,)
+        if status is not None:
+            sql += " AND status = ?"
+            parametros += (status,)
+        with self._conexao() as con:
+            linhas = con.execute(sql + " ORDER BY id", parametros).fetchall()
+        return [Exam.model_validate(dict(linha)) for linha in linhas]
 
 
 # ---------------------------------------------------------------- texto das fontes
