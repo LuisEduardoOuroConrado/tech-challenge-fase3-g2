@@ -99,4 +99,6 @@ v1.1 acima.
 ---
 
 Pré-revisão: Claude (IA), 16/12/2026 · Revisão da amostra: **Luis Conrado, 16/12/2026** ·
-Conferência das fontes por segunda pessoa: ______
+Conferência das fontes por segunda pessoa: **não feita**. Em 19/12 o autor (Luis Conrado) conferiu os 4 pontos
+com busca nas fontes públicas e apoio de IA, sem mudar o texto dos protocolos (dataset v1.1 mantido):
+[`fontes-protocolos.md`](fontes-protocolos.md), seção "Conferência de 19/12".
