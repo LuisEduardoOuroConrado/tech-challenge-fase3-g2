@@ -68,12 +68,18 @@ def info() -> None:
 BASE_PADRAO = Path("data/hospital.db")
 PROTOCOLOS_PADRAO = Path("data/protocolos")
 DECISOES = ("aprovado", "editado", "rejeitado")
+GRAFOS = ("paciente_recebido", "triagem")
 AUDIT_PADRAO = Path("logs/audit.jsonl")
 
 
 @app.command()
 def fluxo(
     patient_id: str = typer.Argument(..., help="Código do paciente, ex.: PAC-0001."),
+    grafo_nome: str = typer.Option(
+        "paciente_recebido",
+        "--grafo",
+        help="paciente_recebido (conduta inicial) ou triagem (NEWS2 + passagem SBAR).",
+    ),
     base: Annotated[
         Path, typer.Option(help="Base SQLite do prontuário (crie com `medassist dados base`).")
     ] = BASE_PADRAO,
@@ -99,16 +105,24 @@ def fluxo(
     ),
     texto_final: str | None = typer.Option(None, help="Conduta reescrita, se 'editado'."),
 ) -> None:
-    """Roda o fluxo paciente_recebido de ponta a ponta, com a aprovação humana no terminal.
+    """Roda um fluxo de ponta a ponta, com a aprovação humana no terminal.
 
     O LLM vem de MEDASSIST_LLM (fake por padrão; ollama usa o modelo ajustado).
     """
     from medassist.assistant.rag import indexar_protocolos
     from medassist.assistant.tools.prontuario import RepositorioMemoria, RepositorioSQLite
     from medassist.domain import HumanReview, agora
-    from medassist.flows import construir_grafo, iniciar, montar_dependencias, retomar
+    from medassist.flows import (
+        construir_grafo,
+        construir_grafo_triagem,
+        iniciar,
+        montar_dependencias,
+        retomar,
+    )
     from medassist.safety.audit import AuditLogger
 
+    if grafo_nome not in GRAFOS:
+        raise typer.BadParameter(f"use um de {GRAFOS}", param_hint="--grafo")
     if decisao is not None and decisao not in DECISOES:
         raise typer.BadParameter(f"use um de {DECISOES}", param_hint="--decisao")
     if (pacientes is None) != (exames is None):
@@ -142,7 +156,7 @@ def fluxo(
         audit=AuditLogger(audit),
         relogio=relogio,
     )
-    grafo = construir_grafo(deps)
+    grafo = (construir_grafo_triagem if grafo_nome == "triagem" else construir_grafo)(deps)
     r = iniciar(grafo, patient_id)
     console.print(f"[bold]trace_id[/bold] {r.trace_id}")
 

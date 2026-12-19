@@ -13,7 +13,7 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 **Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
 (painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
 
-> Status: **S2 — P0 completo (19/12).** Specs A–D aprovadas; dataset v1.1; modelo Qwen2.5-1.5B ajustado (QLoRA) no Ollama com avaliação A1/A2 (PR #29); fluxo `paciente_recebido` lendo `data/hospital.db` (`RepositorioSQLite`), com BM25, guardrails, aprovação humana e audit log. App Streamlit pronto (19/12, `medassist app`); 2º fluxo e red-team na S3; versão final na S4.
+> Status: **S2 — P0 completo (19/12).** Specs A–D aprovadas; dataset v1.1; modelo Qwen2.5-1.5B ajustado (QLoRA) no Ollama com avaliação A1/A2 (PR #29); fluxo `paciente_recebido` lendo `data/hospital.db` (`RepositorioSQLite`), com BM25, guardrails, aprovação humana e audit log. App Streamlit (`medassist app`) e 2º fluxo `triagem` (NEWS2 + SBAR) prontos em 19/12; red-team na S3; versão final na S4.
 
 ## Instalação
 
@@ -40,6 +40,7 @@ medassist info        # módulos e responsáveis
 medassist fluxo PAC-0001                                     # fluxo paciente_recebido; pede a decisão
 medassist fluxo PAC-0001 --decisao aprovado --revisor "Dra. Demo"   # sem perguntar
 medassist fluxo PAC-0001 --agora 2026-12-01T15:00-03:00      # relógio fixo, para a demonstração
+medassist fluxo PAC-0001 --grafo triagem                     # 2º fluxo: NEWS2 + passagem SBAR
 ```
 
 `medassist fluxo` roda o grafo LangGraph de ponta a ponta: sugestão com fontes, aprovação humana no terminal e
@@ -47,7 +48,9 @@ alertas. O LLM vem de `MEDASSIST_LLM` (`fake` por padrão; `ollama` usa o modelo
 `logs/audit.jsonl` com o `trace_id` mostrado na tela. Por padrão o fluxo lê o prontuário de `data/hospital.db`
 (50 pacientes sintéticos da parte B, conexão só leitura) e busca nos protocolos de `data/protocolos/` com BM25
 (ADR 0004). A base é gerada e fica fora do git: num clone novo, rode antes `medassist dados base`. `--base` troca a
-base, `--pacientes` e `--exames` (juntos) usam arquivos JSON no lugar dela e `--protocolos` troca a pasta. Os dados são de dezembro/2026: sem `--agora`, os alertas de
+base, `--pacientes` e `--exames` (juntos) usam arquivos JSON no lugar dela e `--protocolos` troca a pasta.
+`--grafo triagem` roda o 2º fluxo: NEWS2 calculado em Python (protocolo `deterioracao-clinica#1.3`), passagem de
+caso SBAR redigida pela LLM e aprovada pelo humano, e o alerta do escore (spec 04 §2.1). Os dados são de dezembro/2026: sem `--agora`, os alertas de
 exame pendente contam o atraso até o relógio atual.
 
 ## App Streamlit ([spec 04 §3](specs/04-contratos-fluxos-app.md))

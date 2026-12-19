@@ -109,3 +109,13 @@ def test_execucoes_e_linha_do_tempo_de_um_fluxo(servicos):
 
 def test_log_vazio_nao_tem_execucoes(servicos):
     assert execucoes(servicos.audit) == []
+
+
+def test_servicos_tem_os_dois_fluxos(servicos):
+    from medassist.app.servicos import FLUXOS
+
+    assert set(servicos.grafos) == set(FLUXOS) == {"paciente_recebido", "triagem"}
+    r = iniciar(servicos.grafos["triagem"], "PAC-0001")
+    assert r.situacao == "aguardando_revisao"
+    (alerta,) = r.pendente["alertas_previstos"]
+    assert alerta.motivo.startswith("[news2] NEWS2")

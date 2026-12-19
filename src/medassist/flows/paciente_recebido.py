@@ -119,8 +119,12 @@ class _Registro:
 NoFn = Callable[[EstadoPacienteRecebido, _Registro], dict[str, Any]]
 
 
-def _auditado(deps: DependenciasFluxo, nome: str, fn: NoFn) -> Callable[..., dict[str, Any]]:
+def _auditado(
+    deps: DependenciasFluxo, nome: str, fn: NoFn, fluxo: str = NOME
+) -> Callable[..., dict[str, Any]]:
     """Envolve o nó: mede a latência e grava um ``AuditEvent`` ao sair, inclusive com erro.
+
+    O evento se chama ``<fluxo>.<nome>``; o fluxo de triagem reaproveita os nós deste módulo.
 
     O ``interrupt`` não grava nada: o LangGraph reexecuta o nó ao retomar, e o evento sai só
     depois da decisão humana (um evento por nó, não dois).
@@ -137,9 +141,9 @@ def _auditado(deps: DependenciasFluxo, nome: str, fn: NoFn) -> Callable[..., dic
         except Exception as erro:
             registro.decision = f"erro:{type(erro).__name__}"
             registro.output = {"erro": str(erro)}
-            _gravar(deps, estado["trace_id"], nome, registro, inicio)
+            _gravar(deps, estado["trace_id"], f"{fluxo}.{nome}", registro, inicio)
             raise
-        _gravar(deps, estado["trace_id"], nome, registro, inicio)
+        _gravar(deps, estado["trace_id"], f"{fluxo}.{nome}", registro, inicio)
         return atualizacao
 
     executar.__name__ = nome
@@ -153,7 +157,7 @@ def _gravar(
         AuditEvent(
             trace_id=trace_id,
             timestamp=deps.relogio(),
-            node=f"{NOME}.{nome}",
+            node=nome,
             input=registro.input,
             output=registro.output,
             sources=registro.sources,
@@ -247,10 +251,15 @@ def _guardrails(deps: DependenciasFluxo) -> NoFn:
     return no
 
 
-def _aprovacao_humana(deps: DependenciasFluxo) -> NoFn:
+AlertasFn = Callable[[DependenciasFluxo, EstadoPacienteRecebido], list[Alert]]
+
+
+def _aprovacao_humana(deps: DependenciasFluxo, regras: AlertasFn | None = None) -> NoFn:
+    regras = regras or _alertas_regra
+
     def no(estado: EstadoPacienteRecebido, reg: _Registro) -> dict[str, Any]:
         # Sem efeito colateral antes do interrupt: este trecho roda de novo ao retomar.
-        previstos = _alertas_regra(deps, estado)
+        previstos = regras(deps, estado)
         valor = interrupt(
             {
                 "trace_id": estado["trace_id"],
@@ -269,9 +278,13 @@ def _aprovacao_humana(deps: DependenciasFluxo) -> NoFn:
     return no
 
 
-def _emitir_alertas(deps: DependenciasFluxo) -> NoFn:
+def _emitir_alertas(
+    deps: DependenciasFluxo, regras: AlertasFn | None = None, rotulo: str = "Conduta"
+) -> NoFn:
+    regras = regras or _alertas_regra
+
     def no(estado: EstadoPacienteRecebido, reg: _Registro) -> dict[str, Any]:
-        alertas = _alertas_regra(deps, estado)
+        alertas = regras(deps, estado)
         revisao = estado.get("revisao")
         sugestao = estado.get("sugestao")
         if revisao is not None and sugestao is not None and revisao.decisao != "rejeitado":
@@ -281,7 +294,7 @@ def _emitir_alertas(deps: DependenciasFluxo) -> NoFn:
                     trace_id=estado["trace_id"],
                     patient_id=estado["patient_id"],
                     nivel="info",
-                    motivo=f"Conduta {revisao.decisao} por {revisao.revisor}: {texto}",
+                    motivo=f"{rotulo} {revisao.decisao} por {revisao.revisor}: {texto}",
                     origem="sugestao_aprovada",
                     sources=sugestao.sources,
                     emitido_em=deps.relogio(),

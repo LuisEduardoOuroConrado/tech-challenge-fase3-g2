@@ -42,7 +42,7 @@ def _iniciar_fluxo(at: AppTest) -> AppTest:
 def _decidir(at: AppTest, decisao: str, texto_final: str = "") -> AppTest:
     (radio,) = [r for r in at.radio if r.label == "Decisão"]
     radio.set_value(decisao)
-    (conduta,) = [t for t in at.text_area if t.label.startswith("Conduta final")]
+    (conduta,) = [t for t in at.text_area if t.label.startswith("Texto final")]
     conduta.set_value(texto_final)
     (enviar,) = [b for b in at.button if b.label == "Registrar decisão"]
     enviar.click().run()
@@ -169,3 +169,16 @@ def test_comando_app_recusa_relogio_sem_fuso():
 
     resultado = CliRunner().invoke(app, ["app", "--agora", "2026-12-01T15:00"])
     assert resultado.exit_code == 2
+
+
+def test_fluxo_de_triagem_pelo_app(ambiente):
+    at = _abrir()
+    (fluxo,) = [r for r in at.radio if r.label == "Fluxo"]
+    fluxo.set_value("triagem").run()
+    at = _iniciar_fluxo(at)
+    assert "Passagem de caso SBAR — aguardando aprovação" in _textos(at)
+
+    at = _decidir(at, "Aprovar")
+    assert "Fluxo concluído." in _textos(at)
+    nos = [e.node for e in ambiente.eventos()]
+    assert "triagem.calcular_news2" in nos and nos[-1] == "triagem.emitir_alertas"

@@ -93,13 +93,36 @@ flowchart TD
   EA --> FIM2([fim: concluído<br/>alertas de regra + conduta aprovada])
 ```
 
-- **R7** — o grafo automatiza a sequência do enunciado: paciente → exames pendentes → sugestão → alertas.
+- **R7** — o grafo automatiza a sequência do enunciado: paciente → exames pendentes → sugestão → alertas. O
+  2º fluxo (`triagem`, seção 3.1) reaproveita os mesmos nós de aprovação e de auditoria.
 - **R8** — a conduta só vira alerta depois de um `HumanReview` `aprovado` ou `editado`. O grafo para no
   `interrupt`, o checkpointer guarda o estado (o `thread_id` é o `trace_id`) e `retomar` valida a decisão antes
   de continuar. Sugestão retida pelo guardrail não vai para aprovação; os alertas de regra saem do mesmo jeito,
   porque não dependem da LLM.
 - **Alertas** (`flows/alertas.py`) são funções puras: exame crítico, exame pendente há mais de 4 h e sinais vitais
   fora da faixa (PA, SpO₂, FC, FR, temperatura, glicemia), cada um com a fonte que o disparou.
+
+### 3.1 Fluxo `triagem` (NEWS2 + passagem SBAR)
+
+```mermaid
+flowchart TD
+  I([início: patient_id]) --> CP[carregar_paciente]
+  CP -- inexistente / sem sinais vitais --> FIM([fim: encerrado])
+  CP --> EP[verificar_exames_pendentes]
+  EP --> NW[calcular_news2<br/>Python: FR, SpO2, PA, FC, T]
+  NW --> BP[buscar_protocolos<br/>deterioração clínica]
+  BP --> SB[redigir_sbar<br/>LLM redige com o escore pronto]
+  SB --> GR[guardrails]
+  GR -- bloqueada --> EA[emitir_alertas]
+  GR -- aprovada --> AH{{aprovacao_humana<br/>interrupt}}
+  AH --> EA
+  EA --> FIM2([fim: alerta do NEWS2 + SBAR aprovado])
+```
+
+O escore e a faixa (≥ 7 time de resposta rápida; ≥ 5 ou 3 num parâmetro, avaliação urgente) saem do Python,
+com a fonte `deterioracao-clinica#1.3`; a LLM só redige a passagem de caso, que vira alerta depois da
+validação humana. Consciência e O₂ suplementar não estão no prontuário sintético e aparecem como "não
+registrados" (escore parcial). Detalhes na [spec 04 §2.1](../specs/04-contratos-fluxos-app.md).
 
 ## 4. Aprovação humana na CLI e no app
 

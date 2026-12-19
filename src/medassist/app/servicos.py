@@ -23,8 +23,19 @@ from medassist.assistant.rag import indexar_protocolos
 from medassist.assistant.tools.prontuario import RepositorioSQLite
 from medassist.data_pipeline.base import ler_base
 from medassist.domain import AssistantAnswer, Exam, Patient, agora
-from medassist.flows import DependenciasFluxo, construir_grafo, montar_dependencias
+from medassist.flows import (
+    DependenciasFluxo,
+    construir_grafo,
+    construir_grafo_triagem,
+    montar_dependencias,
+)
 from medassist.safety.audit import AuditLogger
+
+# Fluxos LangGraph que o app oferece: nome → (rótulo na tela, rótulo do texto da LLM).
+FLUXOS = {
+    "paciente_recebido": ("Paciente recebido (conduta inicial)", "Sugestão de conduta"),
+    "triagem": ("Triagem NEWS2 (passagem de caso SBAR)", "Passagem de caso SBAR"),
+}
 
 
 def ler_instante(texto: str) -> datetime:
@@ -66,8 +77,13 @@ class Servicos:
     pacientes: list[Patient]
     exames: dict[str, list[Exam]]
     deps: DependenciasFluxo
-    grafo: CompiledStateGraph
+    grafos: dict[str, CompiledStateGraph]  # um por fluxo de FLUXOS, mesmas dependências
     audit: AuditLogger
+
+    @property
+    def grafo(self) -> CompiledStateGraph:
+        """O fluxo principal, ``paciente_recebido``."""
+        return self.grafos["paciente_recebido"]
 
 
 def criar_servicos(config: ConfigApp, *, llm: BaseChatModel | None = None) -> Servicos:
@@ -101,7 +117,10 @@ def criar_servicos(config: ConfigApp, *, llm: BaseChatModel | None = None) -> Se
         pacientes=pacientes,
         exames=por_paciente,
         deps=deps,
-        grafo=construir_grafo(deps),
+        grafos={
+            "paciente_recebido": construir_grafo(deps),
+            "triagem": construir_grafo_triagem(deps),
+        },
         audit=audit,
     )
 
