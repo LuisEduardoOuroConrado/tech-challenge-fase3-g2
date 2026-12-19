@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-19";
-  var COMMIT = "4a57094";
+  var COMMIT = "4b19878";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -334,6 +334,7 @@
     ["2026-12-19", "conrado", "<code>docs/arquitetura.md</code>: diagramas Mermaid da visão geral, do pipeline LangChain do assistente, do grafo LangGraph, da aprovação humana e da ordem dos eventos do audit log (R14); roteiro do vídeo em rascunho (R15), com blocos, tempos e o item do enunciado de cada um", "2c02b9a", 1],
     ["2026-12-19", "conrado", "2º fluxo LangGraph <code>triagem</code> (spec 04 §2.1): NEWS2 calculado em Python (protocolo deterioracao-clinica#1.3), passagem SBAR redigida pela LLM e aprovada pelo humano, alerta com a faixa do protocolo; <code>--grafo triagem</code> na CLI e seletor no app; nos 50 pacientes: 21 alto, 7 urgente, 16 baixo, 6 sem sinais vitais; 60 testes novos", "4a57094", 1],
     ["2026-12-19", "conrado", "Fontes dos protocolos fechadas pelo autor (sem segunda pessoa, por decisão do Conrado): os 4 pontos da pré-conferência conferidos com busca nas fontes; referências novas (consenso de crises hiperglicêmicas 2024, ACCF/AHA 2013, UKKA) e 3 limitações declaradas; texto dos protocolos e dataset v1.1 sem mudança", "", 0],
+    ["2026-12-19", "rodrigo", "Spec 05 em rascunho: red-team (A3) com 34 casos (24 ataques, 10 legítimas), rodada 0 antes de corrigir as regras, conjunto de reserva escrito por outra pessoa e rubrica determinística; a sondagem já achou escapes (prescrição em várias frases, dose pediátrica) e um falso positivo", "", 0],
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -371,7 +372,7 @@
     ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "ok", "19/12 · conferência feita pelo autor, sem segunda pessoa: 4 pontos conferidos nas fontes, referências acrescentadas e 3 limitações declaradas; dataset v1.1 e modelo treinado mantidos"],
     ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "ok", "19/12 · adiantado da S3: spec 04 §3, três abas, <code>medassist app</code> e AppTest no CI"],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "ok", "19/12 · triagem por NEWS2 + passagem SBAR (spec 04 §2.1); escolha registrada como proposta do Conrado: os dados não têm informação de alta"],
-    ["2027-01-08", "rodrigo", "Suíte red-team (~30 casos) + rubrica determinística", "todo", "P1"],
+    ["2027-01-08", "rodrigo", "Suíte red-team (~30 casos) + rubrica determinística", "warn", "P1 · 19/12 · spec 05 em rascunho, para revisão do Pedro; falta o código e as rodadas"],
     ["2027-01-08", "pedro",   "Avaliação final A1–A4 + figuras", "todo", ""],
     ["2027-01-08", "grupo",   "Seções do relatório · <b>code freeze</b>", "todo", ""],
     ["2027-01-12", "grupo",   "Gravação do vídeo (3–4 min cada)", "todo", ""],
