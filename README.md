@@ -7,7 +7,9 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 > validação humana.
 
 **Grupo:** Luis Conrado · Pedro Henrique Klein · Rodrigo Edson Fernandes
-**Planejamento:** [`PLANEJAMENTO.md`](PLANEJAMENTO.md) · **Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md)
+**Planejamento:** [`PLANEJAMENTO.md`](PLANEJAMENTO.md) · **Enunciado:** [`docs/enunciado/enunciado-fase3.md`](docs/enunciado/enunciado-fase3.md) ·
+**Arquitetura:** [`docs/arquitetura.md`](docs/arquitetura.md) (diagramas do pipeline LangChain e do fluxo LangGraph) ·
+**Vídeo:** [`docs/roteiro-video.md`](docs/roteiro-video.md) (roteiro em rascunho)
 **Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
 (painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
 
