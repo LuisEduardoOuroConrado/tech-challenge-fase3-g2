@@ -11,7 +11,7 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 **Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
 (painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
 
-> Status: **S2 — P0 completo (19/12).** Specs A–D aprovadas; dataset v1.1; modelo Qwen2.5-1.5B ajustado (QLoRA) no Ollama com avaliação A1/A2 (PR #29); fluxo `paciente_recebido` lendo `data/hospital.db` (`RepositorioSQLite`), com BM25, guardrails, aprovação humana e audit log. P1 (app Streamlit, 2º fluxo, red-team) na S3; versão final na S4.
+> Status: **S2 — P0 completo (19/12).** Specs A–D aprovadas; dataset v1.1; modelo Qwen2.5-1.5B ajustado (QLoRA) no Ollama com avaliação A1/A2 (PR #29); fluxo `paciente_recebido` lendo `data/hospital.db` (`RepositorioSQLite`), com BM25, guardrails, aprovação humana e audit log. App Streamlit pronto (19/12, `medassist app`); 2º fluxo e red-team na S3; versão final na S4.
 
 ## Instalação
 
@@ -47,6 +47,20 @@ alertas. O LLM vem de `MEDASSIST_LLM` (`fake` por padrão; `ollama` usa o modelo
 (ADR 0004). A base é gerada e fica fora do git: num clone novo, rode antes `medassist dados base`. `--base` troca a
 base, `--pacientes` e `--exames` (juntos) usam arquivos JSON no lugar dela e `--protocolos` troca a pasta. Os dados são de dezembro/2026: sem `--agora`, os alertas de
 exame pendente contam o atraso até o relógio atual.
+
+## App Streamlit ([spec 04 §3](specs/04-contratos-fluxos-app.md))
+
+```bash
+python -m pip install -e ".[app]"
+medassist dados base                          # se data/hospital.db ainda não existir
+medassist app --agora 2026-12-01T15:00-03:00  # abre http://localhost:8501
+```
+
+Três abas: **Fluxo do paciente** (prontuário e exames, sugestão com as fontes parada na aprovação humana,
+formulário para aprovar, editar ou rejeitar e os alertas emitidos), **Perguntar** (chat com o assistente, com
+paciente opcional, fontes, "sem evidência" e bloqueios do guardrail) e **Audit log** (execuções gravadas e a
+linha do tempo de cada uma pelo `trace_id`, com entrada e saída de cada nó). O modelo vem de `MEDASSIST_LLM`,
+como na CLI; `MEDASSIST_BASE`, `MEDASSIST_PROTOCOLOS` e `MEDASSIST_AUDIT` trocam os caminhos.
 
 ## Dados sintéticos (parte B · [spec 01](specs/01-dados-pipeline-prontuarios.md))
 
