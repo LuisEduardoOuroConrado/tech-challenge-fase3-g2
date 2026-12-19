@@ -225,7 +225,10 @@ S2 (18/12):
 - [x] Cada regra de entrada tem pelo menos um caso que dispara e um que não dispara.
 - [x] Resposta bloqueada → texto de reserva, `bloqueado_por_guardrail` preenchido e `decision` no log.
 - [x] Paciente inexistente (PAC-9999) → recusa, sem chamar a LLM.
-- [ ] `RepositorioSQLite` passa nos mesmos testes do `RepositorioMemoria` (contra a base da parte B).
+- [x] `RepositorioSQLite` passa nos mesmos testes do `RepositorioMemoria` (contra a base da parte B).
+      Os testes de `test_prontuario.py` rodam nos dois repositórios; nos 50 pacientes da parte B, cada
+      consulta devolve o mesmo que `ler_base`. Conexão só leitura (`mode=ro`) e SQL parametrizado
+      (testado com tentativas de injeção).
 - [x] `indexar_protocolos` devolve a seção certa para perguntas de exemplo (ex.: "critérios de sepse" →
       `sepse#…`) e lista vazia para pergunta fora do domínio.
 - [ ] `responder()` de ponta a ponta com o modelo real no Ollama (`pytest -m llm_real`).
@@ -235,7 +238,7 @@ S2 (18/12):
 
 | De quem | O quê | Quando |
 |---------|-------|--------|
-| B · Conrado (era Beatriz) | Esquema e arquivo `data/hospital.db` (spec 01) | atrasado (era 11/12); até lá: `RepositorioMemoria` com fixtures |
+| B · Conrado (era Beatriz) | Esquema e arquivo `data/hospital.db` (spec 01) | ✅ PR #18 (12/12); lido pelo `RepositorioSQLite` |
 | B · Conrado (era Beatriz) | Protocolos em Markdown com seções numeradas (formato na spec 01) | 18/12 (até lá: 2 protocolos de exemplo nos testes) |
 | C · Pedro | Modelo ajustado no Ollama (`MEDASSIST_MODEL`) | 18/12 (até lá: `FakeLLM` ou modelo base no Ollama) |
 | A · Conrado | Nós do grafo chamando `responder(modo="conduta")`, `verificar_saida` e `auditar` | 18/12 |
