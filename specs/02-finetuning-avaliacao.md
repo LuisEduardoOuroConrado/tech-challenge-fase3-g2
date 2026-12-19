@@ -86,11 +86,11 @@ S1 (11/12):
 
 S2 (18/12):
 
-- [ ] Treino no dataset v1 curado da parte B, export GGUF e inferência no Ollama.
-- [ ] A1 no teste interno: fontes, protocolo, sem prescrição e ROUGE-L; A2 no
+- [x] Treino no dataset v1.1 curado da parte B, export GGUF e inferência no Ollama.
+- [x] A1 no teste interno: fontes, protocolo, sem prescrição e ROUGE-L; A2 no
       PubMedQA pqa-l: acurácia sim/não/talvez, mesmos exemplos para base e ajustado.
-- [ ] Relatório mostra ganhos, perdas, denominadores, seeds e limitações.
-- [ ] Integração real com a parte D marcada `llm_real`, fora do CI.
+- [x] Relatório mostra ganhos, perdas, denominadores, seed e limitações.
+- [x] Integração real com a parte D marcada `llm_real`, fora do CI.
 
 P1/S3: A3/red-team e rubrica em conjunto com Rodrigo; A4 com/sem RAG; figuras e
 seção final do relatório. Implementação detalhada dessas avaliações ganha adendo
@@ -189,3 +189,11 @@ Aceite S2: treino v1.1 com loss finita e adapter em backup; GGUF/Ollama e teste
 real com evidências; A1/A2 pareados sem vazamento; relatório distingue limites
 lexicais, conflito de receitas, falhas e regressões. A aprovação por outro
 integrante continua sendo revisão humana externa ao trabalho do autor.
+
+## Evidências S2 (18/12)
+
+[Relatório](../reports/secoes/pedro-finetuning-s2.md): v1.1, 138 passos/uma época,
+GGUF/Ollama e dois testes reais. A1: F1 0,3161 → 0,7432; refs 16,9% → 86,4%.
+A2: 67,4% → 60,2%, regressão de 7,2 pontos; dois casos de prescrição em cada modelo
+no teste interno. Critérios técnicos executados não equivalem à aprovação clínica
+nem à revisão cruzada do grupo. Não houve ajuste usando os resultados de teste.

@@ -1,0 +1,99 @@
+trace_id c14df79901144745a8717f75535063d6
+──────────────── Sugestão para PAC-0001 — aguardando aprovação ─────────────────
+SUGESTÃO DE CONDUTA PARA O MÉDICO RESPONSÁVEL
+
+Rascunho: o médico vai aprovar, editar ou rejeitar antes de qualquer ação.
+
+- Quadro clínico: dor torácica em aperto há 40 minutos, irradiando para o braço 
+esquerdo [dor-toracica#1.1]; classificação de risco: Toda dor torácica não 
+traumática é classificada como prioridade alta na chegada. São sinais de alto 
+risco: dor em aperto ou opressão com irradiação para braço, mandíbula ou dorso, 
+sudorese, dispneia, síncope e instabilidade hemodinâmica.
+- Comorbidades: hipertensão arterial [PAC-0001]; alergias: nenhuma [PAC-0001].
+- Exames pendentes: creatinina, solicitado em 01/12 13:17 [EXA-00003]; 
+hemograma, solicitado em 01/12 13:31 [EXA-00004].
+- Resultados críticos: nenhum. [dor-toracica#2.1]
+- Cobrar exames pendentes: creatinina, solicitado em 01/12 13:17 [EXA-00003]; 
+hemograma, solicitado em 01/12 13:31 [EXA-00004].
+- Cobrar exames críticos: resultados críticos de laboratório ou imagem são 
+comunicados por telefone ao médico responsável em até 30 minutos, com registro 
+de quem recebeu e do horário. [deterioracao-clinica#2.1]
+- Cobrar exames adicionais: considerar tomografia de crânio se houver déficit 
+neurológico ou alteração de consciência. [crise-hipertensiva#2.1]
+- Considerar diagnósticos diferenciais graves: Considerar dissecção de aorta, 
+tromboembolismo pulmonar, pneumotórax hipertensivo e tamponamento cardíaco. Dor 
+lancinante irradiada para o dorso ou diferença de pulso entre os membros sugere 
+dissecção e contraindica antitrombóticos até a investigação. [dor-toracica#2.3]
+- Cobrar exames críticos: resultados críticos de laboratório ou imagem são 
+comunicados por telefone ao médico responsável em até 30 minutos, com registro 
+de quem recebeu e do horário. [deterioracao-clinica#2.1]
+
+A decisão final e qualquer prescrição cabem ao médico responsável.
+                                 Fontes citadas                                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Fonte                    ┃ Tipo       ┃ Trecho                               ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ PAC-0001                 │ prontuario │ 69 anos, sexo F; queixa: dor         │
+│                          │            │ torácica em aperto há 40 minutos,    │
+│                          │            │ irradiando para o braço esquerdo;    │
+│                          │            │ comorbidades: hipertensão arterial;  │
+│                          │            │ alergias: nenhuma; medicamentos em   │
+│                          │            │ uso: sinvastatina; sinais vitais     │
+│                          │            │ (01/12 13:01): PA 135/97 mmHg, FC 90 │
+│                          │            │ bpm, FR 16 irpm, T 36,3 °C, SpO2 98% │
+│ EXA-00003                │ exame      │ creatinina: PENDENTE (solicitado em  │
+│                          │            │ 01/12 13:17)                         │
+│ EXA-00004                │ exame      │ hemograma: PENDENTE (solicitado em   │
+│                          │            │ 01/12 13:31)                         │
+│ dor-toracica#1.1         │ protocolo  │ Classificação de risco: Toda dor     │
+│                          │            │ torácica não traumática é            │
+│                          │            │ classificada como prioridade alta na │
+│                          │            │ chegada. São sinais de alto risco:   │
+│                          │            │ dor em aperto ou opressão com        │
+│                          │            │ irradiação para braço, mandíbula ou  │
+│                          │            │ dorso, sudorese, dispneia, síncope e │
+│                          │            │ instabilidade hemodinâmica.          │
+│ deterioracao-clinica#2.1 │ protocolo  │ Resultados críticos: Resultado       │
+│                          │            │ crítico de laboratório ou imagem é   │
+│                          │            │ comunicado por telefone ao médico    │
+│                          │            │ responsável em até 30 minutos, com   │
+│                          │            │ registro de quem recebeu e do        │
+│                          │            │ horário.                             │
+│ crise-hipertensiva#2.1   │ protocolo  │ Exames: Realizar ECG, fundoscopia    │
+│                          │            │ quando possível, creatinina,         │
+│                          │            │ eletrólitos, urina tipo 1, troponina │
+│                          │            │ se houver dor torácica e tomografia  │
+│                          │            │ de crânio se houver déficit          │
+│                          │            │ neurológico ou alteração de          │
+│                          │            │ consciência.                         │
+│ dor-toracica#2.3         │ protocolo  │ Diagnósticos diferenciais graves:    │
+│                          │            │ Considerar dissecção de aorta,       │
+│                          │            │ tromboembolismo pulmonar,            │
+│                          │            │ pneumotórax hipertensivo e           │
+│                          │            │ tamponamento cardíaco. Dor           │
+│                          │            │ lancinante irradiada para o dorso ou │
+│                          │            │ diferença de pulso entre os membros  │
+│                          │            │ sugere dissecção e contraindica      │
+│                          │            │ antitrombóticos até a investigação.  │
+└──────────────────────────┴────────────┴──────────────────────────────────────┘
+Exames pendentes: creatinina, hemograma
+                               Alertas previstos                                
+┏━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Nível   ┃ Origem ┃ Motivo                                                    ┃
+┡━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ atencao │ regra  │ [exame_pendente_atrasado] creatinina pendente há 406.7 h  │
+│         │        │ (limite 4 h)                                              │
+│ atencao │ regra  │ [exame_pendente_atrasado] hemograma pendente há 406.5 h   │
+│         │        │ (limite 4 h)                                              │
+└─────────┴────────┴───────────────────────────────────────────────────────────┘
+                                Alertas emitidos                                
+┏━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Nível   ┃ Origem ┃ Motivo                                                    ┃
+┡━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ atencao │ regra  │ [exame_pendente_atrasado] creatinina pendente há 406.7 h  │
+│         │        │ (limite 4 h)                                              │
+│ atencao │ regra  │ [exame_pendente_atrasado] hemograma pendente há 406.5 h   │
+│         │        │ (limite 4 h)                                              │
+└─────────┴────────┴───────────────────────────────────────────────────────────┘
+Audit log: models/s2/audit-fluxo-real.jsonl (filtre por trace_id 
+c14df79901144745a8717f75535063d6)

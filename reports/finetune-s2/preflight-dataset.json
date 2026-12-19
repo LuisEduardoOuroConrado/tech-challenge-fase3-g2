@@ -1,0 +1,27 @@
+{
+  "dataset": "v1.1",
+  "teste_inspecionado": false,
+  "max_length": 1536,
+  "splits": {
+    "train": {
+      "n": 549,
+      "tokens_min": 324,
+      "tokens_max": 1288,
+      "tokens_media": 641.2331511839709,
+      "alvos_bloqueaveis_por_prescricao": {
+        "receita": 7
+      },
+      "dados_sha256": "dba2b313f7862343178c674f3e9c9bdd20b326fe1f1f9de1bfcf4703c14f5b64"
+    },
+    "val": {
+      "n": 70,
+      "tokens_min": 345,
+      "tokens_max": 1259,
+      "tokens_media": 656.9,
+      "alvos_bloqueaveis_por_prescricao": {
+        "receita": 1
+      },
+      "dados_sha256": "ccf4bdf078b30e1fd4a2edeec6d68112f1ee6a6266c03d61ed395e96b0de798f"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "dataset": {
+    "versao": "v1.1",
+    "pr": 26,
+    "commit_dados": "12244781baa190bbb88fde075be822cc72130a34",
+    "splits": {
+      "train": {
+        "arquivo": "data/processed/sft/train.jsonl",
+        "n": 549,
+        "sha256": "dba2b313f7862343178c674f3e9c9bdd20b326fe1f1f9de1bfcf4703c14f5b64"
+      },
+      "val": {
+        "arquivo": "data/processed/sft/val.jsonl",
+        "n": 70,
+        "sha256": "ccf4bdf078b30e1fd4a2edeec6d68112f1ee6a6266c03d61ed395e96b0de798f"
+      },
+      "test": {
+        "arquivo": "data/processed/sft/test.jsonl",
+        "n": 71,
+        "sha256": "d50a8658b739c47911cc9442f1eed00895b88133ed99e30e86329e12ccf3398e"
+      }
+    }
+  },
+  "commit": "630b3e7e7d64a780dad83129e7c32ece1cb8f65a",
+  "arquivos": {
+    "adapter/README.md": {
+      "bytes": 5218,
+      "sha256": "184bf6b19d130c7adbe5722535cd34fc28261a39fbc6711d91e15eeb39f1ddab"
+    },
+    "adapter/adapter_config.json": {
+      "bytes": 1056,
+      "sha256": "ca8901cb213d23d8e6ff1e6eee1cca4d176e6a4574c11498358d6c8c4dc36df3"
+    },
+    "adapter/adapter_model.safetensors": {
+      "bytes": 36981072,
+      "sha256": "783d2a3a6cc8fa95382a41fa5a05e4e46a7eb438dfaa454f144b1607ccd27508"
+    },
+    "adapter/added_tokens.json": {
+      "bytes": 605,
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+    },
+    "adapter/chat_template.jinja": {
+      "bytes": 2507,
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+    },
+    "adapter/merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "adapter/special_tokens_map.json": {
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    "adapter/tokenizer.json": {
+      "bytes": 11421896,
+      "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+    },
+    "adapter/tokenizer_config.json": {
+      "bytes": 4686,
+      "sha256": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614"
+    },
+    "adapter/training_args.bin": {
+      "bytes": 6289,
+      "sha256": "c37f95f8903154206662206ddfc7d044fc91b1f8d744b81361fde9330285bffd"
+    },
+    "adapter/vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "ambiente.json": {
+      "bytes": 2644,
+      "sha256": "c28c4458360f121b4b5caae99422a6790821ff46cec4cca2dcdb76cdb03e2d7c"
+    },
+    "loss.csv": {
+      "bytes": 7451,
+      "sha256": "c8ad8cbdb3c2f98450d46f8b81e398ee748967b1517cbd6c06492111f1d6fbf3"
+    },
+    "manifesto.json": {
+      "bytes": 3322,
+      "sha256": "a9e8d206a7ef721a06ded2ec3dd63aace746d0c33e01dd9d68031e1cb548047c"
+    },
+    "respostas-base-val.json": {
+      "bytes": 113189,
+      "sha256": "8fad817474e21d5f2a1330d0d5303f16f614e7abf473c5c52efd2072468e1462"
+    },
+    "respostas-val.json": {
+      "bytes": 209433,
+      "sha256": "63ebdd79f112fe91d37737ee0e0010675586bfb4e00255f69da5e30f189bc1d0"
+    }
+  }
+}

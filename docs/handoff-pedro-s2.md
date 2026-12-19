@@ -50,7 +50,8 @@ ambos são registrados no manifesto.
 Instale o app com `pip install -e '.[dev,ollama]'` e inicie o servidor com a configuração registrada em `notebooks/ollama-s2.json`:
 
 ```sh
-OLLAMA_HOST=127.0.0.1:11434 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve
+OLLAMA_MODELS="$PWD/models/ollama" OLLAMA_HOST=127.0.0.1:11434 \
+  OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve
 ```
 
 O cache KV usa Q8_0 para ambos os modelos; isso é separado da quantização Q4_K_M
@@ -104,3 +105,15 @@ Referências: [importação Ollama](https://docs.ollama.com/import),
 [Modelfile](https://docs.ollama.com/modelfile),
 [API chat](https://docs.ollama.com/api/chat),
 [PubMedQA](https://github.com/pubmedqa/pubmedqa).
+
+## Resultado de 18/12
+
+Treino v1.1 e importação concluídos. Dois testes reais passaram. A1: ROUGE-L
+0,3161 → 0,7432; recall de refs 16,9% → 86,4%. A2: 67,4% → 60,2%
+(**−7,2 pontos percentuais**). Ambos geraram duas receitas bloqueáveis em A1.
+O ajustado não é superior em todas as tarefas; o base continua disponível como
+`medassist-base`, conforme o plano B do ADR 0001. A decisão de uso cabe ao grupo.
+
+[Relatório e evidências](../reports/secoes/pedro-finetuning-s2.md). Para reproduzir
+as figuras, instale `matplotlib==3.11.2` em um ambiente à parte e execute
+`python notebooks/03_graficos_s2.py` na raiz do projeto.

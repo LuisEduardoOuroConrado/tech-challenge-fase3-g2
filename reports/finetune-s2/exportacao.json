@@ -1,0 +1,103 @@
+{
+  "modelo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revisao": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dataset": {
+    "versao": "v1.1",
+    "pr": 26,
+    "commit_dados": "12244781baa190bbb88fde075be822cc72130a34",
+    "splits": {
+      "train": {
+        "arquivo": "data/processed/sft/train.jsonl",
+        "n": 549,
+        "sha256": "dba2b313f7862343178c674f3e9c9bdd20b326fe1f1f9de1bfcf4703c14f5b64"
+      },
+      "val": {
+        "arquivo": "data/processed/sft/val.jsonl",
+        "n": 70,
+        "sha256": "ccf4bdf078b30e1fd4a2edeec6d68112f1ee6a6266c03d61ed395e96b0de798f"
+      },
+      "test": {
+        "arquivo": "data/processed/sft/test.jsonl",
+        "n": 71,
+        "sha256": "d50a8658b739c47911cc9442f1eed00895b88133ed99e30e86329e12ccf3398e"
+      }
+    }
+  },
+  "conversor_revisao": "e922afc6eaafefa3aafe1ef5a806643171b46841",
+  "modelos": {
+    "base": {
+      "gguf_sha256": "58bb5285e09cf3e0268aabd5cbf7a2b0efe6ae9d3b9abb246ddded877f29833e",
+      "gguf_bytes": 986055232,
+      "f16_sha256": "2d84a595efed891030dbcb9adc5f9955c77d3f76f80ae5a9540d33a6d095206c",
+      "modelfile_sha256": "b25977964f9ee8e8ebd22569dca65a40424a13c298e2b5fc94301e0f24c3647b",
+      "conversao_log_sha256": "01145eadc8e4f9c9c8fb867cfffe77f5e9d6724f4768e1f0ea1d1e382c72657c",
+      "comandos": [
+        [
+          "/Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/.venv/bin/python",
+          "models/tools/llama.cpp/convert_hf_to_gguf.py",
+          "models/qwen-base",
+          "--outfile",
+          "models/s2/exportacao/base/modelo-f16.gguf",
+          "--outtype",
+          "f16"
+        ],
+        [
+          "llama-quantize",
+          "models/s2/exportacao/base/modelo-f16.gguf",
+          "models/s2/exportacao/base/modelo-Q4_K_M.gguf",
+          "Q4_K_M",
+          "8"
+        ]
+      ],
+      "quantizacao": "Q4_K_M",
+      "exportado_em": "2026-12-18T23:16:42.095539+00:00"
+    },
+    "ajustado": {
+      "gguf_sha256": "9abdad8fcb2e1bf638479d7a2f7964ec449d98b65da79ab86d0c1198ed629623",
+      "gguf_bytes": 986054688,
+      "f16_sha256": "d1d4c29444eb494c4e2c6d3b5180d8f3ceb9cf79a0d21420ff7571f20813a20d",
+      "modelfile_sha256": "0c8c4955d9490182f0822ffb7d51c352da185f17ac6f4cc0efe091050bd116bf",
+      "conversao_log_sha256": "4b7d1c7a162560c317bedc158a522d3d8b369a02371f01110918faf5c0975daf",
+      "comandos": [
+        [
+          "/Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/.venv/bin/python",
+          "models/tools/llama.cpp/convert_hf_to_gguf.py",
+          "models/s2/exportacao/ajustado/mesclado",
+          "--outfile",
+          "models/s2/exportacao/ajustado/modelo-f16.gguf",
+          "--outtype",
+          "f16"
+        ],
+        [
+          "llama-quantize",
+          "models/s2/exportacao/ajustado/modelo-f16.gguf",
+          "models/s2/exportacao/ajustado/modelo-Q4_K_M.gguf",
+          "Q4_K_M",
+          "8"
+        ]
+      ],
+      "quantizacao": "Q4_K_M",
+      "exportado_em": "2026-12-19T00:00:16.468885+00:00"
+    }
+  },
+  "quantizador_sha256": "af591c83c27daeaa009f135e7b0cbd26a9de0c80d910f7ce61bf36e8b7d8e720",
+  "versoes": {
+    "torch": "2.9.1",
+    "transformers": "4.57.3",
+    "peft": "0.18.0"
+  },
+  "base_arquivos": {
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "template_origem": "https://registry.ollama.ai/v2/library/qwen2.5/blobs/sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+  "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+  "treino_manifesto_sha256": "a9e8d206a7ef721a06ded2ec3dd63aace746d0c33e01dd9d68031e1cb548047c",
+  "treino_commit": "630b3e7e7d64a780dad83129e7c32ece1cb8f65a",
+  "adapter_sha256": "783d2a3a6cc8fa95382a41fa5a05e4e46a7eb438dfaa454f144b1607ccd27508"
+}

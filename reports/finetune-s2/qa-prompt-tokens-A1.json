@@ -1,0 +1,9 @@
+{
+  "tarefa": "A1",
+  "respostas": 142,
+  "divergencias_hf_ollama_n": 0,
+  "delta_tokens_min": 0,
+  "delta_tokens_max": 0,
+  "prompt_tokens_max": 882,
+  "janela": 8192
+}
