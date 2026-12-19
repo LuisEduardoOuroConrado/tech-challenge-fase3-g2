@@ -254,6 +254,10 @@ checagem do nó `guardrails` até a regra `prescricao` real existir. Descobertas
   `data/processed/` e indexa `data/protocolos/` com o BM25 do PR #22 (`--protocolos` troca a pasta); os testes
   continuam passando as fixtures. `--agora` fixa o relógio dos alertas: os dados são de 01/12/2026 e, com o
   relógio real, todo pendente aparece com centenas de horas de atraso.
+- Desde 19/12, `medassist fluxo` lê o prontuário de `data/hospital.db` com o `RepositorioSQLite` da parte D
+  (PR #30; `--base` troca o arquivo). `--pacientes` e `--exames` continuam aceitos, juntos, para testes e
+  demonstração sem a base. `test_cli_fluxo.py` confere que a base e os JSON da parte B dão o mesmo fluxo
+  (mesmos nós, decisões e fontes) e que a falta da base explica como criá-la.
 - Com o BM25, a busca do nó `buscar_protocolos` (queixa + comorbidades) acha protocolo para **44 de 50**
   pacientes; PAC-0001 → `dor-toracica#…`. Os 6 sem resultado (ex.: "vômitos com sangue e fezes escuras",
   "falta de ar progressiva com febre") e PAC-0002/0004 (febre + confusão → `pneumonia#1.1`, não `sepse`) são

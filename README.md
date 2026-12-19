@@ -11,7 +11,7 @@ com fluxos de decisão em LangGraph, guardrails, aprovação humana, audit log e
 **Status do projeto:** <https://luiseduardoouroconrado.github.io/tech-challenge-fase3-g2/status-projeto.html>
 (painel com sprints, entregas e checklist do enunciado, atualizado a cada push na `main`)
 
-> Status: **S2 — P0 em fechamento (16/12).** Specs A–D aprovadas; dados v1 e amostra revisada; fluxo `paciente_recebido` nos dados reais com BM25 e `FakeLLM`. Falta o modelo ajustado no Ollama (parte C) e o `RepositorioSQLite` (parte D). A versão final sai na S4.
+> Status: **S2 — P0 completo (19/12).** Specs A–D aprovadas; dataset v1.1; modelo Qwen2.5-1.5B ajustado (QLoRA) no Ollama com avaliação A1/A2 (PR #29); fluxo `paciente_recebido` lendo `data/hospital.db` (`RepositorioSQLite`), com BM25, guardrails, aprovação humana e audit log. P1 (app Streamlit, 2º fluxo, red-team) na S3; versão final na S4.
 
 ## Instalação
 
@@ -42,9 +42,10 @@ medassist fluxo PAC-0001 --agora 2026-12-01T15:00-03:00      # relógio fixo, pa
 
 `medassist fluxo` roda o grafo LangGraph de ponta a ponta: sugestão com fontes, aprovação humana no terminal e
 alertas. O LLM vem de `MEDASSIST_LLM` (`fake` por padrão; `ollama` usa o modelo ajustado) e cada passo vai para
-`logs/audit.jsonl` com o `trace_id` mostrado na tela. Por padrão o fluxo lê os 50 pacientes sintéticos da
-parte B (`data/processed/`) e busca nos protocolos de `data/protocolos/` com BM25 (ADR 0004); `--pacientes`,
-`--exames` e `--protocolos` trocam essas fontes. Os dados são de dezembro/2026: sem `--agora`, os alertas de
+`logs/audit.jsonl` com o `trace_id` mostrado na tela. Por padrão o fluxo lê o prontuário de `data/hospital.db`
+(50 pacientes sintéticos da parte B, conexão só leitura) e busca nos protocolos de `data/protocolos/` com BM25
+(ADR 0004). A base é gerada e fica fora do git: num clone novo, rode antes `medassist dados base`. `--base` troca a
+base, `--pacientes` e `--exames` (juntos) usam arquivos JSON no lugar dela e `--protocolos` troca a pasta. Os dados são de dezembro/2026: sem `--agora`, os alertas de
 exame pendente contam o atraso até o relógio atual.
 
 ## Dados sintéticos (parte B · [spec 01](specs/01-dados-pipeline-prontuarios.md))

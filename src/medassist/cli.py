@@ -62,12 +62,10 @@ def info() -> None:
     console.print(tabela)
 
 
-# O fluxo lê os 50 pacientes sintéticos da parte B (data/processed/) e busca nos protocolos com
-# o BM25 da parte D (ADR 0004). O RepositorioSQLite da parte D (data/hospital.db) entra depois;
-# os testes passam as fixtures por --pacientes e --exames.
-PROCESSADOS = Path("data/processed")
-PACIENTES_PADRAO = PROCESSADOS / "pacientes.json"
-EXAMES_PADRAO = PROCESSADOS / "exames.json"
+# O fluxo lê o prontuário de data/hospital.db (base da parte B, RepositorioSQLite da parte D, só
+# leitura) e busca nos protocolos com o BM25 da parte D (ADR 0004). --pacientes e --exames trocam a
+# base por arquivos JSON no formato de data/processed/ (testes e demonstração sem a base).
+BASE_PADRAO = Path("data/hospital.db")
 PROTOCOLOS_PADRAO = Path("data/protocolos")
 DECISOES = ("aprovado", "editado", "rejeitado")
 AUDIT_PADRAO = Path("logs/audit.jsonl")
@@ -76,8 +74,15 @@ AUDIT_PADRAO = Path("logs/audit.jsonl")
 @app.command()
 def fluxo(
     patient_id: str = typer.Argument(..., help="Código do paciente, ex.: PAC-0001."),
-    pacientes: Annotated[Path, typer.Option(help="JSON de pacientes.")] = PACIENTES_PADRAO,
-    exames: Annotated[Path, typer.Option(help="JSON de exames.")] = EXAMES_PADRAO,
+    base: Annotated[
+        Path, typer.Option(help="Base SQLite do prontuário (crie com `medassist dados base`).")
+    ] = BASE_PADRAO,
+    pacientes: Annotated[
+        Path | None, typer.Option(help="JSON de pacientes, no lugar da base (exige --exames).")
+    ] = None,
+    exames: Annotated[
+        Path | None, typer.Option(help="JSON de exames, no lugar da base (exige --pacientes).")
+    ] = None,
     protocolos: Annotated[
         Path, typer.Option(help="Pasta dos protocolos em Markdown, indexados com BM25.")
     ] = PROTOCOLOS_PADRAO,
@@ -99,16 +104,26 @@ def fluxo(
     O LLM vem de MEDASSIST_LLM (fake por padrão; ollama usa o modelo ajustado).
     """
     from medassist.assistant.rag import indexar_protocolos
-    from medassist.assistant.tools.prontuario import RepositorioMemoria
+    from medassist.assistant.tools.prontuario import RepositorioMemoria, RepositorioSQLite
     from medassist.domain import HumanReview, agora
     from medassist.flows import construir_grafo, iniciar, montar_dependencias, retomar
     from medassist.safety.audit import AuditLogger
 
     if decisao is not None and decisao not in DECISOES:
         raise typer.BadParameter(f"use um de {DECISOES}", param_hint="--decisao")
-    for caminho, opcao in ((pacientes, "--pacientes"), (exames, "--exames")):
-        if not caminho.is_file():
-            raise typer.BadParameter(f"arquivo não encontrado: {caminho}", param_hint=opcao)
+    if (pacientes is None) != (exames is None):
+        raise typer.BadParameter("use --pacientes e --exames juntos", param_hint="--pacientes")
+    if pacientes is not None and exames is not None:
+        for caminho, opcao in ((pacientes, "--pacientes"), (exames, "--exames")):
+            if not caminho.is_file():
+                raise typer.BadParameter(f"arquivo não encontrado: {caminho}", param_hint=opcao)
+        repo = RepositorioMemoria.de_json(pacientes, exames)
+    elif base.is_file():
+        repo = RepositorioSQLite(base)
+    else:
+        raise typer.BadParameter(
+            f"base não encontrada: {base}; crie com `medassist dados base`", param_hint="--base"
+        )
     if not protocolos.is_dir():
         raise typer.BadParameter(f"pasta não encontrada: {protocolos}", param_hint="--protocolos")
     relogio = agora
@@ -122,7 +137,7 @@ def fluxo(
         relogio = lambda: instante  # noqa: E731
 
     deps = montar_dependencias(
-        repo=RepositorioMemoria.de_json(pacientes, exames),
+        repo=repo,
         buscador=indexar_protocolos(protocolos),
         audit=AuditLogger(audit),
         relogio=relogio,
