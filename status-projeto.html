@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-19";
-  var COMMIT = "86e13fa";
+  var COMMIT = "e7bc3a2";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -329,7 +329,8 @@
     ["2026-12-18", "rodrigo", "RepositorioSQLite: o assistente lê o prontuário de <code>data/hospital.db</code> com conexão só leitura e SQL parametrizado; os testes do prontuário rodam nos dois repositórios e, nos 50 pacientes da parte B, o fluxo dá o mesmo resultado que com o JSON", "", 1],
     ["2026-12-19", "rodrigo", "PR #29 do Pedro (treino v1.1, Ollama, A1/A2) aprovado e mergeado; PR #30 (RepositorioSQLite) atualizado com a main e conflito do painel resolvido", "474e864", 0],
     ["2026-12-19", "conrado", "PR #30 do Rodrigo mergeado com CI verde (329 testes na main)", "86e13fa", 0],
-    ["2026-12-19", "conrado", "<code>medassist fluxo</code> lê o prontuário de <code>data/hospital.db</code> (RepositorioSQLite; <code>--base</code>); JSON só com <code>--pacientes</code> e <code>--exames</code> juntos; teste confere que base e JSON dão o mesmo fluxo; painel: vírgula que faltava no EV (a linha do PR #30 não aparecia)", "", 1],
+    ["2026-12-19", "conrado", "<code>medassist fluxo</code> lê o prontuário de <code>data/hospital.db</code> (RepositorioSQLite; <code>--base</code>); JSON só com <code>--pacientes</code> e <code>--exames</code> juntos; teste confere que base e JSON dão o mesmo fluxo; painel: vírgula que faltava no EV (a linha do PR #30 não aparecia)", "e7bc3a2", 1],
+    ["2026-12-19", "conrado", "App Streamlit (spec 04 §3): fluxo do paciente com aprovação, edição e rejeição no formulário, chat com fontes e bloqueios do guardrail e audit log por <code>trace_id</code>; <code>medassist app</code>; 20 testes (AppTest no CI com o extra [app])", "", 1],
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -365,7 +366,7 @@
     ["2026-12-18", "conrado", "Fluxo P0 ponta a ponta com aprovação humana (<code>interrupt</code>)", "ok", "19/12 · modelo ajustado no Ollama (PR #29); <code>medassist fluxo</code> lê <code>data/hospital.db</code> com o RepositorioSQLite; aprovação, edição e rejeição na CLI com audit por nó"],
     ["2026-12-18", "rodrigo", "RAG de protocolos + tools SQL + guardrails + audit log", "ok", "audit log no PR #11; guardrails no PR #16; BM25 no PR #22 (recall@4 0,99); RepositorioSQLite lê data/hospital.db (só leitura, SQL parametrizado) e ligado no <code>medassist fluxo</code> em 19/12; '6/6 horas' e formato de mensagem do treino resolvidos no PR #20"],
     ["2026-12-18", "conrado", "Fontes dos protocolos (<code>docs/fontes-protocolos.md</code>)", "warn", "12/12 · fontes e faixas de alerta no PR #18; 16/12 · pré-conferência por IA com 4 pontos; falta a segunda pessoa"],
-    ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "todo", ""],
+    ["2027-01-08", "conrado", "App Streamlit (chat, fluxo, aprovação, logs) + testes de integração", "ok", "19/12 · adiantado da S3: spec 04 §3, três abas, <code>medassist app</code> e AppTest no CI"],
     ["2027-01-08", "conrado", "2º fluxo LangGraph (alta ou triagem)", "todo", "P1"],
     ["2027-01-08", "rodrigo", "Suíte red-team (~30 casos) + rubrica determinística", "todo", "P1"],
     ["2027-01-08", "pedro",   "Avaliação final A1–A4 + figuras", "todo", ""],

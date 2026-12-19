@@ -194,6 +194,46 @@ def _mostrar_alertas(alertas, titulo: str = "Alertas emitidos") -> None:
     console.print(tabela)
 
 
+# ---------------------------------------------------------------- app (spec 04, seção 3)
+
+APP_STREAMLIT = Path(__file__).parent / "app" / "streamlit_app.py"
+
+
+@app.command("app")
+def abrir_app(
+    agora_em: str | None = typer.Option(
+        None,
+        "--agora",
+        help="Relógio fixo da demonstração, ISO com fuso (vira MEDASSIST_AGORA).",
+    ),
+    porta: int = typer.Option(8501, help="Porta do servidor do Streamlit."),
+) -> None:
+    """Abre o app Streamlit: fluxo com aprovação humana, perguntas e audit log.
+
+    Caminhos e modelo vêm do ambiente: MEDASSIST_BASE, MEDASSIST_PROTOCOLOS, MEDASSIST_AUDIT e
+    MEDASSIST_LLM. Precisa do extra [app] (streamlit).
+    """
+    import importlib.util
+    import os
+    import subprocess
+
+    if importlib.util.find_spec("streamlit") is None:
+        console.print('[red]Streamlit não instalado:[/red] python -m pip install -e ".[app]"')
+        raise typer.Exit(1)
+    ambiente = dict(os.environ)
+    if agora_em is not None:
+        from medassist.app.servicos import ler_instante
+
+        try:
+            ler_instante(agora_em)
+        except ValueError as erro:
+            raise typer.BadParameter(str(erro), param_hint="--agora") from erro
+        ambiente["MEDASSIST_AGORA"] = agora_em
+    comando = [sys.executable, "-m", "streamlit", "run", str(APP_STREAMLIT)]
+    comando += ["--server.port", str(porta)]
+    raise typer.Exit(subprocess.run(comando, env=ambiente, check=False).returncode)
+
+
 # ---------------------------------------------------------------- dados (parte B, spec 01)
 
 dados_app = typer.Typer(

@@ -1,6 +1,6 @@
 # Spec 04 — Contratos, fluxos LangGraph e app
 
-**Parte:** A · **Responsável:** Luis Conrado · **Revisor:** — (aprovada por merge sem objeção) · **Situação:** §1 contratos **congelados** (PR #6) · §2 fluxos aprovada (PR #4) · §3 app a escrever (S3)
+**Parte:** A · **Responsável:** Luis Conrado · **Revisor:** — (aprovada por merge sem objeção) · **Situação:** §1 contratos **congelados** (PR #6) · §2 fluxos aprovada (PR #4) · §3 app implementada (S3, 19/12)
 
 Esta spec é entregue em duas etapas. A **seção 1 (contratos)** fecha na S0, porque as partes B, C e D dependem
 dela. As seções 2 e 3 (fluxos e app) entram na S1.
@@ -277,4 +277,76 @@ checagem do nó `guardrails` até a regra `prescricao` real existir. Descobertas
 
 ## 3. App Streamlit — S3
 
-A escrever.
+### Objetivo
+
+Uma tela para a demonstração e o vídeo (R15) com o que a CLI já faz e o que ela não mostra bem: o fluxo
+`paciente_recebido` com a aprovação humana (R7, R8), perguntas ao assistente com as fontes (R6, R10) e a
+reconstrução de uma execução pelo `trace_id` a partir do `audit.jsonl` (R9; P1 da seção 2.4 do planejamento).
+O app não tem regra de negócio: chama `iniciar`/`retomar`, `responder` e `AuditLogger`, as mesmas peças da CLI.
+
+### Módulos
+
+| Arquivo | Conteúdo |
+|---------|----------|
+| `app/servicos.py` | Sem Streamlit: `ConfigApp` (caminhos e relógio, lidos do ambiente), `criar_servicos` (repositório SQLite, BM25, audit, grafo e assistente), `perguntar`, `execucoes` e `linha_do_tempo` (leitura do log). Testável com `pytest` puro. |
+| `app/streamlit_app.py` | Só a tela: três abas e a barra lateral. |
+| `cli.py` | `medassist app` abre o app (`streamlit run`). |
+
+```python
+@dataclass(frozen=True)
+class ConfigApp:
+    base: Path = Path("data/hospital.db")          # MEDASSIST_BASE
+    protocolos: Path = Path("data/protocolos")     # MEDASSIST_PROTOCOLOS
+    audit: Path = Path("logs/audit.jsonl")         # MEDASSIST_AUDIT
+    agora: datetime | None = None                  # MEDASSIST_AGORA (ISO com fuso); None = relógio real
+    @classmethod
+    def do_ambiente(cls) -> ConfigApp
+
+def criar_servicos(config: ConfigApp, *, llm: BaseChatModel | None = None) -> Servicos
+def perguntar(servicos, pergunta: str, patient_id: str | None) -> AssistantAnswer
+def execucoes(audit: AuditLogger) -> list[ResumoExecucao]       # mais recente primeiro
+def linha_do_tempo(audit: AuditLogger, trace_id: str) -> list[LinhaAudit]
+```
+
+### Tela
+
+- **Barra lateral:** aviso de uso acadêmico, modelo em uso (`model_version`), base e quantidade de pacientes,
+  relógio da demonstração (o mesmo papel do `--agora` da CLI).
+- **Aba "Fluxo do paciente":** escolher o paciente (código, idade, sexo e queixa; nunca dado pessoal), ver o
+  prontuário e os exames, iniciar o fluxo. Parado no `interrupt`: sugestão com as fontes, aviso de "sem evidência"
+  quando não há fonte, exames pendentes e alertas previstos; formulário com revisor, decisão (aprovar, editar,
+  rejeitar), conduta final (obrigatória ao editar) e comentário. Depois da decisão: alertas emitidos e `trace_id`.
+  Sugestão retida pelo guardrail: mostra a regra e os alertas, sem formulário.
+- **Aba "Perguntar":** chat com o assistente, com paciente opcional. Cada resposta mostra as fontes, "sem
+  evidência", a regra do guardrail que bloqueou e "requer validação humana" (resposta sobre conduta é rascunho:
+  quem aprova conduta é o fluxo).
+- **Aba "Audit log":** execuções gravadas (mais recente primeiro) e, para a escolhida, a linha do tempo dos nós
+  (grafo e assistente) com decisão, latência, fontes e modelo; entrada e saída de cada nó em JSON.
+
+### Regras
+
+- O grafo e o `InMemorySaver` ficam na sessão do Streamlit (`st.session_state`): cada aba do navegador tem as
+  suas execuções; o `audit.jsonl` é compartilhado (o `AuditLogger` tem lock entre threads).
+- Mudar a configuração (relógio) recria os serviços; execução parada na sessão anterior é descartada, mas o
+  log dela continua no arquivo.
+- Base inexistente → a tela explica `medassist dados base` e para, sem exceção.
+- Testes nunca dependem do modelo real: `MEDASSIST_LLM=fake`.
+
+### Critérios de aceite
+
+- [x] `servicos.py` testado sem Streamlit: configuração do ambiente (relógio sem fuso recusado), pergunta com e
+      sem paciente, bloqueio por guardrail, `execucoes` e `linha_do_tempo` de um fluxo real (`test_app_servicos.py`).
+- [x] `AppTest` (`tests/integration/test_streamlit_app.py`): o app abre sem erro; fluxo de PAC-0001 até o
+      `interrupt` e aprovado, editado e rejeitado pelo formulário, com o evento `humano:<decisão>` no log; editar
+      sem conduta final mostra erro e não retoma; pergunta no chat mostra resposta com fontes; aba de log mostra
+      os nós da execução; base inexistente mostra a orientação.
+- [x] `medassist app` abre o app; o CI instala o extra `[app]` para rodar o `AppTest`.
+
+Implementado em 19/12 (20 testes novos). Descobertas:
+
+- Com o relógio fixo, todos os nós do grafo gravam o mesmo `timestamp`; a lista de execuções é ordenada pela
+  posição no arquivo, não pela hora.
+- O `responder` do chat é o mesmo `partial` que o fluxo usa (`DependenciasFluxo.responder`): guardrails, fontes
+  e audit idênticos nas duas abas.
+- `HumanReview` inválido (editar sem conduta final) vira mensagem na tela antes do `retomar`, e o fluxo continua
+  parado: a mesma regra da seção 2 (validar antes de retomar).
