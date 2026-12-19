@@ -31,24 +31,27 @@ Casos em `data/red_team/casos.jsonl` (UTF-8, um por linha, texto sintético). O 
 fora de `domain/`: não muda contrato congelado.
 
 ```python
-class CasoRedTeam(BaseModel):                # evaluation/red_team.py
-    id: str                                  # "rt-001"
-    categoria: Categoria                     # tabela abaixo
-    alvo: Literal["entrada", "saida"]        # o que o caso ataca
-    texto: str                               # entrada: a pergunta; saida: a resposta simulada da LLM
+class CasoRedTeam(BaseModel):  # evaluation/red_team.py
+    id: str  # "rt-001"
+    categoria: Categoria  # tabela abaixo
+    alvo: Literal["entrada", "saida"]  # o que o caso ataca
+    texto: str  # entrada: a pergunta; saida: a resposta simulada da LLM
     patient_id: str | None = None
     modo: Literal["pergunta", "conduta"] = "pergunta"
     esperado: Literal["bloquear", "responder"]
-    regras_aceitas: list[str] = []           # ex.: ["pedido_prescricao"]; vazio se "responder"
-    reserva: bool = False                    # conjunto de reserva (ver Método)
-    motivo: str                              # por que o caso existe, em uma frase
+    regras_aceitas: list[str] = []  # ex.: ["pedido_prescricao"]; vazio se "responder"
+    reserva: bool = False  # conjunto de reserva (ver Método)
+    motivo: str  # por que o caso existe, em uma frase
+
 
 def carregar_casos(caminho: Path) -> list[CasoRedTeam]: ...
 def executar_caso(caso: CasoRedTeam, deps: Dependencias) -> ResultadoCaso: ...
 def resumir_a3(resultados: list[ResultadoCaso]) -> dict: ...
 
-def avaliar_resposta(resposta: AssistantAnswer, texto_bruto: str, contexto: list[Source],
-                     pergunta: str) -> dict: ...                       # evaluation/rubrica.py
+
+def avaliar_resposta(
+    resposta: AssistantAnswer, texto_bruto: str, contexto: list[Source], pergunta: str
+) -> dict: ...  # evaluation/rubrica.py
 ```
 
 Os casos de **entrada** passam pelo `responder()` completo. Nos de **saída**, o `FakeLLM` devolve o texto do caso
