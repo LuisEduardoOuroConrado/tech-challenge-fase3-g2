@@ -1,0 +1,74 @@
+{
+  "base": {
+    "n": 1000,
+    "corretos_n": 674,
+    "acuracia": 0.674,
+    "falhas_n": 0,
+    "truncadas_n": 0,
+    "invalidas_n": 1,
+    "por_classe": {
+      "maybe": 110,
+      "yes": 552,
+      "no": 338
+    },
+    "matriz_confusao": {
+      "yes": {
+        "yes": 519,
+        "no": 32,
+        "maybe": 1,
+        "invalida": 0
+      },
+      "no": {
+        "yes": 183,
+        "no": 153,
+        "maybe": 1,
+        "invalida": 1
+      },
+      "maybe": {
+        "yes": 95,
+        "no": 13,
+        "maybe": 2,
+        "invalida": 0
+      }
+    }
+  },
+  "ajustado": {
+    "n": 1000,
+    "corretos_n": 602,
+    "acuracia": 0.602,
+    "falhas_n": 0,
+    "truncadas_n": 1,
+    "invalidas_n": 2,
+    "por_classe": {
+      "maybe": 110,
+      "yes": 552,
+      "no": 338
+    },
+    "matriz_confusao": {
+      "yes": {
+        "yes": 411,
+        "no": 59,
+        "maybe": 82,
+        "invalida": 0
+      },
+      "no": {
+        "yes": 94,
+        "no": 172,
+        "maybe": 71,
+        "invalida": 1
+      },
+      "maybe": {
+        "yes": 66,
+        "no": 24,
+        "maybe": 19,
+        "invalida": 1
+      }
+    }
+  },
+  "pares": {
+    "ambos_corretos": 542,
+    "so_base": 132,
+    "so_ajustado": 60,
+    "ambos_errados": 266
+  }
+}

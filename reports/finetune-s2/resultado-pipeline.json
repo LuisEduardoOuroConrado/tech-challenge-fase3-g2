@@ -1,0 +1,90 @@
+[
+  {
+    "etapa": "exportar-ajustado",
+    "exit_code": 0,
+    "segundos": 39.38943815231323,
+    "comando": [
+      "/Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/.venv/bin/python",
+      "notebooks/exportar_s2.py",
+      "ajustado"
+    ]
+  },
+  {
+    "etapa": "importar-ollama",
+    "exit_code": 0,
+    "segundos": 2.371717929840088,
+    "comando": [
+      "/opt/homebrew/bin/ollama",
+      "create",
+      "medassist-ft",
+      "-f",
+      "models/s2/exportacao/ajustado/Modelfile"
+    ]
+  },
+  {
+    "etapa": "llm-real",
+    "exit_code": 0,
+    "segundos": 12.72140121459961,
+    "comando": [
+      "/Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-m",
+      "llm_real",
+      "-v",
+      "--junitxml=models/s2/llm-real.xml"
+    ]
+  },
+  {
+    "etapa": "fluxo-dados-v1.1",
+    "exit_code": 0,
+    "segundos": 12.613929986953735,
+    "comando": [
+      "/Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/.venv/bin/medassist",
+      "fluxo",
+      "PAC-0001",
+      "--decisao",
+      "rejeitado",
+      "--revisor",
+      "Revisor sintético S2",
+      "--agora",
+      "2026-12-18T12:00:00-03:00",
+      "--audit",
+      "models/s2/audit-fluxo-real.jsonl"
+    ]
+  },
+  {
+    "etapa": "A1",
+    "exit_code": 0,
+    "segundos": 300.3113009929657,
+    "comando": [
+      "/Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/.venv/bin/python",
+      "-m",
+      "medassist.evaluation.rodada",
+      "A1",
+      "--dados",
+      "data/processed/sft/test.jsonl",
+      "--exportacao",
+      "models/s2/exportacao/manifesto.json",
+      "--out",
+      "models/s2/avaliacao/A1"
+    ]
+  },
+  {
+    "etapa": "A2",
+    "exit_code": 0,
+    "segundos": 740.6382482051849,
+    "comando": [
+      "/Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/.venv/bin/python",
+      "-m",
+      "medassist.evaluation.rodada",
+      "A2",
+      "--dados",
+      "data/external/pubmedqa/ori_pqal.json",
+      "--exportacao",
+      "models/s2/exportacao/manifesto.json",
+      "--out",
+      "models/s2/avaliacao/A2"
+    ]
+  }
+]

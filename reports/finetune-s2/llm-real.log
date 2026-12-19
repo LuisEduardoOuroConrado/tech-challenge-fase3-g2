@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, langsmith-0.17.0, anyio-4.16.0
+collecting ... collected 319 items / 317 deselected / 3 skipped / 2 selected
+
+tests/integration/test_cli_fluxo.py::test_fluxo_com_modelo_real_no_ollama PASSED [ 50%]
+tests/unit/test_llm_prompts.py::test_ollama_de_verdade_responde PASSED   [100%]
+
+- generated xml file: /Users/pedro.almeida/pos-fiap/tech-challenge-3/tech-challenge-fase3-g2/models/s2/llm-real.xml -
+================= 2 passed, 3 skipped, 317 deselected in 9.80s =================

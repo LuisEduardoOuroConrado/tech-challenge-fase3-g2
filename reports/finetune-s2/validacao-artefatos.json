@@ -1,0 +1,32 @@
+{
+  "A1": {
+    "status": "conferido",
+    "pares": 71,
+    "respostas": 142,
+    "hashes_artefatos": "ok",
+    "hashes_codigo_no_commit": "ok",
+    "hashes_requisicoes": "ok",
+    "gabaritos": "ok",
+    "metricas_recalculadas": "ok",
+    "tokens_hf_ollama_identicos": true,
+    "prompt_tokens_max": 882
+  },
+  "A2": {
+    "status": "conferido",
+    "pares": 1000,
+    "respostas": 2000,
+    "hashes_artefatos": "ok",
+    "hashes_codigo_no_commit": "ok",
+    "hashes_requisicoes": "ok",
+    "gabaritos": "ok",
+    "metricas_recalculadas": "ok",
+    "tokens_hf_ollama_identicos": true,
+    "prompt_tokens_max": 873
+  },
+  "treino": {
+    "status": "conferido",
+    "artefatos": "hashes preservados",
+    "versao": "v1.1",
+    "test_usado": false
+  }
+}
