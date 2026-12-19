@@ -1,0 +1,18 @@
+{
+  "suite_padrao": {
+    "passed": 317,
+    "skipped_modulos_opcionais": 3,
+    "deselected_llm_real": 2
+  },
+  "suite_real": {
+    "passed": 2,
+    "skipped_coleta_opcional": 3,
+    "provedor": "ollama",
+    "modelo": "medassist-ft"
+  },
+  "guard_rejeita_fake": true,
+  "teste_real_codigo_sha256": "5e53cedc4e5ff645db72a28d5d08df183511670c1c574c2b98f2383ac97ff708",
+  "ruff": "passou",
+  "formatacao": "passou",
+  "escopo": "diff do MR #29; não é revisão clínica"
+}

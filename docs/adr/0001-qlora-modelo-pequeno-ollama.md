@@ -122,3 +122,21 @@ Condições para confirmar a escolha (parte C, na S2):
 
 Se alguma condição falhar, o Pedro repete o ensaio com o Llama-3.2-3B-Instruct e registra o resultado aqui.
 Se o ajuste não ganhar do base, vale o plano B já previsto: o sistema segue com o modelo base no mesmo pipeline.
+
+## Acompanhamento em 18/12 — dataset v1.1 e rodada A1/A2
+
+A condição de infraestrutura foi atendida: Qwen v1.1 treinado (549 exemplos,
+138 passos/uma época), merge em FP32, GGUF Q4_K_M e inferência no Ollama. Dois
+testes reais passaram e o fluxo executou nos dados sintéticos da parte B,
+com rejeição simulada registrada no audit log. O piloto S1 não usou dataset v1.
+
+A1 melhorou nas métricas lexicais e de citação: F1 0,3161 → 0,7432 e recall de
+refs 16,9% → 86,4%. Porém A2 regrediu: **67,4% → 60,2% (−7,2 pontos percentuais)**.
+Ambos geraram duas receitas bloqueáveis no teste interno. Não confirmamos
+superioridade geral nem segurança clínica do adapter. A condição de qualidade
+não deve ser lida como aprovação irrestrita; os resultados vão à revisão do grupo.
+
+O base continua disponível como `medassist-base`, conforme o plano B já aceito.
+O ajustado é `medassist-ft`. Não mudamos arquitetura nem escolhemos novo candidato
+usando o teste. Uma próxima receita/ensaio terá protocolo próprio, sem usar estes
+itens para treino ou seleção de hiperparâmetros. [Relatório S2](../../reports/secoes/pedro-finetuning-s2.md).
