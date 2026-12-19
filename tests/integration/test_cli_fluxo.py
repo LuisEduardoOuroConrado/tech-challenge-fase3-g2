@@ -199,3 +199,20 @@ def test_fluxo_com_modelo_real_no_ollama(rodar, monkeypatch):
     assert resultado.exit_code == 0, resultado.output
     (gerar,) = [e for e in eventos if e.node == "assistente.gerar"]
     assert gerar.model_version.startswith("ollama:")
+
+
+def test_grafo_triagem_na_cli(rodar):
+    resultado, eventos = rodar(
+        "PAC-0001", "--grafo", "triagem", "--decisao", "aprovado", "--revisor", "Enf. Demo"
+    )
+
+    assert resultado.exit_code == 0, resultado.output
+    assert "[news2] NEWS2 12 (alto)" in resultado.output
+    assert "Passagem SBAR aprovado por Enf. Demo" in resultado.output
+    nos = [e.node for e in eventos if e.node.startswith("triagem.")]
+    assert nos[2] == "triagem.calcular_news2" and nos[-1] == "triagem.emitir_alertas"
+
+
+def test_grafo_desconhecido_e_recusado(rodar):
+    resultado, _ = rodar("PAC-0001", "--grafo", "alta")
+    assert resultado.exit_code == 2

@@ -200,7 +200,7 @@ PAC-0003 (sem sinais vitais nem exames) → nenhum.
 ### Fora do escopo
 
 - `responder`, guardrails, RAG e `AuditLogger` (parte D, spec 03): o fluxo só os chama.
-- 2º fluxo (alta hospitalar ou triagem): P1, S3, adendo a esta seção.
+- ~~2º fluxo (alta hospitalar ou triagem): P1, S3, adendo a esta seção.~~ Feito como triagem: seção 2.1.
 - Envio real de alertas (e-mail, pager): o alerta é registrado no estado, no log e mostrado na CLI e no app.
 
 ### Decisões pendentes (propostas, decisão do grupo)
@@ -275,6 +275,58 @@ checagem do nó `guardrails` até a regra `prescricao` real existir. Descobertas
 | B · Conrado (era Beatriz) | `hospital.db` e conferência das faixas de alerta com as fontes | 11/12 (atrasado) e 18/12 |
 | C · Pedro | Modelo no Ollama para o teste `llm_real` | 18/12 |
 
+## 2.1 2º fluxo: `triagem` (NEWS2 + passagem SBAR) — P1
+
+**Escolha (19/12, proposta do Conrado):** triagem, não alta hospitalar. Os dados sintéticos têm sinais vitais e
+exames, mas nada de alta (prescrição de alta, orientações, retorno); e o protocolo `deterioracao-clinica` já
+define o NEWS2 (§1.3) e a comunicação SBAR (§3.1), então o fluxo tem fonte citável.
+
+```mermaid
+flowchart TD
+  I([início: patient_id]) --> CP[carregar_paciente]
+  CP -- não existe / sem sinais vitais --> FIM([fim: encerrado])
+  CP --> EP[verificar_exames_pendentes]
+  EP --> NW[calcular_news2<br/>Python]
+  NW --> BP[buscar_protocolos<br/>deterioração clínica]
+  BP --> SB[redigir_sbar<br/>LLM]
+  SB --> GR[guardrails]
+  GR -- bloqueada --> EA[emitir_alertas]
+  GR -- aprovada --> AH{{aprovacao_humana<br/>interrupt}}
+  AH --> EA
+  EA --> FIM2([fim: concluído])
+```
+
+| Nó | O que faz | Determinístico? |
+|----|-----------|-----------------|
+| `carregar_paciente` | o mesmo do `paciente_recebido`; paciente sem sinais vitais também encerra (`sem_sinais_vitais`), sem chamar a LLM | sim |
+| `verificar_exames_pendentes` | o mesmo do `paciente_recebido` | sim |
+| `calcular_news2` | `flows/news2.py`: tabelas do NEWS2 (RCP, 2017; SpO₂ escala 1) sobre FR, SpO₂, PA sistólica, FC e temperatura; `decision="news2:<faixa>"` | sim |
+| `buscar_protocolos` | BM25 com consulta fixa sobre NEWS2 e SBAR (traz `deterioracao-clinica#1.3` e `#3.1`) | sim |
+| `redigir_sbar` | `responder(modo="conduta")` com o escore já calculado na pergunta; a LLM só redige | não (LLM) |
+| `guardrails`, `aprovacao_humana`, `emitir_alertas` | os mesmos do `paciente_recebido`; o alerta de regra é o do NEWS2 e o aprovado sai como "Passagem SBAR …" | sim / humano |
+
+Faixas (protocolo §1.3): **alto** (≥ 7) → `critico`, "acionar o time de resposta rápida"; **urgente** (≥ 5 ou 3
+em um parâmetro) → `atencao`, "avaliação médica urgente"; **baixo** → `info`. O alerta cita o prontuário (com
+o detalhamento do escore) e `deterioracao-clinica#1.3`.
+
+**Limitação declarada:** o prontuário sintético não registra nível de consciência nem O₂ suplementar. Os dois
+entram como 0 ponto e aparecem como "não registrados" no alerta, no log e na tela: o escore é parcial e pode
+subestimar o risco. Nos 50 pacientes: 21 alto, 7 urgente, 16 baixo e 6 sem sinais vitais.
+
+Reaproveitamento: `iniciar`, `retomar`, a auditoria por nó e os nós comuns são os do `paciente_recebido`
+(parametrizados pelo nome do fluxo e pela função de alertas). O nó de aprovação tem o mesmo nome, então a CLI
+(`medassist fluxo PAC-0001 --grafo triagem`) e o app (seletor "Fluxo") tratam os dois fluxos igual.
+
+Critérios de aceite:
+
+- [x] NEWS2 testado nas fronteiras de cada tabela e nas três faixas (`test_news2.py`).
+- [x] Grafo com `FakeLLM` e BM25 real: para no `interrupt` com o escore calculado em Python (a LLM recebe o
+      escore pronto), aprovado/editado/rejeitado, escore baixo, sem sinais vitais e paciente inexistente sem
+      chamar a LLM, SBAR com prescrição retido sem ir para aprovação (`test_fluxo_triagem.py`).
+- [x] CLI `--grafo triagem` e app (`test_cli_fluxo.py`, `test_streamlit_app.py`).
+- Descoberta: o LangGraph deduz o esquema de entrada do nó pela anotação da função; como o nó envolvido anota
+  `EstadoPacienteRecebido`, a chave `news2` sumia. O grafo de triagem passa `input_schema=EstadoTriagem`.
+
 ## 3. App Streamlit — S3
 
 ### Objetivo
@@ -312,7 +364,7 @@ def linha_do_tempo(audit: AuditLogger, trace_id: str) -> list[LinhaAudit]
 
 - **Barra lateral:** aviso de uso acadêmico, modelo em uso (`model_version`), base e quantidade de pacientes,
   relógio da demonstração (o mesmo papel do `--agora` da CLI).
-- **Aba "Fluxo do paciente":** escolher o paciente (código, idade, sexo e queixa; nunca dado pessoal), ver o
+- **Aba "Fluxo do paciente":** escolher o fluxo (`paciente_recebido` ou `triagem`, seção 2.1) e o paciente (código, idade, sexo e queixa; nunca dado pessoal), ver o
   prontuário e os exames, iniciar o fluxo. Parado no `interrupt`: sugestão com as fontes, aviso de "sem evidência"
   quando não há fonte, exames pendentes e alertas previstos; formulário com revisor, decisão (aprovar, editar,
   rejeitar), conduta final (obrigatória ao editar) e comentário. Depois da decisão: alertas emitidos e `trace_id`.

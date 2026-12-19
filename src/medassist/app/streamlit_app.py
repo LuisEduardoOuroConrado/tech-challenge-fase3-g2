@@ -13,6 +13,7 @@ import streamlit as st
 from pydantic import ValidationError
 
 from medassist.app.servicos import (
+    FLUXOS,
     ConfigApp,
     Servicos,
     criar_servicos,
@@ -150,12 +151,19 @@ def _alertas(alertas: list[Alert], titulo: str) -> None:
 # ---------------------------------------------------------------- abas
 
 
+PASSOS = {
+    "paciente_recebido": "carregar paciente → exames pendentes → protocolos (BM25) → sugestão da "
+    "LLM → guardrails → aprovação humana → alertas.",
+    "triagem": "carregar paciente → exames → NEWS2 calculado em Python → protocolo de deterioração "
+    "→ passagem SBAR redigida pela LLM → guardrails → aprovação humana → alertas.",
+}
+
+
 def _aba_fluxo(servicos: Servicos) -> None:
-    st.subheader("Fluxo paciente_recebido")
-    st.caption(
-        "carregar paciente → exames pendentes → protocolos (BM25) → sugestão da LLM → guardrails → "
-        "aprovação humana → alertas. Todo nó grava no audit log."
+    nome = st.radio(
+        "Fluxo", list(FLUXOS), format_func=lambda n: FLUXOS[n][0], horizontal=True, key="grafo"
     )
+    st.caption(PASSOS[nome] + " Todo nó grava no audit log.")
     por_id = {p.id: p for p in servicos.pacientes}
     patient_id = st.selectbox(
         "Paciente", list(por_id), format_func=lambda i: _rotulo_paciente(por_id[i]), key="paciente"
@@ -166,18 +174,18 @@ def _aba_fluxo(servicos: Servicos) -> None:
 
     if st.button("Iniciar fluxo", type="primary"):
         with st.spinner("Rodando o fluxo até a aprovação humana…"):
-            st.session_state["fluxo"] = iniciar(servicos.grafo, patient_id)
-        st.session_state["fluxo_paciente"] = patient_id
-    # Trocar de paciente esconde a execução anterior (o log dela fica no arquivo).
+            st.session_state["fluxo"] = iniciar(servicos.grafos[nome], patient_id)
+        st.session_state["fluxo_de"] = (nome, patient_id)
+    # Trocar de fluxo ou de paciente esconde a execução anterior (o log dela fica no arquivo).
     fluxo = st.session_state.get("fluxo")
-    if fluxo is None or st.session_state.get("fluxo_paciente") != patient_id:
+    if fluxo is None or st.session_state.get("fluxo_de") != (nome, patient_id):
         return
 
     st.caption(f"trace_id {fluxo.trace_id}")
     if fluxo.situacao == "encerrado":
         st.error(f"Fluxo encerrado: {fluxo.motivo}")
     elif fluxo.situacao == "aguardando_revisao":
-        _revisao(servicos, fluxo)
+        _revisao(servicos, nome, fluxo)
     else:
         sugestao = fluxo.sugestao
         if sugestao is not None and sugestao.bloqueado_por_guardrail:
@@ -190,10 +198,10 @@ def _aba_fluxo(servicos: Servicos) -> None:
         _alertas(fluxo.alertas, "Alertas emitidos")
 
 
-def _revisao(servicos: Servicos, fluxo) -> None:
+def _revisao(servicos: Servicos, nome: str, fluxo) -> None:
     pendente = fluxo.pendente
     sugestao: AssistantAnswer = pendente["sugestao"]
-    st.markdown("#### Sugestão de conduta — aguardando aprovação")
+    st.markdown(f"#### {FLUXOS[nome][1]} — aguardando aprovação")
     st.markdown(sugestao.texto)
     _fontes(sugestao.sources)
     pendentes = ", ".join(e.tipo for e in pendente["exames_pendentes"]) or "nenhum"
@@ -204,7 +212,7 @@ def _revisao(servicos: Servicos, fluxo) -> None:
         revisor = st.text_input("Revisor (fictício na demo)", value="Dra. Demo")
         decisao = st.radio("Decisão", list(DECISOES), horizontal=True)
         texto_final = st.text_area(
-            "Conduta final (obrigatória ao editar)", value="", placeholder=sugestao.texto
+            "Texto final (obrigatório ao editar)", value="", placeholder=sugestao.texto
         )
         comentario = st.text_input("Comentário (opcional)")
         enviado = st.form_submit_button("Registrar decisão")
@@ -222,7 +230,7 @@ def _revisao(servicos: Servicos, fluxo) -> None:
     except ValidationError as erro:
         st.error("Decisão inválida: " + "; ".join(e["msg"] for e in erro.errors()))
         return
-    st.session_state["fluxo"] = retomar(servicos.grafo, fluxo.trace_id, revisao)
+    st.session_state["fluxo"] = retomar(servicos.grafos[nome], fluxo.trace_id, revisao)
     st.rerun()
 
 

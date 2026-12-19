@@ -10,6 +10,7 @@ from medassist.flows.paciente_recebido import (
     novo_checkpointer,
     retomar,
 )
+from medassist.flows.triagem import construir_grafo_triagem
 
 __all__ = [
     "DependenciasFluxo",
@@ -17,6 +18,7 @@ __all__ = [
     "ResultadoFluxo",
     "alertas_de_regra",
     "construir_grafo",
+    "construir_grafo_triagem",
     "iniciar",
     "montar_dependencias",
     "novo_checkpointer",
