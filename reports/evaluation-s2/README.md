@@ -12,3 +12,7 @@ estão no código e no relatório. Não usar os itens destes testes para treinam
 ou ajuste posterior de hiperparâmetros.
 
 [Relatório e limitações](../secoes/pedro-finetuning-s2.md).
+
+Respostas e pontuações por item são saídas geradas, identificadas no
+`.gitattributes` para recolher diffs extensos no GitHub. Os arquivos continuam
+inteiros no Git; agregados, manifestos e o relatório não são recolhidos.

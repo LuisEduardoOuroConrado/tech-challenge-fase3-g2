@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-18";
-  var COMMIT = "ab047a1";
+  var COMMIT = "218a8a4";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -277,6 +277,7 @@
 
   // Entregas realizadas: [data, pessoa, título, PR/commit, destaque]
   var EV = [
+    ["2026-12-18", "pedro", "Evidências S2 publicadas no MR #29; saídas extensas identificadas como geradas para facilitar revisão, mantendo bytes e hashes; agregados e regressão A2 visíveis", "218a8a4", 0],
     ["2026-12-18", "pedro", "S2 concluída tecnicamente: Qwen na v1.1 (549/70/71), GGUF/Ollama, dois testes reais e audit nos dados da parte B; A1 F1 0,3161→0,7432; A2 67,4%→60,2% (−7,2 pp); 2.142 respostas conferidas; relatório e gráficos no MR #29 para revisão", "ab047a1", 1],
     ["2026-12-18", "pedro", "Revisão do handoff: o comando llm_real define MEDASSIST_LLM=ollama e MEDASSIST_MODEL, evitando que o teste unitário herde o provedor FakeLLM padrão", "5af875f", 0],
     ["2026-12-18", "pedro", "MR #29 em rascunho com CI quality/lock verde; revisão da reprodução registra cache KV Q8_0 e Flash Attention na receita; treino Qwen v1.1 completou 138 passos, geração de validação ainda em andamento", "9ce3f86", 1],
