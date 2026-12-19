@@ -266,7 +266,7 @@
 (function () {
   /* ================== DADOS — atualize aqui ================== */
   var ATUALIZADO = "2026-12-19";
-  var COMMIT = "e7bc3a2";
+  var COMMIT = "81c49b4";
 
   var PEOPLE = [
     { id: "conrado", nome: "Conrado", parte: "A · arquitetura, LangGraph, integração e app · B · dados, prontuários e vídeo (desde 12/12)" },
@@ -330,7 +330,8 @@
     ["2026-12-19", "rodrigo", "PR #29 do Pedro (treino v1.1, Ollama, A1/A2) aprovado e mergeado; PR #30 (RepositorioSQLite) atualizado com a main e conflito do painel resolvido", "474e864", 0],
     ["2026-12-19", "conrado", "PR #30 do Rodrigo mergeado com CI verde (329 testes na main)", "86e13fa", 0],
     ["2026-12-19", "conrado", "<code>medassist fluxo</code> lê o prontuário de <code>data/hospital.db</code> (RepositorioSQLite; <code>--base</code>); JSON só com <code>--pacientes</code> e <code>--exames</code> juntos; teste confere que base e JSON dão o mesmo fluxo; painel: vírgula que faltava no EV (a linha do PR #30 não aparecia)", "e7bc3a2", 1],
-    ["2026-12-19", "conrado", "App Streamlit (spec 04 §3): fluxo do paciente com aprovação, edição e rejeição no formulário, chat com fontes e bloqueios do guardrail e audit log por <code>trace_id</code>; <code>medassist app</code>; 20 testes (AppTest no CI com o extra [app])", "", 1],
+    ["2026-12-19", "conrado", "App Streamlit (spec 04 §3): fluxo do paciente com aprovação, edição e rejeição no formulário, chat com fontes e bloqueios do guardrail e audit log por <code>trace_id</code>; <code>medassist app</code>; 20 testes (AppTest no CI com o extra [app])", "81c49b4", 1],
+    ["2026-12-19", "conrado", "<code>docs/arquitetura.md</code>: diagramas Mermaid da visão geral, do pipeline LangChain do assistente, do grafo LangGraph, da aprovação humana e da ordem dos eventos do audit log (R14); roteiro do vídeo em rascunho (R15), com blocos, tempos e o item do enunciado de cada um", "", 1],
   ];
 
   // Sprints: [id, nome, início, fim, critério de pronto, tipo]
@@ -393,8 +394,8 @@
     ["Código", "R11", "Projeto Python modularizado", "src/medassist/", "warn", "01/12"],
     ["Código", "R12", "README com instruções completas", "README.md", "warn", "01/12"],
     ["Entrega", "R13", "Dataset anonimizado ou sintético", "data/synthetic/ + data/processed/", "ok", "12/12 · dataset SFT v1 e prontuários anonimizados no repositório"],
-    ["Entrega", "R14", "Relatório: fine-tuning, assistente, diagrama, avaliação", "reports/ (PDF) + docs/arquitetura.md", "warn", "18/12 · seção C e figuras A1/A2 prontas; PDF final na S4"],
-    ["Entrega", "R15", "Vídeo ≤ 15 min", "YouTube não listado · docs/roteiro-video.md", "todo", ""]
+    ["Entrega", "R14", "Relatório: fine-tuning, assistente, diagrama, avaliação", "reports/ (PDF) + docs/arquitetura.md", "warn", "19/12 · diagramas em docs/arquitetura.md (parte A); 18/12 · seção C e figuras A1/A2; PDF final na S4"],
+    ["Entrega", "R15", "Vídeo ≤ 15 min", "YouTube não listado · docs/roteiro-video.md", "warn", "19/12 · roteiro em rascunho (13 min, 7 blocos) para o grupo revisar; gravação até 12/01"]
   ];
 
   var PEND = [
