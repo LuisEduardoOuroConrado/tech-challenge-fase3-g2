@@ -60,5 +60,8 @@ def test_prompt_inexistente(nome, versao):
 @pytest.mark.llm_real
 def test_ollama_de_verdade_responde():
     """Só com ``pytest -m llm_real`` e o Ollama rodando com MEDASSIST_MODEL."""
-    llm, _ = criar_llm(ConfigLLM.do_ambiente())
+    config = ConfigLLM.do_ambiente()
+    assert config.provedor == "ollama", "Defina MEDASSIST_LLM=ollama para testar o modelo real"
+    llm, versao = criar_llm(config)
+    assert versao.startswith("ollama:")
     assert llm.invoke([HumanMessage("Responda apenas: ok")]).content.strip()

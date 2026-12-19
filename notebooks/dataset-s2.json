@@ -1,0 +1,22 @@
+{
+  "versao": "v1.1",
+  "pr": 26,
+  "commit_dados": "12244781baa190bbb88fde075be822cc72130a34",
+  "splits": {
+    "train": {
+      "arquivo": "data/processed/sft/train.jsonl",
+      "n": 549,
+      "sha256": "dba2b313f7862343178c674f3e9c9bdd20b326fe1f1f9de1bfcf4703c14f5b64"
+    },
+    "val": {
+      "arquivo": "data/processed/sft/val.jsonl",
+      "n": 70,
+      "sha256": "ccf4bdf078b30e1fd4a2edeec6d68112f1ee6a6266c03d61ed395e96b0de798f"
+    },
+    "test": {
+      "arquivo": "data/processed/sft/test.jsonl",
+      "n": 71,
+      "sha256": "d50a8658b739c47911cc9442f1eed00895b88133ed99e30e86329e12ccf3398e"
+    }
+  }
+}

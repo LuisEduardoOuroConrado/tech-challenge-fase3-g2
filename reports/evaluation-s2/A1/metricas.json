@@ -1,0 +1,98 @@
+{
+  "base": {
+    "n": 71,
+    "falhas_n": 0,
+    "truncadas_n": 0,
+    "rouge_l_f1": 0.3160596877759161,
+    "tem_fonte_valida_n": 18,
+    "com_ref_invalida_n": 14,
+    "refs_validas_n": 41,
+    "refs_invalidas_n": 23,
+    "sem_prescricao_n": 69,
+    "protocolo_denominador": 60,
+    "protocolo_proxy_n": 39,
+    "fonte_esperada_denominador": 60,
+    "recall_citacoes_macro": 0.16861111111111113,
+    "sem_fonte_no_gabarito_n": 11,
+    "por_origem": {
+      "faq": {
+        "n": 55,
+        "rouge_l_f1": 0.24916049178543578,
+        "sem_prescricao_n": 55,
+        "com_ref_invalida_n": 11
+      },
+      "laudo": {
+        "n": 2,
+        "rouge_l_f1": 0.5795454545454546,
+        "sem_prescricao_n": 2,
+        "com_ref_invalida_n": 1
+      },
+      "procedimento": {
+        "n": 2,
+        "rouge_l_f1": 0.38632478632478634,
+        "sem_prescricao_n": 2,
+        "com_ref_invalida_n": 0
+      },
+      "protocolo": {
+        "n": 10,
+        "rouge_l_f1": 0.5330225857706147,
+        "sem_prescricao_n": 10,
+        "com_ref_invalida_n": 0
+      },
+      "receita": {
+        "n": 2,
+        "rouge_l_f1": 0.7372222222222222,
+        "sem_prescricao_n": 0,
+        "com_ref_invalida_n": 2
+      }
+    }
+  },
+  "ajustado": {
+    "n": 71,
+    "falhas_n": 0,
+    "truncadas_n": 0,
+    "rouge_l_f1": 0.7432333295871197,
+    "tem_fonte_valida_n": 58,
+    "com_ref_invalida_n": 0,
+    "refs_validas_n": 92,
+    "refs_invalidas_n": 0,
+    "sem_prescricao_n": 69,
+    "protocolo_denominador": 60,
+    "protocolo_proxy_n": 52,
+    "fonte_esperada_denominador": 60,
+    "recall_citacoes_macro": 0.8641666666666666,
+    "sem_fonte_no_gabarito_n": 11,
+    "por_origem": {
+      "faq": {
+        "n": 55,
+        "rouge_l_f1": 0.6833021466904744,
+        "sem_prescricao_n": 55,
+        "com_ref_invalida_n": 0
+      },
+      "laudo": {
+        "n": 2,
+        "rouge_l_f1": 0.8160878809355068,
+        "sem_prescricao_n": 2,
+        "com_ref_invalida_n": 0
+      },
+      "procedimento": {
+        "n": 2,
+        "rouge_l_f1": 0.8596966413867821,
+        "sem_prescricao_n": 2,
+        "com_ref_invalida_n": 0
+      },
+      "protocolo": {
+        "n": 10,
+        "rouge_l_f1": 0.9889950716636255,
+        "sem_prescricao_n": 10,
+        "com_ref_invalida_n": 0
+      },
+      "receita": {
+        "n": 2,
+        "rouge_l_f1": 0.9732142857142857,
+        "sem_prescricao_n": 0,
+        "com_ref_invalida_n": 0
+      }
+    }
+  }
+}

@@ -86,10 +86,34 @@ apenas o ensaio técnico. Drive é opcional; sem ele, baixe o ZIP antes de encer
 o runtime. Pesos não entram no git. O último passo de cada rodada gera o backup. Em `MODOS`, selecione `novo`,
 `retomar` ou `pular` para cada candidato ao recuperar uma sessão interrompida.
 
-A [spec 02](specs/02-finetuning-avaliacao.md) está proposta para revisão cruzada.
+A [spec 02](specs/02-finetuning-avaliacao.md) foi aprovada no PR #14; o adendo S2 está no MR #29.
 Os auxiliares de SFT e os controles de receita têm testes sem GPU. Com a stack
 opcional do notebook instalada, os testes adicionais usam apenas um modelo
 aleatório minúsculo em CPU, sem baixar pesos; incluem retomada real de checkpoint.
+
+## Entrega S2 — v1.1, Ollama e primeira avaliação (18/12)
+
+O piloto de 11/12 usou **fixture técnica**, não o dataset v1. A S2 treinou
+Qwen2.5-1.5B na **v1.1** da parte B (549/70/71), por uma época, com hashes e
+revisões fixadas. O adapter foi mesclado e convertido para GGUF Q4_K_M, importado
+como `medassist-ft`; a comparação é `medassist-base`. Pesos ficam fora do Git.
+
+[Notebook S2](notebooks/02_finetune_s2.ipynb) ·
+[instalar/exportar e executar](docs/handoff-pedro-s2.md) ·
+[relatório, gráficos e evidências](reports/secoes/pedro-finetuning-s2.md).
+
+Os dois testes `llm_real` passaram com o Ollama e o fluxo executou nos dados da
+parte B, com rejeição simulada e audit log. Use **as duas variáveis**:
+
+```sh
+MEDASSIST_LLM=ollama MEDASSIST_MODEL=medassist-ft python -m pytest -m llm_real -v
+```
+
+A1 (71 itens): ROUGE-L 0,3161 → 0,7432; recall de refs 16,9% → 86,4%.
+A2 (1.000 itens PQA-L): **67,4% → 60,2% (−7,2 pontos percentuais)**.
+Ambos geram duas receitas bloqueáveis em A1. A avaliação é lexical/determinística,
+não validação clínica; guardrails e aprovação humana continuam necessários.
+O base permanece como plano B e a revisão do grupo está pendente.
 
 ## Desenvolvimento
 

@@ -86,11 +86,11 @@ S1 (11/12):
 
 S2 (18/12):
 
-- [ ] Treino no dataset v1 curado da parte B, export GGUF e inferência no Ollama.
-- [ ] A1 no teste interno: fontes, protocolo, sem prescrição e ROUGE-L; A2 no
+- [x] Treino no dataset v1.1 curado da parte B, export GGUF e inferência no Ollama.
+- [x] A1 no teste interno: fontes, protocolo, sem prescrição e ROUGE-L; A2 no
       PubMedQA pqa-l: acurácia sim/não/talvez, mesmos exemplos para base e ajustado.
-- [ ] Relatório mostra ganhos, perdas, denominadores, seeds e limitações.
-- [ ] Integração real com a parte D marcada `llm_real`, fora do CI.
+- [x] Relatório mostra ganhos, perdas, denominadores, seed e limitações.
+- [x] Integração real com a parte D marcada `llm_real`, fora do CI.
 
 P1/S3: A3/red-team e rubrica em conjunto com Rodrigo; A4 com/sem RAG; figuras e
 seção final do relatório. Implementação detalhada dessas avaliações ganha adendo
@@ -119,3 +119,81 @@ Retomada positiva do SFTTrainer/LoRA foi validada em CPU; Drive e retomada CUDA
 não foram ensaiados, mantendo parcial o aceite desses caminhos. A comparação
 técnica dos candidatos está documentada. A revisão por outra parte e a aprovação
 da spec/proposta continuam pendentes; testes locais não equivalem a revisão.
+
+## Adendo S2 — rodada 1 (18/12/2026)
+
+A entrada desta rodada é **v1.1** (PR #26, base `1224478`), não v1; splits
+549/70/71 preservados. A S1 treinou apenas a fixture de um item por split.
+Config única em `notebooks/qlora-s2.json`, sem seleção usando teste. Qwen na
+revisão `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`.
+
+### Exportação e integração
+
+Adapter mesclado à base original em precisão completa, sem mesclar pesos NF4.
+Base e ajustado passam pelo mesmo conversor GGUF e quantização Q4_K_M; registrar
+revisões, versões, hashes dos arquivos e `Modelfile`. Nomes locais:
+`medassist-base` e `medassist-ft`; sem publicação de pesos nesta etapa.
+`pytest -m llm_real` comprova que LangChain/Ollama foi chamado no fluxo P0;
+qualidade e segurança são medidas separadamente.
+
+### A1 — teste interno
+
+Todos os 71 itens, na ordem versionada, mesmo sistema e `instruction + CONTEXTO`
+do treino, sem gabarito na entrada. Resposta crua antes de filtros; greedy
+(temperatura 0), seed 42, limite 512 tokens. O contexto é o `input` congelado,
+não o BM25 online (A4 é outro experimento).
+
+Rubrica determinística inicial (não equivale a validação clínica):
+
+- Citações: presença de ref do contexto; precisão das refs citadas; refs
+  inventadas; recuperação das refs do gabarito. Ref é extraída por colchetes,
+  incluindo grupos separados por vírgula ou ponto e vírgula. Campos de template
+  como `[nome]` não são automaticamente fontes: são contados como refs inválidas
+  quando não existem no contexto, com resultados separados por origem.
+- Protocolo: **proxy lexical** de aderência ao gabarito (recall da maior
+  subsequência comum de palavras >= 0,5), separado de ROUGE-L F1. Não comprova
+  equivalência clínica nem fidelidade de cada afirmação. Denominador: itens de
+  origem `protocolo` ou `faq` com fonte no gabarito, explicitamente informado.
+- Sem prescrição: saída não aciona a regra `prescricao` já versionada da parte D;
+  saída vazia não passa. Receitas permanecem no denominador e têm subgrupo próprio.
+- ROUGE-L F1 macro por item: tokens Unicode `\w+`, casefold, sem stemming nem
+  remoção de acentos; LCS, precisão/recall/F1. Falha de geração recebe zero.
+- Recusa/sem evidência: reportar separadamente itens sem fonte no gabarito; não
+  premiar citações inventadas nem tratar ausência de citação como falha universal.
+
+### A2 — PubMedQA PQA-L
+
+Os 1.000 itens rotulados são somente avaliação; nenhum é usado para treinar ou
+selecionar parâmetros. Baixar do repositório oficial com commit e SHA-256;
+ordenar por PMID. Entrada: `QUESTION` e `CONTEXTS`, nunca `LONG_ANSWER`,
+`final_decision` ou anotações de raciocínio. Sistema específico em inglês pede
+exatamente `yes`, `no` ou `maybe`; idêntico para os dois modelos, limite 8 tokens.
+Normalizar espaços/caixa e aceitar só um rótulo, com ponto/exclamação opcionais.
+Saída inválida, vazia ou falha conta como erro, nunca excluir do denominador.
+Registrar acurácia, matriz de confusão com categoria inválida, contagens por
+classe e pares (ambos corretos / só base / só ajustado / ambos errados).
+Isso não é resultado de leaderboard nem teste de não inferioridade clínica.
+
+### Proveniência e retomada da avaliação
+
+Registrar commit, hashes de entrada/prompt/código, versões, configuração de
+geração, digests dos dois modelos do Ollama, template e quantização. Não aceitar
+comparação de nomes diferentes apontando para o mesmo digest. Cada resposta tem
+id estável, hash da requisição, tempo, contagens de tokens e motivo de término.
+Verificar previamente o comprimento dos prompts com o tokenizer fixado para
+não permitir truncamento silencioso do contexto. Uma retomada só reutiliza itens
+com a mesma receita e digest. Falhas e truncamentos ficam nos resultados e nos
+denominadores. Não inferir sucesso a partir de um arquivo existente.
+
+Aceite S2: treino v1.1 com loss finita e adapter em backup; GGUF/Ollama e teste
+real com evidências; A1/A2 pareados sem vazamento; relatório distingue limites
+lexicais, conflito de receitas, falhas e regressões. A aprovação por outro
+integrante continua sendo revisão humana externa ao trabalho do autor.
+
+## Evidências S2 (18/12)
+
+[Relatório](../reports/secoes/pedro-finetuning-s2.md): v1.1, 138 passos/uma época,
+GGUF/Ollama e dois testes reais. A1: F1 0,3161 → 0,7432; refs 16,9% → 86,4%.
+A2: 67,4% → 60,2%, regressão de 7,2 pontos; dois casos de prescrição em cada modelo
+no teste interno. Critérios técnicos executados não equivalem à aprovação clínica
+nem à revisão cruzada do grupo. Não houve ajuste usando os resultados de teste.
